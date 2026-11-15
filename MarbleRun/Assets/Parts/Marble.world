@@ -1,0 +1,154 @@
+{
+    "entities": [
+        {
+            "id": 4133635110,
+            "tagComponent": {
+                "tag": "Marble"
+            },
+            "relationshipComponent": {
+                "parent": 0,
+                "children": [
+                    1230361014
+                ]
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Marble",
+                        "scriptFields": [
+                            {
+                                "name": "radius",
+                                "fieldId": 2389877820,
+                                "type": 1,
+                                "value": 0.5
+                            },
+                            {
+                                "name": "speed",
+                                "fieldId": 3387222833,
+                                "type": 1,
+                                "value": 10.0
+                            },
+                            {
+                                "name": "push",
+                                "fieldId": 2823533862,
+                                "type": 1,
+                                "value": 13.0
+                            },
+                            {
+                                "name": "airPush",
+                                "fieldId": 3757180378,
+                                "type": 1,
+                                "value": 5.0
+                            },
+                            {
+                                "name": "jump",
+                                "fieldId": 3296252374,
+                                "type": 1,
+                                "value": 7.0
+                            }
+                        ]
+                    },
+                    {
+                        "name": "MarbleSounds",
+                        "scriptFields": [
+                            {
+                                "name": "rolling",
+                                "fieldId": 796060603,
+                                "type": 2,
+                                "value": 1230361014
+                            },
+                            {
+                                "name": "fullSpeed",
+                                "fieldId": 1530416318,
+                                "type": 1,
+                                "value": 14.0
+                            }
+                        ]
+                    }
+                ]
+            },
+            "rigidbody3dComponent": {
+                "type": 1,
+                "fixedRotation": false
+            },
+            "sphereCollider3dComponent": {
+                "isSensor": false,
+                "offset": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "radius": 0.5,
+                "density": 3.0,
+                "friction": 1.0,
+                "restitution": 0.15
+            },
+            "primitiveMeshComponent": {
+                "kind": 1,
+                "material": 1152863887
+            }
+        },
+        {
+            "id": 1230361014,
+            "tagComponent": {
+                "tag": "Rolling"
+            },
+            "relationshipComponent": {
+                "parent": 4133635110,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "audioSourceComponent": {
+                "clip": 4040502631,
+                "bus": "sfx",
+                "volume": 0.0,
+                "pitch": 1.0,
+                "loop": true,
+                "playOnStart": true,
+                "spatial": false,
+                "minDistance": 1.0,
+                "maxDistance": 50.0,
+                "attenuation": 1,
+                "dopplerFactor": 0.0
+            }
+        }
+    ]
+}

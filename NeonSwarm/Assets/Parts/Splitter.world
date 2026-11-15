@@ -1,0 +1,41 @@
+{
+    "entities": [
+        {
+            "id": 2531970797,
+            "tagComponent": {
+                "tag": "Splitter"
+            },
+            "relationshipComponent": {
+                "parent": 0,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "importedSubmeshComponent": {
+                "importedMesh": 3591574542,
+                "overrideMaterial": 0,
+                "submeshIndex": 0,
+                "primitiveIndex": 0
+            }
+        }
+    ]
+}

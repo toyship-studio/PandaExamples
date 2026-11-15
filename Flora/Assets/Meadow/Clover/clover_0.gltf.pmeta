@@ -1,0 +1,46 @@
+{
+    "id": 2647461604,
+    "type": 6,
+    "meta": {
+        "sourceHash": "aa1a538beb8b0aa6",
+        "materials": [
+            {
+                "name": "grass",
+                "baseColorTexturePath": "Assets/Meadow/Clover/clover_grass.png",
+                "baseColorFactor": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0,
+                    "w": 1.0
+                },
+                "metallicRoughnessTexturePath": "",
+                "metallicFactor": 0.0,
+                "roughnessFactor": 1.0,
+                "normalTexturePath": "",
+                "normalScale": 0.0,
+                "occlusionTexturePath": "",
+                "occlusionStrength": 0.0,
+                "emissiveTexturePath": "",
+                "emissiveFactor": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "alphaMode": 1,
+                "alphaCutoff": 0.4850256145000458,
+                "doubleSided": true,
+                "emissiveStrength": 1.0,
+                "transmissionFactor": 0.0,
+                "materialAssetId": 3642732440
+            }
+        ],
+        "primitiveMaterials": [
+            {
+                "submeshIndex": 0,
+                "primitiveIndex": 0,
+                "materialIndex": 0
+            }
+        ]
+    }
+}

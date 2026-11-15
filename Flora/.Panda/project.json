@@ -1,0 +1,23 @@
+{
+    "name": "Flora",
+    "startWorld": "Assets/world.world",
+    "shaderFeatures": [
+        "lights",
+        "lamps",
+        "shadows",
+        "occlusion",
+        "environment",
+        "ssao",
+        "wind"
+    ],
+    "mcp": {
+        "enabled": true,
+        "port": 7717
+    },
+    "flora": {
+        "grass": 92.0
+    },
+    "occlusionVolume": {
+        "aoStrength": 0.54
+    }
+}

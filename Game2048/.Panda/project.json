@@ -1,0 +1,11 @@
+{
+    "name": "Game2048",
+    "language": "swift",
+    "startWorld": "Assets/world.world",
+    "shaderFeatures": [],
+    "disabledModules": ["dev.pandaengine.audio", "dev.pandaengine.particles", "dev.pandaengine.physics", "dev.pandaengine.terrain"],
+    "mcp": {
+        "enabled": true,
+        "port": 7717
+    }
+}

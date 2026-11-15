@@ -1,0 +1,225 @@
+{
+    "shader": 4027189900,
+    "inputs": [
+        {
+            "name": "groundColor",
+            "type": 4,
+            "value": {
+                "x": 0.1,
+                "y": 0.09,
+                "z": 0.2,
+                "w": 1
+            }
+        },
+        {
+            "name": "lineColor",
+            "type": 4,
+            "value": {
+                "x": 0.16,
+                "y": 0.2,
+                "z": 0.95,
+                "w": 1
+            }
+        },
+        {
+            "name": "crestColor",
+            "type": 4,
+            "value": {
+                "x": 0.45,
+                "y": 0.85,
+                "z": 1.0,
+                "w": 1
+            }
+        },
+        {
+            "name": "lineGlow",
+            "type": 0,
+            "value": 0.42
+        },
+        {
+            "name": "clock",
+            "type": 0,
+            "value": 0.0
+        },
+        {
+            "name": "shock0",
+            "type": 2,
+            "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+            }
+        },
+        {
+            "name": "shock1",
+            "type": 2,
+            "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+            }
+        },
+        {
+            "name": "shock2",
+            "type": 2,
+            "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+            }
+        },
+        {
+            "name": "shock3",
+            "type": 2,
+            "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+            }
+        },
+        {
+            "name": "shock4",
+            "type": 2,
+            "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+            }
+        },
+        {
+            "name": "shock5",
+            "type": 2,
+            "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+            }
+        },
+        {
+            "name": "shock6",
+            "type": 2,
+            "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+            }
+        },
+        {
+            "name": "shock7",
+            "type": 2,
+            "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+            }
+        },
+        {
+            "name": "shock8",
+            "type": 2,
+            "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+            }
+        },
+        {
+            "name": "shock9",
+            "type": 2,
+            "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+            }
+        },
+        {
+            "name": "shock10",
+            "type": 2,
+            "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+            }
+        },
+        {
+            "name": "shock11",
+            "type": 2,
+            "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+            }
+        },
+        {
+            "name": "walls",
+            "type": 2,
+            "value": {
+                "x": 22,
+                "y": 14,
+                "z": 0,
+                "w": 0
+            }
+        },
+        {
+            "name": "dent0",
+            "type": 2,
+            "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+            }
+        },
+        {
+            "name": "dent1",
+            "type": 2,
+            "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+            }
+        },
+        {
+            "name": "dent2",
+            "type": 2,
+            "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+            }
+        },
+        {
+            "name": "dent3",
+            "type": 2,
+            "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+            }
+        },
+        {
+            "name": "dent4",
+            "type": 2,
+            "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+            }
+        }
+    ]
+}

@@ -1,0 +1,108 @@
+{
+ "asset": {
+  "version": "2.0"
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "name": "PinHull",
+   "mesh": 0
+  }
+ ],
+ "meshes": [
+  {
+   "name": "PinHull",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "white"
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 99,
+   "type": "VEC3",
+   "min": [
+    -0.29,
+    0,
+    -0.2758063897255945
+   ],
+   "max": [
+    0.29,
+    1.62,
+    0.2758063897255945
+   ]
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 99,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 99,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5125,
+   "count": 300,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 1188,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 1188,
+   "byteLength": 1188,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 2376,
+   "byteLength": 792,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 3168,
+   "byteLength": 1200,
+   "target": 34963
+  }
+ ],
+ "buffers": [
+  {
+   "uri": "PinHull.bin",
+   "byteLength": 4368
+  }
+ ]
+}

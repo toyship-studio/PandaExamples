@@ -1,0 +1,151 @@
+{
+    "entities": [
+        {
+            "id": 2060785761,
+            "tagComponent": {
+                "tag": "FallingTile"
+            },
+            "relationshipComponent": {
+                "parent": 0,
+                "children": [
+                    2538329549
+                ]
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "FallingTile",
+                        "scriptFields": [
+                            {
+                                "name": "holds",
+                                "fieldId": 1797763400,
+                                "type": 1,
+                                "value": 0.55
+                            },
+                            {
+                                "name": "away",
+                                "fieldId": 3182706664,
+                                "type": 1,
+                                "value": 2.5
+                            }
+                        ]
+                    }
+                ]
+            },
+            "rigidbody3dComponent": {
+                "type": 2,
+                "fixedRotation": false
+            },
+            "boxCollider3dComponent": {
+                "isSensor": false,
+                "offset": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "size": {
+                    "x": 2.4,
+                    "y": 0.44,
+                    "z": 2.4
+                },
+                "density": 1.0,
+                "friction": 1.0,
+                "restitution": 0.0
+            }
+        },
+        {
+            "id": 2538329549,
+            "tagComponent": {
+                "tag": "Plate"
+            },
+            "relationshipComponent": {
+                "parent": 2060785761,
+                "children": [
+                    2917810955
+                ]
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "importedSubmeshComponent": {
+                "importedMesh": 3954585483,
+                "overrideMaterial": 0,
+                "submeshIndex": 0,
+                "primitiveIndex": 0
+            }
+        },
+        {
+            "id": 2917810955,
+            "tagComponent": {
+                "tag": "Plate 2"
+            },
+            "relationshipComponent": {
+                "parent": 2538329549,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "importedSubmeshComponent": {
+                "importedMesh": 3954585483,
+                "overrideMaterial": 0,
+                "submeshIndex": 0,
+                "primitiveIndex": 1
+            }
+        }
+    ]
+}

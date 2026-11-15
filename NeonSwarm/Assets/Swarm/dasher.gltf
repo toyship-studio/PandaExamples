@@ -1,0 +1,108 @@
+{
+ "asset": {
+  "version": "2.0"
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "name": "dasher",
+   "mesh": 0
+  }
+ ],
+ "meshes": [
+  {
+   "name": "dasher",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "dasher"
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 297,
+   "type": "VEC3",
+   "min": [
+    -0.6067270303343479,
+    -0.075,
+    -0.9516681548787856
+   ],
+   "max": [
+    0.6067270303343479,
+    0.095,
+    0.550635763800376
+   ]
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 297,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 297,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5125,
+   "count": 1296,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 3564,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 3564,
+   "byteLength": 3564,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 7128,
+   "byteLength": 2376,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 9504,
+   "byteLength": 5184,
+   "target": 34963
+  }
+ ],
+ "buffers": [
+  {
+   "uri": "dasher.bin",
+   "byteLength": 14688
+  }
+ ]
+}

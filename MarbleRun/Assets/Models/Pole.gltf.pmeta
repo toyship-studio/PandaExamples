@@ -1,0 +1,81 @@
+{
+    "id": 2105857953,
+    "type": 6,
+    "meta": {
+        "sourceHash": "aab1a562c84ee64e",
+        "materials": [
+            {
+                "name": "white",
+                "baseColorTexturePath": "",
+                "baseColorFactor": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0,
+                    "w": 1.0
+                },
+                "metallicRoughnessTexturePath": "",
+                "metallicFactor": 1.0,
+                "roughnessFactor": 1.0,
+                "normalTexturePath": "",
+                "normalScale": 0.0,
+                "occlusionTexturePath": "",
+                "occlusionStrength": 0.0,
+                "emissiveTexturePath": "",
+                "emissiveFactor": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "alphaMode": 0,
+                "alphaCutoff": 0.5,
+                "doubleSided": false,
+                "emissiveStrength": 1.0,
+                "transmissionFactor": 0.0,
+                "materialAssetId": 38680504
+            },
+            {
+                "name": "gold",
+                "baseColorTexturePath": "",
+                "baseColorFactor": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0,
+                    "w": 1.0
+                },
+                "metallicRoughnessTexturePath": "",
+                "metallicFactor": 1.0,
+                "roughnessFactor": 1.0,
+                "normalTexturePath": "",
+                "normalScale": 0.0,
+                "occlusionTexturePath": "",
+                "occlusionStrength": 0.0,
+                "emissiveTexturePath": "",
+                "emissiveFactor": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "alphaMode": 0,
+                "alphaCutoff": 0.5,
+                "doubleSided": false,
+                "emissiveStrength": 1.0,
+                "transmissionFactor": 0.0,
+                "materialAssetId": 3701672043
+            }
+        ],
+        "primitiveMaterials": [
+            {
+                "submeshIndex": 0,
+                "primitiveIndex": 0,
+                "materialIndex": 0
+            },
+            {
+                "submeshIndex": 0,
+                "primitiveIndex": 1,
+                "materialIndex": 1
+            }
+        ]
+    }
+}

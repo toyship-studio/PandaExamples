@@ -1,0 +1,20 @@
+{
+    "shader": 17,
+    "inputs": [
+        {
+            "name": "baseColorTexture",
+            "type": 3,
+            "value": 1572113936
+        },
+        {
+            "name": "metallicFactor",
+            "type": 0,
+            "value": 0.0
+        },
+        {
+            "name": "roughnessFactor",
+            "type": 0,
+            "value": 0.06
+        }
+    ]
+}

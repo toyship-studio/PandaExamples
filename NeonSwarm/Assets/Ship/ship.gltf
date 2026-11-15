@@ -1,0 +1,178 @@
+{
+ "asset": {
+  "version": "2.0"
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "name": "ship",
+   "mesh": 0
+  }
+ ],
+ "meshes": [
+  {
+   "name": "ship",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    },
+    {
+     "attributes": {
+      "POSITION": 4,
+      "NORMAL": 5,
+      "TEXCOORD_0": 6
+     },
+     "indices": 7,
+     "material": 1
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "hull"
+  },
+  {
+   "name": "cockpit"
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 369,
+   "type": "VEC3",
+   "min": [
+    -0.7591264764586741,
+    -0.075,
+    -0.8908705234331584
+   ],
+   "max": [
+    0.7591264764586741,
+    0.075,
+    0.5936835006126664
+   ]
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 369,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 369,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5125,
+   "count": 1920,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5126,
+   "count": 144,
+   "type": "VEC3",
+   "min": [
+    -0.15734112151491145,
+    0.0050000000000000044,
+    -0.34056409124381615
+   ],
+   "max": [
+    0.15734112151491145,
+    0.095,
+    0.165
+   ]
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5126,
+   "count": 144,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5126,
+   "count": 144,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 7,
+   "componentType": 5125,
+   "count": 720,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 4428,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 4428,
+   "byteLength": 4428,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 8856,
+   "byteLength": 2952,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 11808,
+   "byteLength": 7680,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 19488,
+   "byteLength": 1728,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 21216,
+   "byteLength": 1728,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 22944,
+   "byteLength": 1152,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 24096,
+   "byteLength": 2880,
+   "target": 34963
+  }
+ ],
+ "buffers": [
+  {
+   "uri": "ship.bin",
+   "byteLength": 26976
+  }
+ ]
+}

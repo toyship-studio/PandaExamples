@@ -1,0 +1,81 @@
+{
+    "id": 53221214,
+    "type": 6,
+    "meta": {
+        "sourceHash": "f432ebfc28f58fe5",
+        "materials": [
+            {
+                "name": "bark",
+                "baseColorTexturePath": "Assets/Vegetation/Birch/birch_bark.png",
+                "baseColorFactor": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0,
+                    "w": 1.0
+                },
+                "metallicRoughnessTexturePath": "",
+                "metallicFactor": 0.0,
+                "roughnessFactor": 0.8999999761581421,
+                "normalTexturePath": "",
+                "normalScale": 0.0,
+                "occlusionTexturePath": "",
+                "occlusionStrength": 0.0,
+                "emissiveTexturePath": "",
+                "emissiveFactor": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "alphaMode": 0,
+                "alphaCutoff": 0.5,
+                "doubleSided": false,
+                "emissiveStrength": 1.0,
+                "transmissionFactor": 0.0,
+                "materialAssetId": 2674910224
+            },
+            {
+                "name": "crown_1",
+                "baseColorTexturePath": "Assets/Vegetation/Birch/birch_1_branches.png",
+                "baseColorFactor": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0,
+                    "w": 1.0
+                },
+                "metallicRoughnessTexturePath": "",
+                "metallicFactor": 0.0,
+                "roughnessFactor": 0.5,
+                "normalTexturePath": "Assets/Vegetation/Birch/birch_1_branches_normal.png",
+                "normalScale": 1.0,
+                "occlusionTexturePath": "",
+                "occlusionStrength": 0.0,
+                "emissiveTexturePath": "",
+                "emissiveFactor": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "alphaMode": 1,
+                "alphaCutoff": 0.5,
+                "doubleSided": true,
+                "emissiveStrength": 1.0,
+                "transmissionFactor": 0.0,
+                "materialAssetId": 2891864900
+            }
+        ],
+        "primitiveMaterials": [
+            {
+                "submeshIndex": 0,
+                "primitiveIndex": 0,
+                "materialIndex": 0
+            },
+            {
+                "submeshIndex": 0,
+                "primitiveIndex": 1,
+                "materialIndex": 1
+            }
+        ]
+    }
+}

@@ -1,0 +1,20 @@
+{
+    "shader": 3758096640,
+    "inputs": [
+        {
+            "name": "baseColorTexture",
+            "type": 3,
+            "value": 3633163747
+        },
+        {
+            "name": "alphaMode",
+            "type": 1,
+            "value": 2
+        },
+        {
+            "name": "doubleSided",
+            "type": 1,
+            "value": 1
+        }
+    ]
+}

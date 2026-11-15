@@ -1,0 +1,108 @@
+{
+ "asset": {
+  "version": "2.0"
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "name": "swarm",
+   "mesh": 0
+  }
+ ],
+ "meshes": [
+  {
+   "name": "swarm",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "sign-swarm"
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 1386,
+   "type": "VEC3",
+   "min": [
+    -3.4099999999999997,
+    -0.07,
+    -0.07
+   ],
+   "max": [
+    3.4099999999999997,
+    1.47,
+    0.07
+   ]
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 1386,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 1386,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5125,
+   "count": 5712,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 16632,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 16632,
+   "byteLength": 16632,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 33264,
+   "byteLength": 11088,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 44352,
+   "byteLength": 22848,
+   "target": 34963
+  }
+ ],
+ "buffers": [
+  {
+   "uri": "swarm.bin",
+   "byteLength": 67200
+  }
+ ]
+}

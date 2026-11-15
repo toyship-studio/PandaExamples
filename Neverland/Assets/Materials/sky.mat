@@ -1,0 +1,55 @@
+{
+    "shader": 3957195043,
+    "inputs": [
+        {
+            "name": "skyTexture",
+            "type": 3,
+            "value": 3488234885
+        },
+        {
+            "name": "nextTexture",
+            "type": 3,
+            "value": 3488234885
+        },
+        {
+            "name": "bodyColor",
+            "type": 4,
+            "value": {
+                "x": 1.0,
+                "y": 0.95,
+                "z": 0.82,
+                "w": 1.0
+            }
+        },
+        {
+            "name": "bodyDirection",
+            "type": 2,
+            "value": {
+                "x": -0.78,
+                "y": 0.47,
+                "z": -0.41,
+                "w": 0.0
+            }
+        },
+        {
+            "name": "blend",
+            "type": 0,
+            "value": 0.0
+        },
+        {
+            "name": "exposure",
+            "type": 0,
+            "value": 1.0
+        },
+        {
+            "name": "bodySize",
+            "type": 0,
+            "value": 4.6
+        },
+        {
+            "name": "bodyIntensity",
+            "type": 0,
+            "value": 9.0
+        }
+    ]
+}

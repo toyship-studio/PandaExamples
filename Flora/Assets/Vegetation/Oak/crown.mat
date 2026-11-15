@@ -1,0 +1,100 @@
+{
+    "shader": 59,
+    "inputs": [
+        {
+            "name": "roughnessFactor",
+            "type": 0,
+            "value": 0.6499999761581421
+        },
+        {
+            "name": "viewFade",
+            "type": 0,
+            "value": 0.5
+        },
+        {
+            "name": "canopyNormal",
+            "type": 0,
+            "value": 1.0
+        },
+        {
+            "name": "translucency",
+            "type": 0,
+            "value": 0.3499999940395355
+        },
+        {
+            "name": "seasonal",
+            "type": 1,
+            "value": 1
+        },
+        {
+            "name": "seasonLeafOutStart",
+            "type": 0,
+            "value": 0.03999999910593033
+        },
+        {
+            "name": "seasonLeafOutEnd",
+            "type": 0,
+            "value": 0.11999999731779099
+        },
+        {
+            "name": "seasonTurnStart",
+            "type": 0,
+            "value": 0.5320000052452087
+        },
+        {
+            "name": "seasonTurnEnd",
+            "type": 0,
+            "value": 0.6520000100135803
+        },
+        {
+            "name": "seasonTurnLength",
+            "type": 0,
+            "value": 0.03999999910593033
+        },
+        {
+            "name": "seasonColorBShare",
+            "type": 0,
+            "value": 0.30000001192092896
+        },
+        {
+            "name": "seasonHoldA",
+            "type": 0,
+            "value": 0.0820000022649765
+        },
+        {
+            "name": "seasonHoldB",
+            "type": 0,
+            "value": 0.07999999821186066
+        },
+        {
+            "name": "seasonHoldSpread",
+            "type": 0,
+            "value": 0.6000000238418579
+        },
+        {
+            "name": "seasonTreeSpread",
+            "type": 0,
+            "value": 0.029999999329447746
+        },
+        {
+            "name": "seasonColorA",
+            "type": 4,
+            "value": {
+                "x": 0.7400000095367432,
+                "y": 0.41999998688697815,
+                "z": 0.10999999940395355,
+                "w": 1.0
+            }
+        },
+        {
+            "name": "seasonColorB",
+            "type": 4,
+            "value": {
+                "x": 0.8299999833106995,
+                "y": 0.6200000047683716,
+                "z": 0.12999999523162842,
+                "w": 1.0
+            }
+        }
+    ]
+}

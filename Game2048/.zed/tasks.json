@@ -1,0 +1,17 @@
+[
+    {
+        "label": "Build Debug",
+        "command": "\"./Scripts/Game2048/scripts/build_scripts.sh\"",
+        "args": ["debug"]
+    },
+    {
+        "label": "Build Release",
+        "command": "\"./Scripts/Game2048/scripts/build_scripts.sh\"",
+        "args": ["release"]
+    },
+    {
+        "label": "Open in Xcode",
+        "command": "open",
+        "args": ["\"Game2048.xcodeproj\""]
+    }
+]

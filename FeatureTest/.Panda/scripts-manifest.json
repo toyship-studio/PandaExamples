@@ -1,0 +1,30 @@
+{
+    "scripts": [
+        {
+            "name": "Showcase",
+            "scriptFields": [
+                {
+                    "fieldId": 1090689284,
+                    "name": "views",
+                    "type": "entity",
+                    "list": true,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 2178347887,
+                    "name": "skies",
+                    "type": "entity",
+                    "list": true,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 307538673,
+                    "name": "suns",
+                    "type": "entity",
+                    "list": true,
+                    "kind": ""
+                }
+            ]
+        }
+    ]
+}

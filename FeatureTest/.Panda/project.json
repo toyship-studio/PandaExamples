@@ -1,0 +1,21 @@
+{
+    "name": "FeatureTest",
+    "language": "cpp",
+    "startWorld": "Assets/showcase.world",
+    "shaderFeatures": [
+        "lights",
+        "lamps",
+        "shadows",
+        "environment",
+        "ssao"
+    ],
+    "mcp": {
+        "enabled": true,
+        "port": 7717
+    },
+    "shadows": {
+        "cascadeCount": 4,
+        "tileSize": 2048,
+        "distance": 60.0
+    }
+}

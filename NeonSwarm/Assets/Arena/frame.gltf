@@ -1,0 +1,108 @@
+{
+ "asset": {
+  "version": "2.0"
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "name": "frame",
+   "mesh": 0
+  }
+ ],
+ "meshes": [
+  {
+   "name": "frame",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "frame"
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 810,
+   "type": "VEC3",
+   "min": [
+    -23.009999999999998,
+    -0.13,
+    -15.01
+   ],
+   "max": [
+    23.009999999999998,
+    0.13,
+    15.01
+   ]
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 810,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 810,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5125,
+   "count": 4224,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 9720,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 9720,
+   "byteLength": 9720,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 19440,
+   "byteLength": 6480,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 25920,
+   "byteLength": 16896,
+   "target": 34963
+  }
+ ],
+ "buffers": [
+  {
+   "uri": "frame.bin",
+   "byteLength": 42816
+  }
+ ]
+}

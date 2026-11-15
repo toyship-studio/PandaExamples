@@ -1,0 +1,81 @@
+{
+    "id": 1232532639,
+    "type": 6,
+    "meta": {
+        "sourceHash": "3254953e1afe1135",
+        "materials": [
+            {
+                "name": "bark",
+                "baseColorTexturePath": "Assets/Vegetation/Rowan/rowan_bark.png",
+                "baseColorFactor": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0,
+                    "w": 1.0
+                },
+                "metallicRoughnessTexturePath": "",
+                "metallicFactor": 0.0,
+                "roughnessFactor": 0.8999999761581421,
+                "normalTexturePath": "",
+                "normalScale": 0.0,
+                "occlusionTexturePath": "",
+                "occlusionStrength": 0.0,
+                "emissiveTexturePath": "",
+                "emissiveFactor": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "alphaMode": 0,
+                "alphaCutoff": 0.5,
+                "doubleSided": false,
+                "emissiveStrength": 1.0,
+                "transmissionFactor": 0.0,
+                "materialAssetId": 2592941531
+            },
+            {
+                "name": "crown_0",
+                "baseColorTexturePath": "Assets/Vegetation/Rowan/rowan_0_branches.png",
+                "baseColorFactor": {
+                    "x": 0.6462349891662598,
+                    "y": 0.7361093759536743,
+                    "z": 0.8524373769760132,
+                    "w": 1.0
+                },
+                "metallicRoughnessTexturePath": "",
+                "metallicFactor": 0.0,
+                "roughnessFactor": 0.6499999761581421,
+                "normalTexturePath": "Assets/Vegetation/Rowan/rowan_0_branches_normal.png",
+                "normalScale": 1.0,
+                "occlusionTexturePath": "",
+                "occlusionStrength": 0.0,
+                "emissiveTexturePath": "",
+                "emissiveFactor": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "alphaMode": 1,
+                "alphaCutoff": 0.5,
+                "doubleSided": true,
+                "emissiveStrength": 1.0,
+                "transmissionFactor": 0.0,
+                "materialAssetId": 1210238787
+            }
+        ],
+        "primitiveMaterials": [
+            {
+                "submeshIndex": 0,
+                "primitiveIndex": 0,
+                "materialIndex": 0
+            },
+            {
+                "submeshIndex": 0,
+                "primitiveIndex": 1,
+                "materialIndex": 1
+            }
+        ]
+    }
+}

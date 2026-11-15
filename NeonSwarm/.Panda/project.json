@@ -1,0 +1,17 @@
+{
+    "name": "NeonSwarm",
+    "language": "zig",
+    "startWorld": "Assets/arena.world",
+    "shaderFeatures": [
+        "lights",
+        "lamps"
+    ],
+    "mcp": {
+        "enabled": true,
+        "port": 7717
+    },
+    "disabledModules": [
+        "dev.pandaengine.physics",
+        "dev.pandaengine.terrain"
+    ]
+}

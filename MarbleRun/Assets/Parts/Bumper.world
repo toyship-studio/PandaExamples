@@ -1,0 +1,191 @@
+{
+    "entities": [
+        {
+            "id": 1769893294,
+            "tagComponent": {
+                "tag": "Bumper"
+            },
+            "relationshipComponent": {
+                "parent": 0,
+                "children": [
+                    725181146
+                ]
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Bumper",
+                        "scriptFields": [
+                            {
+                                "name": "kick",
+                                "fieldId": 3029662402,
+                                "type": 1,
+                                "value": 9.0
+                            },
+                            {
+                                "name": "post",
+                                "fieldId": 123485790,
+                                "type": 2,
+                                "value": 725181146
+                            },
+                            {
+                                "name": "swells",
+                                "fieldId": 179996942,
+                                "type": 1,
+                                "value": 0.35
+                            }
+                        ]
+                    }
+                ]
+            },
+            "rigidbody3dComponent": {
+                "type": 0,
+                "fixedRotation": false
+            },
+            "sphereCollider3dComponent": {
+                "isSensor": false,
+                "offset": {
+                    "x": 0,
+                    "y": 0.5,
+                    "z": 0
+                },
+                "radius": 0.72,
+                "density": 1.0,
+                "friction": 0.6,
+                "restitution": 0.4
+            }
+        },
+        {
+            "id": 725181146,
+            "tagComponent": {
+                "tag": "Post"
+            },
+            "relationshipComponent": {
+                "parent": 1769893294,
+                "children": [
+                    1248749286,
+                    4056110830
+                ]
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "importedSubmeshComponent": {
+                "importedMesh": 1162413049,
+                "overrideMaterial": 0,
+                "submeshIndex": 0,
+                "primitiveIndex": 0
+            }
+        },
+        {
+            "id": 1248749286,
+            "tagComponent": {
+                "tag": "Post 2"
+            },
+            "relationshipComponent": {
+                "parent": 725181146,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "importedSubmeshComponent": {
+                "importedMesh": 1162413049,
+                "overrideMaterial": 0,
+                "submeshIndex": 0,
+                "primitiveIndex": 1
+            }
+        },
+        {
+            "id": 4056110830,
+            "tagComponent": {
+                "tag": "Post 3"
+            },
+            "relationshipComponent": {
+                "parent": 725181146,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "importedSubmeshComponent": {
+                "importedMesh": 1162413049,
+                "overrideMaterial": 0,
+                "submeshIndex": 0,
+                "primitiveIndex": 2
+            }
+        }
+    ]
+}

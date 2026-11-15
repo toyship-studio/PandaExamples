@@ -1,0 +1,200 @@
+{
+    "entities": [
+        {
+            "id": 1231540012,
+            "relationshipComponent": {
+                "parent": 0,
+                "children": [
+                    430638448,
+                    2764302715
+                ]
+            },
+            "tagComponent": {
+                "tag": "linden_1"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                }
+            }
+        },
+        {
+            "id": 430638448,
+            "relationshipComponent": {
+                "parent": 1231540012,
+                "children": [
+                    2430954289,
+                    3890371495
+                ]
+            },
+            "tagComponent": {
+                "tag": "linden_1"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                }
+            }
+        },
+        {
+            "id": 2430954289,
+            "relationshipComponent": {
+                "parent": 430638448,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "bark"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                }
+            },
+            "importedSubmeshComponent": {
+                "importedMesh": 2801506566,
+                "overrideMaterial": 0,
+                "submeshIndex": 0,
+                "primitiveIndex": 0
+            }
+        },
+        {
+            "id": 3890371495,
+            "relationshipComponent": {
+                "parent": 430638448,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "crown_1"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                }
+            },
+            "importedSubmeshComponent": {
+                "importedMesh": 2801506566,
+                "overrideMaterial": 0,
+                "submeshIndex": 0,
+                "primitiveIndex": 1
+            }
+        },
+        {
+            "id": 2764302715,
+            "relationshipComponent": {
+                "parent": 1231540012,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Leaf Fall"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.10176682472229004,
+                    "y": 6.459434509277344,
+                    "z": -0.13050532341003418
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 0.8807398844464223,
+                    "z": 1.0
+                }
+            },
+            "particleEmitterComponent": {
+                "playing": true,
+                "rate": 15.313,
+                "lifetime": 24.0,
+                "lifetimeVariation": 0.0,
+                "speed": 0.0,
+                "speedVariation": 0.0,
+                "spreadDegrees": 0.0,
+                "gravity": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "startSize": 0.0807,
+                "endSize": 0.0807,
+                "startColor": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0,
+                    "w": 1.0
+                },
+                "endColor": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0,
+                    "w": 1.0
+                },
+                "maxParticles": 386,
+                "material": 509099183,
+                "worldSpace": true,
+                "emitRadius": 6.199,
+                "turbulence": 0.0,
+                "world": 0,
+                "orientation": 2,
+                "spinDegrees": 0.0,
+                "reach": 37.84,
+                "drawDistance": 107.7
+            }
+        }
+    ]
+}

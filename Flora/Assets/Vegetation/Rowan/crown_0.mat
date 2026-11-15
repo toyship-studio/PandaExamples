@@ -1,0 +1,21 @@
+{
+    "shader": 59,
+    "parent": 4179363596,
+    "inputs": [
+        {
+            "name": "baseColorTexture",
+            "type": 3,
+            "value": 977318212
+        },
+        {
+            "name": "normalTexture",
+            "type": 3,
+            "value": 298010237
+        },
+        {
+            "name": "leafMapTexture",
+            "type": 3,
+            "value": 2480578664
+        }
+    ]
+}

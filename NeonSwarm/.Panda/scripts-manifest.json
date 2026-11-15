@@ -1,0 +1,288 @@
+{
+    "scripts": [
+        {
+            "name": "Game",
+            "scriptFields": [
+                {
+                    "fieldId": 1565166125,
+                    "name": "ship",
+                    "type": "world",
+                    "list": false,
+                    "kind": "world"
+                },
+                {
+                    "fieldId": 1430650983,
+                    "name": "shot",
+                    "type": "world",
+                    "list": false,
+                    "kind": "world"
+                },
+                {
+                    "fieldId": 2414485745,
+                    "name": "shard",
+                    "type": "world",
+                    "list": false,
+                    "kind": "world"
+                },
+                {
+                    "fieldId": 3389631437,
+                    "name": "drifter",
+                    "type": "world",
+                    "list": false,
+                    "kind": "world"
+                },
+                {
+                    "fieldId": 2095854549,
+                    "name": "hunter",
+                    "type": "world",
+                    "list": false,
+                    "kind": "world"
+                },
+                {
+                    "fieldId": 2704434052,
+                    "name": "dodger",
+                    "type": "world",
+                    "list": false,
+                    "kind": "world"
+                },
+                {
+                    "fieldId": 2669173008,
+                    "name": "splitter",
+                    "type": "world",
+                    "list": false,
+                    "kind": "world"
+                },
+                {
+                    "fieldId": 3537655442,
+                    "name": "splinter",
+                    "type": "world",
+                    "list": false,
+                    "kind": "world"
+                },
+                {
+                    "fieldId": 3991048744,
+                    "name": "dasher",
+                    "type": "world",
+                    "list": false,
+                    "kind": "world"
+                },
+                {
+                    "fieldId": 2307463663,
+                    "name": "well",
+                    "type": "world",
+                    "list": false,
+                    "kind": "world"
+                },
+                {
+                    "fieldId": 3338208283,
+                    "name": "floor",
+                    "type": "material",
+                    "list": false,
+                    "kind": "material"
+                },
+                {
+                    "fieldId": 43915205,
+                    "name": "sparks",
+                    "type": "entity",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 3427898962,
+                    "name": "lamps",
+                    "type": "entity",
+                    "list": true,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 2257160430,
+                    "name": "font",
+                    "type": "font",
+                    "list": false,
+                    "kind": "font"
+                }
+            ]
+        },
+        {
+            "name": "FollowCamera",
+            "scriptFields": [
+                {
+                    "fieldId": 4018883601,
+                    "name": "width",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 36726552,
+                    "name": "depth",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 2350037800,
+                    "name": "tilt",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 1080715555,
+                    "name": "follows",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 1915174601,
+                    "name": "margin",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                }
+            ]
+        },
+        {
+            "name": "NeonSign",
+            "scriptFields": [
+                {
+                    "fieldId": 3024040438,
+                    "name": "upper",
+                    "type": "material",
+                    "list": false,
+                    "kind": "material"
+                },
+                {
+                    "fieldId": 3026485495,
+                    "name": "lower",
+                    "type": "material",
+                    "list": false,
+                    "kind": "material"
+                },
+                {
+                    "fieldId": 3833477399,
+                    "name": "glow",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                }
+            ]
+        },
+        {
+            "name": "Music",
+            "scriptFields": [
+                {
+                    "fieldId": 2530312027,
+                    "name": "pad",
+                    "type": "entity",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 1132133585,
+                    "name": "bass",
+                    "type": "entity",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 1255541591,
+                    "name": "drums",
+                    "type": "entity",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 3470076648,
+                    "name": "lead",
+                    "type": "entity",
+                    "list": false,
+                    "kind": ""
+                }
+            ]
+        },
+        {
+            "name": "Sounds",
+            "scriptFields": [
+                {
+                    "fieldId": 3914454941,
+                    "name": "shot",
+                    "type": "asset",
+                    "list": false,
+                    "kind": "audio"
+                },
+                {
+                    "fieldId": 1447475297,
+                    "name": "blast",
+                    "type": "asset",
+                    "list": false,
+                    "kind": "audio"
+                },
+                {
+                    "fieldId": 4174872450,
+                    "name": "boom",
+                    "type": "asset",
+                    "list": false,
+                    "kind": "audio"
+                },
+                {
+                    "fieldId": 1000476051,
+                    "name": "shard",
+                    "type": "asset",
+                    "list": false,
+                    "kind": "audio"
+                },
+                {
+                    "fieldId": 1631200695,
+                    "name": "warp",
+                    "type": "asset",
+                    "list": false,
+                    "kind": "audio"
+                },
+                {
+                    "fieldId": 2817675981,
+                    "name": "dash",
+                    "type": "asset",
+                    "list": false,
+                    "kind": "audio"
+                },
+                {
+                    "fieldId": 743883842,
+                    "name": "hit",
+                    "type": "asset",
+                    "list": false,
+                    "kind": "audio"
+                },
+                {
+                    "fieldId": 4145738197,
+                    "name": "death",
+                    "type": "asset",
+                    "list": false,
+                    "kind": "audio"
+                },
+                {
+                    "fieldId": 512659614,
+                    "name": "start_clip",
+                    "type": "asset",
+                    "list": false,
+                    "kind": "audio"
+                },
+                {
+                    "fieldId": 161780174,
+                    "name": "power",
+                    "type": "asset",
+                    "list": false,
+                    "kind": "audio"
+                },
+                {
+                    "fieldId": 886966855,
+                    "name": "over",
+                    "type": "asset",
+                    "list": false,
+                    "kind": "audio"
+                }
+            ]
+        }
+    ]
+}

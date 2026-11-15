@@ -1,0 +1,151 @@
+{
+    "entities": [
+        {
+            "id": 125531857,
+            "tagComponent": {
+                "tag": "SpringPad"
+            },
+            "relationshipComponent": {
+                "parent": 0,
+                "children": [
+                    970374953
+                ]
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Pad",
+                        "scriptFields": [
+                            {
+                                "name": "ahead",
+                                "fieldId": 2448895257,
+                                "type": 1,
+                                "value": 0.0
+                            },
+                            {
+                                "name": "up",
+                                "fieldId": 2977541981,
+                                "type": 1,
+                                "value": 12.0
+                            }
+                        ]
+                    }
+                ]
+            },
+            "rigidbody3dComponent": {
+                "type": 0,
+                "fixedRotation": false
+            },
+            "boxCollider3dComponent": {
+                "isSensor": true,
+                "offset": {
+                    "x": 0,
+                    "y": 0.35,
+                    "z": 0
+                },
+                "size": {
+                    "x": 1.9,
+                    "y": 0.7,
+                    "z": 1.9
+                },
+                "density": 1.0,
+                "friction": 0.6,
+                "restitution": 0.0
+            }
+        },
+        {
+            "id": 970374953,
+            "tagComponent": {
+                "tag": "Panel"
+            },
+            "relationshipComponent": {
+                "parent": 125531857,
+                "children": [
+                    983520056
+                ]
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0.04,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "importedSubmeshComponent": {
+                "importedMesh": 2743159828,
+                "overrideMaterial": 0,
+                "submeshIndex": 0,
+                "primitiveIndex": 0
+            }
+        },
+        {
+            "id": 983520056,
+            "tagComponent": {
+                "tag": "Panel 2"
+            },
+            "relationshipComponent": {
+                "parent": 970374953,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "importedSubmeshComponent": {
+                "importedMesh": 2743159828,
+                "overrideMaterial": 0,
+                "submeshIndex": 0,
+                "primitiveIndex": 1
+            }
+        }
+    ]
+}

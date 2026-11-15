@@ -1,0 +1,65 @@
+{
+    "shader": 957765806,
+    "inputs": [
+        {
+            "name": "window",
+            "type": 2,
+            "value": {
+                "x": 240,
+                "y": 136,
+                "z": 136,
+                "w": 0
+            }
+        },
+        {
+            "name": "brush",
+            "type": 2,
+            "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+            }
+        },
+        {
+            "name": "ringColor",
+            "type": 4,
+            "value": {
+                "x": 1,
+                "y": 0.95,
+                "z": 0.86,
+                "w": 0.55
+            }
+        },
+        {
+            "name": "deep",
+            "type": 4,
+            "value": {
+                "x": 0.05,
+                "y": 0.045,
+                "z": 0.08,
+                "w": 1
+            }
+        },
+        {
+            "name": "glow",
+            "type": 0,
+            "value": 1.1
+        },
+        {
+            "name": "grains",
+            "type": 3,
+            "value": 0
+        },
+        {
+            "name": "daylight",
+            "type": 3,
+            "value": 0
+        },
+        {
+            "name": "backdrop",
+            "type": 3,
+            "value": 475970013
+        }
+    ]
+}

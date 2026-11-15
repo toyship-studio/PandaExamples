@@ -1,0 +1,15 @@
+{
+    "shader": 2,
+    "inputs": [
+        {
+            "name": "picture",
+            "type": 3,
+            "value": 3620737204
+        },
+        {
+            "name": "exposure",
+            "type": 0,
+            "value": 1.0
+        }
+    ]
+}

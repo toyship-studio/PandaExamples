@@ -1,0 +1,114 @@
+{
+    "entities": [
+        {
+            "id": 4010807518,
+            "tagComponent": {
+                "tag": "Gem"
+            },
+            "relationshipComponent": {
+                "parent": 0,
+                "children": [
+                    1781534467
+                ]
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Gem",
+                        "scriptFields": [
+                            {
+                                "name": "stone",
+                                "fieldId": 409958799,
+                                "type": 2,
+                                "value": 1781534467
+                            },
+                            {
+                                "name": "turns",
+                                "fieldId": 3307526166,
+                                "type": 1,
+                                "value": 110.0
+                            },
+                            {
+                                "name": "sways",
+                                "fieldId": 2813750587,
+                                "type": 1,
+                                "value": 0.12
+                            }
+                        ]
+                    }
+                ]
+            },
+            "rigidbody3dComponent": {
+                "type": 0,
+                "fixedRotation": false
+            },
+            "sphereCollider3dComponent": {
+                "isSensor": true,
+                "offset": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "radius": 0.75,
+                "density": 1.0,
+                "friction": 0.6,
+                "restitution": 0.0
+            }
+        },
+        {
+            "id": 1781534467,
+            "tagComponent": {
+                "tag": "Stone"
+            },
+            "relationshipComponent": {
+                "parent": 4010807518,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "importedSubmeshComponent": {
+                "importedMesh": 2101811390,
+                "overrideMaterial": 0,
+                "submeshIndex": 0,
+                "primitiveIndex": 0
+            }
+        }
+    ]
+}

@@ -1,0 +1,44 @@
+{
+    "scripts": [
+        {
+            "name": "Game",
+            "scriptFields": [
+                {
+                    "fieldId": 2071726197,
+                    "name": "glass",
+                    "type": "material",
+                    "list": false,
+                    "kind": "material"
+                },
+                {
+                    "fieldId": 1643859276,
+                    "name": "levels",
+                    "type": "texture",
+                    "list": true,
+                    "kind": "texture"
+                },
+                {
+                    "fieldId": 4061421354,
+                    "name": "backdrops",
+                    "type": "texture",
+                    "list": true,
+                    "kind": "texture"
+                },
+                {
+                    "fieldId": 2607952445,
+                    "name": "fish",
+                    "type": "texture",
+                    "list": false,
+                    "kind": "texture"
+                },
+                {
+                    "fieldId": 2257160430,
+                    "name": "font",
+                    "type": "font",
+                    "list": false,
+                    "kind": "font"
+                }
+            ]
+        }
+    ]
+}

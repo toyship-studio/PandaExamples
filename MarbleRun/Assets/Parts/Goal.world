@@ -1,0 +1,227 @@
+{
+    "entities": [
+        {
+            "id": 1986774162,
+            "tagComponent": {
+                "tag": "Goal"
+            },
+            "relationshipComponent": {
+                "parent": 0,
+                "children": [
+                    826649074,
+                    3443229460
+                ]
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Goal",
+                        "scriptFields": [
+                            {
+                                "name": "ring",
+                                "fieldId": 3864198430,
+                                "type": 2,
+                                "value": 826649074
+                            },
+                            {
+                                "name": "confetti",
+                                "fieldId": 2120830228,
+                                "type": 2,
+                                "value": 3443229460
+                            },
+                            {
+                                "name": "turns",
+                                "fieldId": 4107987576,
+                                "type": 1,
+                                "value": 40.0
+                            }
+                        ]
+                    }
+                ]
+            },
+            "rigidbody3dComponent": {
+                "type": 0,
+                "fixedRotation": false
+            },
+            "boxCollider3dComponent": {
+                "isSensor": true,
+                "offset": {
+                    "x": 0,
+                    "y": 1.5,
+                    "z": 0
+                },
+                "size": {
+                    "x": 3,
+                    "y": 3,
+                    "z": 0.6
+                },
+                "density": 1.0,
+                "friction": 0.6,
+                "restitution": 0.0
+            }
+        },
+        {
+            "id": 826649074,
+            "tagComponent": {
+                "tag": "Ring"
+            },
+            "relationshipComponent": {
+                "parent": 1986774162,
+                "children": [
+                    461752584
+                ]
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 1.45,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "importedSubmeshComponent": {
+                "importedMesh": 3204499422,
+                "overrideMaterial": 0,
+                "submeshIndex": 0,
+                "primitiveIndex": 0
+            }
+        },
+        {
+            "id": 461752584,
+            "tagComponent": {
+                "tag": "Ring 2"
+            },
+            "relationshipComponent": {
+                "parent": 826649074,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "importedSubmeshComponent": {
+                "importedMesh": 3204499422,
+                "overrideMaterial": 0,
+                "submeshIndex": 0,
+                "primitiveIndex": 1
+            }
+        },
+        {
+            "id": 3443229460,
+            "tagComponent": {
+                "tag": "Confetti"
+            },
+            "relationshipComponent": {
+                "parent": 1986774162,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 3.2,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.7071067811865475,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 0.7071067811865476
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "particleEmitterComponent": {
+                "playing": false,
+                "rate": 0.0,
+                "lifetime": 2.6,
+                "lifetimeVariation": 0.4,
+                "speed": 8.0,
+                "speedVariation": 0.6,
+                "spreadDegrees": 70.0,
+                "gravity": [
+                    0.0,
+                    -5.0,
+                    0.0
+                ],
+                "startSize": 0.16,
+                "endSize": 0.1,
+                "startColor": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1,
+                    "w": 1
+                },
+                "endColor": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1,
+                    "w": 1
+                },
+                "maxParticles": 600,
+                "material": 0,
+                "worldSpace": true,
+                "emitRadius": 0.6,
+                "turbulence": 1.5,
+                "world": 0,
+                "orientation": 3,
+                "spinDegrees": 360.0,
+                "reach": 0.0,
+                "drawDistance": 0.0
+            }
+        }
+    ]
+}

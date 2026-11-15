@@ -1,0 +1,46 @@
+{
+    "id": 4249646810,
+    "type": 6,
+    "meta": {
+        "sourceHash": "1d851772f2bf7af2",
+        "materials": [
+            {
+                "name": "grass",
+                "baseColorTexturePath": "Assets/Meadow/Tufts/grass3_grass.png",
+                "baseColorFactor": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0,
+                    "w": 1.0
+                },
+                "metallicRoughnessTexturePath": "",
+                "metallicFactor": 0.0,
+                "roughnessFactor": 1.0,
+                "normalTexturePath": "",
+                "normalScale": 0.0,
+                "occlusionTexturePath": "",
+                "occlusionStrength": 0.0,
+                "emissiveTexturePath": "",
+                "emissiveFactor": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "alphaMode": 1,
+                "alphaCutoff": 0.4972420632839203,
+                "doubleSided": true,
+                "emissiveStrength": 1.0,
+                "transmissionFactor": 0.0,
+                "materialAssetId": 4031073057
+            }
+        ],
+        "primitiveMaterials": [
+            {
+                "submeshIndex": 0,
+                "primitiveIndex": 0,
+                "materialIndex": 0
+            }
+        ]
+    }
+}

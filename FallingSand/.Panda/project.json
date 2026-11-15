@@ -1,0 +1,15 @@
+{
+    "name": "FallingSand",
+    "language": "rust",
+    "startWorld": "Assets/world.world",
+    "shaderFeatures": [],
+    "mcp": {
+        "enabled": true,
+        "port": 7717
+    },
+    "disabledModules": [
+        "dev.pandaengine.particles",
+        "dev.pandaengine.physics",
+        "dev.pandaengine.terrain"
+    ]
+}

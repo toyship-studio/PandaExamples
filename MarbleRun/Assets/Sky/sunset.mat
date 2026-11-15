@@ -1,0 +1,65 @@
+{
+    "shader": 1079266713,
+    "inputs": [
+        {
+            "name": "zenith",
+            "type": 4,
+            "value": {
+                "x": 0.27,
+                "y": 0.22,
+                "z": 0.5,
+                "w": 1.0
+            }
+        },
+        {
+            "name": "horizon",
+            "type": 4,
+            "value": {
+                "x": 1.0,
+                "y": 0.62,
+                "z": 0.42,
+                "w": 1.0
+            }
+        },
+        {
+            "name": "haze",
+            "type": 4,
+            "value": {
+                "x": 0.98,
+                "y": 0.66,
+                "z": 0.52,
+                "w": 1.0
+            }
+        },
+        {
+            "name": "sunGlow",
+            "type": 4,
+            "value": {
+                "x": 1.0,
+                "y": 0.55,
+                "z": 0.28,
+                "w": 1.0
+            }
+        },
+        {
+            "name": "brightness",
+            "type": 0,
+            "value": 0.85
+        },
+        {
+            "name": "sunSize",
+            "type": 0,
+            "value": 3.0
+        },
+        {
+            "name": "clouds",
+            "type": 0,
+            "value": 0.9
+        },
+        {
+            "name": "stars",
+            "type": 0,
+            "value": 0.0
+        }
+    ]
+}

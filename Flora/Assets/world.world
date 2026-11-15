@@ -1,0 +1,347 @@
+{
+    "entities": [
+        {
+            "id": 2323607595,
+            "relationshipComponent": {
+                "parent": 0,
+                "children": [
+                    3120260001,
+                    3120260006,
+                    3120260005,
+                    3120260003,
+                    3120260002,
+                    3120260004
+                ]
+            },
+            "tagComponent": {
+                "tag": "World"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 3120260001,
+            "relationshipComponent": {
+                "parent": 2323607595,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Camera"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.0,
+                    "y": 21.700000762939453,
+                    "z": 0.0
+                },
+                "rotation": {
+                    "x": 0.005969074554741383,
+                    "y": -0.9395495057106018,
+                    "z": 0.016399897634983063,
+                    "w": 0.3419680595397949
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                }
+            },
+            "cameraComponent": {
+                "isMain": true,
+                "camera": {
+                    "projectionType": 0,
+                    "fieldOfView": 60.0,
+                    "orthoSize": 1.0,
+                    "zNear": 0.20000000298023224,
+                    "zFar": 6000.0
+                },
+                "postprocessing": 0,
+                "postprocessingEnabled": true,
+                "bloomEnabled": true,
+                "bloomIntensity": 0.6000000238418579,
+                "bloomRadius": 1.0,
+                "autoExposureEnabled": true,
+                "autoExposureKey": 0.212,
+                "autoExposureSpeed": 2.0,
+                "autoExposureMin": 0.25,
+                "autoExposureMax": 16.0,
+                "tonemap": "agx",
+                "exposure": 0.0,
+                "antialiasing": true,
+                "ambientOcclusion": true,
+                "ambientOcclusionRadius": 0.6000000238418579,
+                "ambientOcclusionIntensity": 1.0
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "FloraTour",
+                        "scriptFields": [
+                            {
+                                "name": "land",
+                                "fieldId": 991014822,
+                                "type": 2,
+                                "value": 3120260006
+                            },
+                            {
+                                "name": "sun",
+                                "fieldId": 474661259,
+                                "type": 2,
+                                "value": 3120260002
+                            },
+                            {
+                                "name": "speed",
+                                "fieldId": 2938841014,
+                                "type": 1,
+                                "value": 3.5
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 3120260006,
+            "relationshipComponent": {
+                "parent": 2323607595,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Land"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -1024.0,
+                    "y": 0.0,
+                    "z": -1024.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "terrainComponent": {
+                "terrain": 3120265001,
+                "material": 3120265002,
+                "physicsEnabled": true
+            }
+        },
+        {
+            "id": 3120260005,
+            "relationshipComponent": {
+                "parent": 2323607595,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Season"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                }
+            },
+            "seasonComponent": {
+                "isMain": true,
+                "year": 0.25
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 3120260003,
+            "relationshipComponent": {
+                "parent": 2323607595,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Sky"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                }
+            },
+            "skyComponent": {
+                "isMain": true,
+                "material": 265329610,
+                "ambientColor": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0,
+                    "w": 1.0
+                },
+                "ambientIntensity": 0.135,
+                "fog": {
+                    "enabled": true,
+                    "density": 0.00205,
+                    "heightFalloff": 40.0,
+                    "baseHeight": 0.0,
+                    "startDistance": 0.0,
+                    "maxOpacity": 0.949999988079071,
+                    "tint": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0,
+                        "w": 1.0
+                    },
+                    "sunScatter": 0.15000000596046448,
+                    "affectSky": true
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 3120260002,
+            "relationshipComponent": {
+                "parent": 2323607595,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Sun"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "rotation": {
+                    "x": -0.21409788727760315,
+                    "y": 0.45178377628326416,
+                    "z": 0.11264234781265259,
+                    "w": 0.8586997389793396
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                }
+            },
+            "directionalLightComponent": {
+                "isMain": true,
+                "color": {
+                    "x": 0.9788801074028015,
+                    "y": 0.9094914793968201,
+                    "z": 0.8083146214485168,
+                    "w": 1.0
+                },
+                "intensity": 2.5,
+                "isEnabled": true,
+                "castShadows": true,
+                "shadowStrength": 1.0,
+                "shadowSoftness": 1.5
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "SunThroughAir",
+                        "scriptFields": [
+                            {
+                                "name": "sky",
+                                "fieldId": 3279450493,
+                                "type": 4,
+                                "value": 265329610
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 3120260004,
+            "relationshipComponent": {
+                "parent": 2323607595,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Wind"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                }
+            },
+            "windComponent": {
+                "isMain": true,
+                "strength": 0.25,
+                "speed": 1.600000023841858,
+                "gustiness": 0.6000000238418579,
+                "directionDegrees": 20.0
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        }
+    ]
+}

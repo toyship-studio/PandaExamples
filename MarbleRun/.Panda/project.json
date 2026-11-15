@@ -1,0 +1,23 @@
+{
+    "name": "MarbleRun",
+    "language": "c",
+    "startWorld": "Assets/Levels/Morning/level.world",
+    "shaderFeatures": [
+        "lights",
+        "shadows",
+        "environment",
+        "ssao"
+    ],
+    "shadows": {
+        "cascadeCount": 3,
+        "tileSize": 2048,
+        "distance": 90
+    },
+    "mcp": {
+        "enabled": true,
+        "port": 7717
+    },
+    "disabledModules": [
+        "dev.pandaengine.terrain"
+    ]
+}

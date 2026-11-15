@@ -1,0 +1,9 @@
+{
+    "name": "Platformer",
+    "startWorld": "Assets/menu.world",
+    "shaderFeatures": [],
+    "mcp": {
+        "enabled": true,
+        "port": 7717
+    }
+}

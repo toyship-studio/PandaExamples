@@ -1,0 +1,46 @@
+{
+    "shader": 59,
+    "parent": 3892602156,
+    "inputs": [
+        {
+            "name": "baseColorTexture",
+            "type": 3,
+            "value": 3761641767
+        },
+        {
+            "name": "metallicRoughnessTexture",
+            "type": 3,
+            "value": 0
+        },
+        {
+            "name": "normalTexture",
+            "type": 3,
+            "value": 3302313680
+        },
+        {
+            "name": "occlusionTexture",
+            "type": 3,
+            "value": 0
+        },
+        {
+            "name": "occlusionStrength",
+            "type": 0,
+            "value": 0.0
+        },
+        {
+            "name": "alphaCutoff",
+            "type": 0,
+            "value": 0.10000000149011612
+        },
+        {
+            "name": "viewFade",
+            "type": 0,
+            "value": 0.5
+        },
+        {
+            "name": "leafMapTexture",
+            "type": 3,
+            "value": 1685851416
+        }
+    ]
+}

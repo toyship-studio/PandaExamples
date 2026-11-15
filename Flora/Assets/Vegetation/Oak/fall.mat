@@ -1,0 +1,11 @@
+{
+    "shader": 262083029,
+    "parent": 3892602156,
+    "inputs": [
+        {
+            "name": "leafSize",
+            "type": 0,
+            "value": 0.1281
+        }
+    ]
+}

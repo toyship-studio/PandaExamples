@@ -1,0 +1,338 @@
+{
+    "scripts": [
+        {
+            "name": "ChaseCamera",
+            "scriptFields": [
+                {
+                    "fieldId": 2438598957,
+                    "name": "target",
+                    "type": "entity",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 674695727,
+                    "name": "distance",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 2528222551,
+                    "name": "height",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 1073946752,
+                    "name": "lookHeight",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 1274829924,
+                    "name": "positionSmoothTime",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 561329926,
+                    "name": "turnSpeed",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 170281849,
+                    "name": "avoidObstacles",
+                    "type": "integer",
+                    "list": false,
+                    "kind": ""
+                }
+            ]
+        },
+        {
+            "name": "JointCar",
+            "scriptFields": [
+                {
+                    "fieldId": 2816983404,
+                    "name": "wheelFrontLeft",
+                    "type": "entity",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 1303640185,
+                    "name": "wheelFrontRight",
+                    "type": "entity",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 346741269,
+                    "name": "wheelRearLeft",
+                    "type": "entity",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 332859566,
+                    "name": "wheelRearRight",
+                    "type": "entity",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 1233702733,
+                    "name": "driveWheels",
+                    "type": "integer",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 13764874,
+                    "name": "motorTorque",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 3299910290,
+                    "name": "maxSpeed",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 573899334,
+                    "name": "reverseSpeed",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 2577287400,
+                    "name": "brakeTorque",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 1693173839,
+                    "name": "handbrakeTorque",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 257761941,
+                    "name": "coastTorque",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 3054082247,
+                    "name": "maxSteerAngle",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 3222720760,
+                    "name": "steerGrip",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 4198799366,
+                    "name": "steerRate",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 1274722505,
+                    "name": "rideFrequency",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 3484785869,
+                    "name": "rideDamping",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 3560547396,
+                    "name": "wheelRadius",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                }
+            ]
+        },
+        {
+            "name": "RaycastCar",
+            "scriptFields": [
+                {
+                    "fieldId": 1079290639,
+                    "name": "wheelFrontLeft",
+                    "type": "entity",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 3524928384,
+                    "name": "wheelFrontRight",
+                    "type": "entity",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 1323040828,
+                    "name": "wheelRearLeft",
+                    "type": "entity",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 1201767945,
+                    "name": "wheelRearRight",
+                    "type": "entity",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 922384968,
+                    "name": "driveWheels",
+                    "type": "integer",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 3774226267,
+                    "name": "motorTorque",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 1428186237,
+                    "name": "maxSpeed",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 1353823101,
+                    "name": "reverseSpeed",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 3857604061,
+                    "name": "brakeTorque",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 2679902822,
+                    "name": "handbrakeTorque",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 1394166840,
+                    "name": "coastTorque",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 471481638,
+                    "name": "maxSteerAngle",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 3134771605,
+                    "name": "steerGrip",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 3968698687,
+                    "name": "steerRate",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 1133902280,
+                    "name": "rideFrequency",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 437911056,
+                    "name": "rideDamping",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 4063984481,
+                    "name": "wheelRadius",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 1660426273,
+                    "name": "suspensionTravel",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 2498755005,
+                    "name": "gripForward",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 3004482971,
+                    "name": "gripSide",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 2023245802,
+                    "name": "wheelRays",
+                    "type": "integer",
+                    "list": false,
+                    "kind": ""
+                }
+            ]
+        },
+        {
+            "name": "VehicleHud",
+            "scriptFields": []
+        }
+    ]
+}

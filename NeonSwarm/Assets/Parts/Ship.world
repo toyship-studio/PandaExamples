@@ -1,0 +1,182 @@
+{
+    "entities": [
+        {
+            "id": 3600586783,
+            "tagComponent": {
+                "tag": "Ship"
+            },
+            "relationshipComponent": {
+                "parent": 0,
+                "children": [
+                    1132923639,
+                    4146047292,
+                    871125795
+                ]
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 1132923639,
+            "tagComponent": {
+                "tag": "Hull"
+            },
+            "relationshipComponent": {
+                "parent": 3600586783,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "importedSubmeshComponent": {
+                "importedMesh": 3692374429,
+                "overrideMaterial": 0,
+                "submeshIndex": 0,
+                "primitiveIndex": 0
+            }
+        },
+        {
+            "id": 4146047292,
+            "tagComponent": {
+                "tag": "Cockpit"
+            },
+            "relationshipComponent": {
+                "parent": 3600586783,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "importedSubmeshComponent": {
+                "importedMesh": 3692374429,
+                "overrideMaterial": 0,
+                "submeshIndex": 0,
+                "primitiveIndex": 1
+            }
+        },
+        {
+            "id": 871125795,
+            "tagComponent": {
+                "tag": "Exhaust"
+            },
+            "relationshipComponent": {
+                "parent": 3600586783,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0.5
+                },
+                "rotation": {
+                    "x": 0.7071067811865476,
+                    "y": 0,
+                    "z": 0,
+                    "w": 0.7071067811865476
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "particleEmitterComponent": {
+                "playing": true,
+                "rate": 90.0,
+                "lifetime": 0.5,
+                "lifetimeVariation": 0.5,
+                "speed": 6.0,
+                "speedVariation": 0.5,
+                "spreadDegrees": 16.0,
+                "gravity": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "startSize": 0.26,
+                "endSize": 0.06,
+                "startColor": {
+                    "x": 0.4,
+                    "y": 0.9,
+                    "z": 1.0,
+                    "w": 1
+                },
+                "endColor": {
+                    "x": 0.3,
+                    "y": 0.2,
+                    "z": 1.0,
+                    "w": 0
+                },
+                "maxParticles": 200,
+                "material": 2171299560,
+                "worldSpace": true,
+                "emitRadius": 0.0,
+                "turbulence": 0.0,
+                "world": 0,
+                "orientation": 0,
+                "spinDegrees": 0.0,
+                "reach": 0.0,
+                "drawDistance": 0.0
+            }
+        }
+    ]
+}

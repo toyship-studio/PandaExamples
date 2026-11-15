@@ -1,0 +1,108 @@
+{
+ "asset": {
+  "version": "2.0"
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "name": "splitter",
+   "mesh": 0
+  }
+ ],
+ "meshes": [
+  {
+   "name": "splitter",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "splitter"
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 405,
+   "type": "VEC3",
+   "min": [
+    -0.695,
+    -0.075,
+    -0.695
+   ],
+   "max": [
+    0.695,
+    0.075,
+    0.695
+   ]
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 405,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 405,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5125,
+   "count": 1632,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 4860,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 4860,
+   "byteLength": 4860,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 9720,
+   "byteLength": 3240,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 12960,
+   "byteLength": 6528,
+   "target": 34963
+  }
+ ],
+ "buffers": [
+  {
+   "uri": "splitter.bin",
+   "byteLength": 19488
+  }
+ ]
+}

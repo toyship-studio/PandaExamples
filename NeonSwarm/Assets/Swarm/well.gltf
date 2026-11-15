@@ -1,0 +1,108 @@
+{
+ "asset": {
+  "version": "2.0"
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "name": "well",
+   "mesh": 0
+  }
+ ],
+ "meshes": [
+  {
+   "name": "well",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "well"
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 1170,
+   "type": "VEC3",
+   "min": [
+    -1.0404957451607164,
+    -0.09,
+    -1.0347958005998596
+   ],
+   "max": [
+    1.0404957451607164,
+    0.09,
+    1.0347958005998596
+   ]
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 1170,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 1170,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5125,
+   "count": 4704,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 14040,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 14040,
+   "byteLength": 14040,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 28080,
+   "byteLength": 9360,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 37440,
+   "byteLength": 18816,
+   "target": 34963
+  }
+ ],
+ "buffers": [
+  {
+   "uri": "well.bin",
+   "byteLength": 56256
+  }
+ ]
+}

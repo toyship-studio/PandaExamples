@@ -1,0 +1,41 @@
+{
+    "entities": [
+        {
+            "id": 2323607595,
+            "tagComponent": { "tag": "World" },
+            "relationshipComponent": { "parent": 0, "children": [732211536, 423811906] },
+            "transformComponent": {
+                "position": { "x": 0.0, "y": 0.0, "z": 0.0 },
+                "rotation": { "x": 0.0, "y": 0.0, "z": 0.0, "w": 1.0 },
+                "scale": { "x": 1.0, "y": 1.0, "z": 1.0 }
+            },
+            "scriptListComponent": { "scripts": [] }
+        },
+        {
+            "id": 732211536,
+            "tagComponent": { "tag": "Camera" },
+            "relationshipComponent": { "parent": 2323607595, "children": [] },
+            "transformComponent": {
+                "position": { "x": 0.0, "y": 0.0, "z": 4.0 },
+                "rotation": { "x": 0.0, "y": 0.0, "z": 0.0, "w": 1.0 },
+                "scale": { "x": 1.0, "y": 1.0, "z": 1.0 }
+            },
+            "cameraComponent": {
+                "isMain": true,
+                "camera": { "projectionType": 0, "fieldOfView": 70.0, "orthoSize": 1.0, "zNear": 0.1, "zFar": 1000.0 }
+            },
+            "scriptListComponent": { "scripts": [] }
+        },
+        {
+            "id": 423811906,
+            "tagComponent": { "tag": "Game" },
+            "relationshipComponent": { "parent": 2323607595, "children": [] },
+            "transformComponent": {
+                "position": { "x": 0.0, "y": 0.0, "z": 0.0 },
+                "rotation": { "x": 0.0, "y": 0.0, "z": 0.0, "w": 1.0 },
+                "scale": { "x": 1.0, "y": 1.0, "z": 1.0 }
+            },
+            "scriptListComponent": { "scripts": [{ "name": "GameController", "scriptFields": [] }] }
+        }
+    ]
+}

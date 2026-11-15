@@ -1,0 +1,16 @@
+{
+    "shader": 59,
+    "parent": 228243850,
+    "inputs": [
+        {
+            "name": "baseColorTexture",
+            "type": 3,
+            "value": 3280187742
+        },
+        {
+            "name": "normalTexture",
+            "type": 3,
+            "value": 3717037667
+        }
+    ]
+}

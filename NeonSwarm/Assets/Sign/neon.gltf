@@ -1,0 +1,108 @@
+{
+ "asset": {
+  "version": "2.0"
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "name": "neon",
+   "mesh": 0
+  }
+ ],
+ "meshes": [
+  {
+   "name": "neon",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "sign-neon"
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 891,
+   "type": "VEC3",
+   "min": [
+    -2.6999999999999997,
+    -0.07,
+    -0.07
+   ],
+   "max": [
+    2.6999999999999997,
+    1.47,
+    0.07
+   ]
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 891,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 891,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5125,
+   "count": 3744,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 10692,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 10692,
+   "byteLength": 10692,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 21384,
+   "byteLength": 7128,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 28512,
+   "byteLength": 14976,
+   "target": 34963
+  }
+ ],
+ "buffers": [
+  {
+   "uri": "neon.bin",
+   "byteLength": 43488
+  }
+ ]
+}

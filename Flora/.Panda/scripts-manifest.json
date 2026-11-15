@@ -1,0 +1,54 @@
+{
+    "scripts": [
+        {
+            "name": "FloraTour",
+            "scriptFields": [
+                {
+                    "fieldId": 991014822,
+                    "name": "land",
+                    "type": "entity",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 474661259,
+                    "name": "sun",
+                    "type": "entity",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 2938841014,
+                    "name": "speed",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                }
+            ]
+        },
+        {
+            "name": "SampleScript",
+            "scriptFields": [
+                {
+                    "fieldId": 3516922139,
+                    "name": "var",
+                    "type": "integer",
+                    "list": false,
+                    "kind": ""
+                }
+            ]
+        },
+        {
+            "name": "SunThroughAir",
+            "scriptFields": [
+                {
+                    "fieldId": 3279450493,
+                    "name": "sky",
+                    "type": "material",
+                    "list": false,
+                    "kind": "material"
+                }
+            ]
+        }
+    ]
+}

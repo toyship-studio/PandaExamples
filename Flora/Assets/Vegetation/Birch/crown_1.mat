@@ -1,0 +1,36 @@
+{
+    "shader": 59,
+    "parent": 302598629,
+    "inputs": [
+        {
+            "name": "baseColorTexture",
+            "type": 3,
+            "value": 1843049236
+        },
+        {
+            "name": "metallicRoughnessTexture",
+            "type": 3,
+            "value": 0
+        },
+        {
+            "name": "normalTexture",
+            "type": 3,
+            "value": 1425507012
+        },
+        {
+            "name": "occlusionTexture",
+            "type": 3,
+            "value": 0
+        },
+        {
+            "name": "occlusionStrength",
+            "type": 0,
+            "value": 0.0
+        },
+        {
+            "name": "leafMapTexture",
+            "type": 3,
+            "value": 2957568477
+        }
+    ]
+}

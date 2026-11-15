@@ -1,0 +1,9 @@
+{
+    "name": "PhysicsTest",
+    "startWorld": "Assets/Vehicle.world",
+    "shaderFeatures": ["lights", "lamps", "shadows", "environment", "ssao"],
+    "mcp": {
+        "enabled": true,
+        "port": 7717
+    }
+}

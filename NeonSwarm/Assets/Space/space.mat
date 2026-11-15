@@ -1,0 +1,30 @@
+{
+    "shader": 2349729503,
+    "inputs": [
+        {
+            "name": "deep",
+            "type": 4,
+            "value": {
+                "x": 0.02,
+                "y": 0.015,
+                "z": 0.06,
+                "w": 1
+            }
+        },
+        {
+            "name": "nebula",
+            "type": 4,
+            "value": {
+                "x": 0.16,
+                "y": 0.05,
+                "z": 0.3,
+                "w": 1
+            }
+        },
+        {
+            "name": "starGlow",
+            "type": 0,
+            "value": 2.2
+        }
+    ]
+}

@@ -1,0 +1,327 @@
+{
+    "scripts": [
+        {
+            "name": "FollowCamera",
+            "scriptFields": [
+                {
+                    "fieldId": 2812863778,
+                    "name": "target",
+                    "type": "entity",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 2466732851,
+                    "name": "minX",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 4168392605,
+                    "name": "maxX",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 2449955232,
+                    "name": "minY",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 809182569,
+                    "name": "viewHeight",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                }
+            ]
+        },
+        {
+            "name": "Parallax",
+            "scriptFields": [
+                {
+                    "fieldId": 371244833,
+                    "name": "target",
+                    "type": "entity",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 103398867,
+                    "name": "speed",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                }
+            ]
+        },
+        {
+            "name": "LevelDirector",
+            "scriptFields": [
+                {
+                    "fieldId": 4244447121,
+                    "name": "level",
+                    "type": "integer",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 371694212,
+                    "name": "player",
+                    "type": "entity",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 2103264651,
+                    "name": "thisWorld",
+                    "type": "world",
+                    "list": false,
+                    "kind": "world"
+                },
+                {
+                    "fieldId": 1280971616,
+                    "name": "nextWorld",
+                    "type": "world",
+                    "list": false,
+                    "kind": "world"
+                },
+                {
+                    "fieldId": 3495262722,
+                    "name": "menuWorld",
+                    "type": "world",
+                    "list": false,
+                    "kind": "world"
+                },
+                {
+                    "fieldId": 2835264480,
+                    "name": "titleFont",
+                    "type": "font",
+                    "list": false,
+                    "kind": "font"
+                }
+            ]
+        },
+        {
+            "name": "MainMenu",
+            "scriptFields": [
+                {
+                    "fieldId": 731254554,
+                    "name": "level1",
+                    "type": "world",
+                    "list": false,
+                    "kind": "world"
+                },
+                {
+                    "fieldId": 714476935,
+                    "name": "level2",
+                    "type": "world",
+                    "list": false,
+                    "kind": "world"
+                },
+                {
+                    "fieldId": 697699316,
+                    "name": "level3",
+                    "type": "world",
+                    "list": false,
+                    "kind": "world"
+                },
+                {
+                    "fieldId": 2889781454,
+                    "name": "titleFont",
+                    "type": "font",
+                    "list": false,
+                    "kind": "font"
+                }
+            ]
+        },
+        {
+            "name": "Mob",
+            "scriptFields": [
+                {
+                    "fieldId": 289609572,
+                    "name": "sprite",
+                    "type": "entity",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 612029739,
+                    "name": "kind",
+                    "type": "integer",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 3570738405,
+                    "name": "patrolMin",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 3739794523,
+                    "name": "patrolMax",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 405251528,
+                    "name": "speed",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 1734809360,
+                    "name": "chaseSpeed",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 936010534,
+                    "name": "sight",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 3489379063,
+                    "name": "health",
+                    "type": "integer",
+                    "list": false,
+                    "kind": ""
+                }
+            ]
+        },
+        {
+            "name": "Player",
+            "scriptFields": [
+                {
+                    "fieldId": 2886141935,
+                    "name": "sprite",
+                    "type": "entity",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 2564606311,
+                    "name": "run",
+                    "type": "texture",
+                    "list": false,
+                    "kind": "texture"
+                },
+                {
+                    "fieldId": 2110168076,
+                    "name": "rest",
+                    "type": "texture",
+                    "list": false,
+                    "kind": "texture"
+                },
+                {
+                    "fieldId": 1707228502,
+                    "name": "jump",
+                    "type": "texture",
+                    "list": false,
+                    "kind": "texture"
+                },
+                {
+                    "fieldId": 813245873,
+                    "name": "speed",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 2391813193,
+                    "name": "jumpSpeed",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                }
+            ]
+        },
+        {
+            "name": "Coin",
+            "scriptFields": [
+                {
+                    "fieldId": 170226803,
+                    "name": "sprite",
+                    "type": "entity",
+                    "list": false,
+                    "kind": ""
+                }
+            ]
+        },
+        {
+            "name": "Bonfire",
+            "scriptFields": [
+                {
+                    "fieldId": 1208190795,
+                    "name": "sprite",
+                    "type": "entity",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 642864258,
+                    "name": "flames",
+                    "type": "texture",
+                    "list": false,
+                    "kind": "texture"
+                },
+                {
+                    "fieldId": 1738880559,
+                    "name": "lit",
+                    "type": "integer",
+                    "list": false,
+                    "kind": ""
+                }
+            ]
+        },
+        {
+            "name": "ExitGate",
+            "scriptFields": [
+                {
+                    "fieldId": 341415729,
+                    "name": "sprite",
+                    "type": "entity",
+                    "list": false,
+                    "kind": ""
+                }
+            ]
+        },
+        {
+            "name": "SpriteLoop",
+            "scriptFields": [
+                {
+                    "fieldId": 2614929195,
+                    "name": "sheet",
+                    "type": "texture",
+                    "list": false,
+                    "kind": "texture"
+                },
+                {
+                    "fieldId": 3136363218,
+                    "name": "frames",
+                    "type": "integer",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 2303667828,
+                    "name": "frameTime",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                }
+            ]
+        }
+    ]
+}

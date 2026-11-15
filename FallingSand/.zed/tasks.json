@@ -1,0 +1,27 @@
+[
+    {
+        "label": "Build Debug",
+        "command": "\"./Scripts/FallingSand/scripts/build_scripts.sh\"",
+        "args": ["debug"]
+    },
+    {
+        "label": "Build Release",
+        "command": "\"./Scripts/FallingSand/scripts/build_scripts.sh\"",
+        "args": ["release"]
+    },
+    {
+        "label": "Open Game in Xcode: macOS",
+        "command": "\"./Scripts/FallingSand/scripts/open_export.sh\"",
+        "args": ["macos-debug"]
+    },
+    {
+        "label": "Open Game in Xcode: iOS",
+        "command": "\"./Scripts/FallingSand/scripts/open_export.sh\"",
+        "args": ["ios-debug"]
+    },
+    {
+        "label": "Open Game in Visual Studio",
+        "command": "\"./Scripts/FallingSand/scripts/open_export.sh\"",
+        "args": ["windows-debug"]
+    }
+]

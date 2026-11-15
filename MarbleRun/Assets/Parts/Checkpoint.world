@@ -1,0 +1,189 @@
+{
+    "entities": [
+        {
+            "id": 1856962253,
+            "tagComponent": {
+                "tag": "Checkpoint"
+            },
+            "relationshipComponent": {
+                "parent": 0,
+                "children": [
+                    830748338,
+                    1356349122
+                ]
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Checkpoint",
+                        "scriptFields": [
+                            {
+                                "name": "flag",
+                                "fieldId": 279018721,
+                                "type": 2,
+                                "value": 1356349122
+                            },
+                            {
+                                "name": "climbs",
+                                "fieldId": 3268993409,
+                                "type": 1,
+                                "value": 1.8
+                            }
+                        ]
+                    }
+                ]
+            },
+            "rigidbody3dComponent": {
+                "type": 0,
+                "fixedRotation": false
+            },
+            "boxCollider3dComponent": {
+                "isSensor": true,
+                "offset": {
+                    "x": 0,
+                    "y": 1.5,
+                    "z": 0
+                },
+                "size": {
+                    "x": 6.4,
+                    "y": 3,
+                    "z": 1
+                },
+                "density": 1.0,
+                "friction": 0.6,
+                "restitution": 0.0
+            }
+        },
+        {
+            "id": 830748338,
+            "tagComponent": {
+                "tag": "Pole"
+            },
+            "relationshipComponent": {
+                "parent": 1856962253,
+                "children": [
+                    2337015833
+                ]
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -2.6,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "importedSubmeshComponent": {
+                "importedMesh": 2105857953,
+                "overrideMaterial": 0,
+                "submeshIndex": 0,
+                "primitiveIndex": 0
+            }
+        },
+        {
+            "id": 2337015833,
+            "tagComponent": {
+                "tag": "Pole 2"
+            },
+            "relationshipComponent": {
+                "parent": 830748338,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "importedSubmeshComponent": {
+                "importedMesh": 2105857953,
+                "overrideMaterial": 0,
+                "submeshIndex": 0,
+                "primitiveIndex": 1
+            }
+        },
+        {
+            "id": 1356349122,
+            "tagComponent": {
+                "tag": "Flag"
+            },
+            "relationshipComponent": {
+                "parent": 1856962253,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -2.6,
+                    "y": 0.75,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "importedSubmeshComponent": {
+                "importedMesh": 1904831580,
+                "overrideMaterial": 0,
+                "submeshIndex": 0,
+                "primitiveIndex": 0
+            }
+        }
+    ]
+}

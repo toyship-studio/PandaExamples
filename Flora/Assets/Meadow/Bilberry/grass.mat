@@ -1,0 +1,140 @@
+{
+    "shader": 62,
+    "inputs": [
+        {
+            "name": "baseColorTexture",
+            "type": 3,
+            "value": 2357195829
+        },
+        {
+            "name": "baseColorFactor",
+            "type": 4,
+            "value": {
+                "x": 0.77,
+                "y": 0.78,
+                "z": 0.78,
+                "w": 1.0
+            }
+        },
+        {
+            "name": "metallicRoughnessTexture",
+            "type": 3,
+            "value": 0
+        },
+        {
+            "name": "metallicFactor",
+            "type": 0,
+            "value": 0.0
+        },
+        {
+            "name": "roughnessFactor",
+            "type": 0,
+            "value": 0.9800000190734863
+        },
+        {
+            "name": "normalTexture",
+            "type": 3,
+            "value": 0
+        },
+        {
+            "name": "normalScale",
+            "type": 0,
+            "value": 0.0
+        },
+        {
+            "name": "occlusionTexture",
+            "type": 3,
+            "value": 0
+        },
+        {
+            "name": "occlusionStrength",
+            "type": 0,
+            "value": 0.0
+        },
+        {
+            "name": "emissiveTexture",
+            "type": 3,
+            "value": 0
+        },
+        {
+            "name": "emissiveFactor",
+            "type": 4,
+            "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            }
+        },
+        {
+            "name": "alphaMode",
+            "type": 1,
+            "value": 1
+        },
+        {
+            "name": "alphaCutoff",
+            "type": 0,
+            "value": 0.41999998688697815
+        },
+        {
+            "name": "doubleSided",
+            "type": 1,
+            "value": 1
+        },
+        {
+            "name": "emissiveIntensity",
+            "type": 0,
+            "value": 1.0
+        },
+        {
+            "name": "transmissionFactor",
+            "type": 0,
+            "value": 0.0
+        },
+        {
+            "name": "viewFade",
+            "type": 0,
+            "value": 0.14000000059604645
+        },
+        {
+            "name": "windStrength",
+            "type": 0,
+            "value": 0.4000000059604645
+        },
+        {
+            "name": "windGustiness",
+            "type": 0,
+            "value": 0.6000000238418579
+        },
+        {
+            "name": "rootColor",
+            "type": 4,
+            "value": {
+                "x": 0.4099999964237213,
+                "y": 0.4300000071525574,
+                "z": 0.4000000059604645,
+                "w": 1.0
+            }
+        },
+        {
+            "name": "tipColor",
+            "type": 4,
+            "value": {
+                "x": 0.9700000286102295,
+                "y": 1.0,
+                "z": 0.9700000286102295,
+                "w": 1.0
+            }
+        },
+        {
+            "name": "grassFade",
+            "type": 2,
+            "value": {
+                "x": 1000000.0,
+                "y": 2000000.0,
+                "z": 0.0,
+                "w": 0.0
+            }
+        }
+    ]
+}

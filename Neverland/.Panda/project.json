@@ -1,0 +1,22 @@
+{
+    "name": "Neverland",
+    "startWorld": "Assets/world.world",
+    "shaderFeatures": [
+        "lights",
+        "shadows",
+        "environment"
+    ],
+    "disabledModules": [
+        "dev.pandaengine.physics",
+        "dev.pandaengine.terrain"
+    ],
+    "mcp": {
+        "enabled": true,
+        "port": 7717
+    },
+    "shadows": {
+        "cascadeCount": 2,
+        "tileSize": 2048,
+        "distance": 60.0
+    }
+}

@@ -1,0 +1,108 @@
+{
+ "asset": {
+  "version": "2.0"
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "name": "Cloud",
+   "mesh": 0
+  }
+ ],
+ "meshes": [
+  {
+   "name": "Cloud",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "cloud"
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 2925,
+   "type": "VEC3",
+   "min": [
+    -6.9,
+    -2.5,
+    -4.3
+   ],
+   "max": [
+    6.800000000000001,
+    2.68,
+    4.2
+   ]
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 2925,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 2925,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5125,
+   "count": 14256,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 35100,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 35100,
+   "byteLength": 35100,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 70200,
+   "byteLength": 23400,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 93600,
+   "byteLength": 57024,
+   "target": 34963
+  }
+ ],
+ "buffers": [
+  {
+   "uri": "Cloud.bin",
+   "byteLength": 150624
+  }
+ ]
+}

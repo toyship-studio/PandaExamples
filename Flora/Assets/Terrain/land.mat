@@ -1,0 +1,50 @@
+{
+    "shader": 23,
+    "inputs": [
+        {
+            "name": "layer1Texture",
+            "type": 3,
+            "value": 1776916398
+        },
+        {
+            "name": "layer2Texture",
+            "type": 3,
+            "value": 1595206763
+        },
+        {
+            "name": "layer3Texture",
+            "type": 3,
+            "value": 1149239891
+        },
+        {
+            "name": "layer4Texture",
+            "type": 3,
+            "value": 2862379940
+        },
+        {
+            "name": "grassSeason",
+            "type": 2,
+            "value": {
+                "x": 0.037,
+                "y": 0.17,
+                "z": 0.428,
+                "w": 0.753
+            }
+        },
+        {
+            "name": "dryGrassColor",
+            "type": 4,
+            "value": {
+                "x": 0.507,
+                "y": 0.446,
+                "z": 0.344,
+                "w": 0.955
+            }
+        },
+        {
+            "name": "farGrassContrast",
+            "type": 0,
+            "value": 1.0
+        }
+    ]
+}

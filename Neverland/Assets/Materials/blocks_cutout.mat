@@ -1,0 +1,70 @@
+{
+    "shader": 481419261,
+    "inputs": [
+        {
+            "name": "baseColorTexture",
+            "type": 3,
+            "value": 3739400337
+        },
+        {
+            "name": "emissiveTexture",
+            "type": 3,
+            "value": 2013482543
+        },
+        {
+            "name": "baseColorFactor",
+            "type": 4,
+            "value": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0,
+                "w": 1.0
+            }
+        },
+        {
+            "name": "lampColor",
+            "type": 4,
+            "value": {
+                "x": 1.0,
+                "y": 0.86,
+                "z": 0.66,
+                "w": 1.0
+            }
+        },
+        {
+            "name": "emissiveFactor",
+            "type": 4,
+            "value": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0,
+                "w": 1.0
+            }
+        },
+        {
+            "name": "alphaMode",
+            "type": 1,
+            "value": 1
+        },
+        {
+            "name": "alphaCutoff",
+            "type": 0,
+            "value": 0.5
+        },
+        {
+            "name": "doubleSided",
+            "type": 1,
+            "value": 1
+        },
+        {
+            "name": "emissiveIntensity",
+            "type": 0,
+            "value": 2.2
+        },
+        {
+            "name": "lampIntensity",
+            "type": 0,
+            "value": 1.0
+        }
+    ]
+}

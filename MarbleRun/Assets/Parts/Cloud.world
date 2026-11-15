@@ -1,0 +1,92 @@
+{
+    "entities": [
+        {
+            "id": 713648829,
+            "tagComponent": {
+                "tag": "Cloud"
+            },
+            "relationshipComponent": {
+                "parent": 0,
+                "children": [
+                    1667853315
+                ]
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Cloud",
+                        "scriptFields": [
+                            {
+                                "name": "speed",
+                                "fieldId": 4226639751,
+                                "type": 1,
+                                "value": 0.8
+                            },
+                            {
+                                "name": "range",
+                                "fieldId": 3092894865,
+                                "type": 1,
+                                "value": 70.0
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 1667853315,
+            "tagComponent": {
+                "tag": "Puffs"
+            },
+            "relationshipComponent": {
+                "parent": 713648829,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "importedSubmeshComponent": {
+                "importedMesh": 2203450433,
+                "overrideMaterial": 0,
+                "submeshIndex": 0,
+                "primitiveIndex": 0
+            }
+        }
+    ]
+}

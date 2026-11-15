@@ -1,0 +1,464 @@
+{
+    "scripts": [
+        {
+            "name": "Bumper",
+            "scriptFields": [
+                {
+                    "fieldId": 3029662402,
+                    "name": "kick",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 123485790,
+                    "name": "post",
+                    "type": "entity",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 179996942,
+                    "name": "swells",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                }
+            ]
+        },
+        {
+            "name": "Checkpoint",
+            "scriptFields": [
+                {
+                    "fieldId": 279018721,
+                    "name": "flag",
+                    "type": "entity",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 3268993409,
+                    "name": "climbs",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                }
+            ]
+        },
+        {
+            "name": "Cloud",
+            "scriptFields": [
+                {
+                    "fieldId": 4226639751,
+                    "name": "speed",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 3092894865,
+                    "name": "range",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                }
+            ]
+        },
+        {
+            "name": "FallingTile",
+            "scriptFields": [
+                {
+                    "fieldId": 1797763400,
+                    "name": "holds",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 3182706664,
+                    "name": "away",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                }
+            ]
+        },
+        {
+            "name": "FollowCamera",
+            "scriptFields": [
+                {
+                    "fieldId": 1919535352,
+                    "name": "distance",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 4061904864,
+                    "name": "height",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 3515171493,
+                    "name": "lookAhead",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 1080715555,
+                    "name": "follows",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 3041736669,
+                    "name": "turns",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                }
+            ]
+        },
+        {
+            "name": "Gem",
+            "scriptFields": [
+                {
+                    "fieldId": 409958799,
+                    "name": "stone",
+                    "type": "entity",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 3307526166,
+                    "name": "turns",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 2813750587,
+                    "name": "sways",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                }
+            ]
+        },
+        {
+            "name": "Goal",
+            "scriptFields": [
+                {
+                    "fieldId": 3864198430,
+                    "name": "ring",
+                    "type": "entity",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 2120830228,
+                    "name": "confetti",
+                    "type": "entity",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 4107987576,
+                    "name": "turns",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                }
+            ]
+        },
+        {
+            "name": "Level",
+            "scriptFields": [
+                {
+                    "fieldId": 3978771434,
+                    "name": "levels",
+                    "type": "world",
+                    "list": true,
+                    "kind": "world"
+                },
+                {
+                    "fieldId": 1739978144,
+                    "name": "number",
+                    "type": "integer",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 1511990762,
+                    "name": "depth",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                }
+            ]
+        },
+        {
+            "name": "Marble",
+            "scriptFields": [
+                {
+                    "fieldId": 2389877820,
+                    "name": "radius",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 3387222833,
+                    "name": "speed",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 2823533862,
+                    "name": "push",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 3757180378,
+                    "name": "airPush",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 3296252374,
+                    "name": "jump",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                }
+            ]
+        },
+        {
+            "name": "MarbleSounds",
+            "scriptFields": [
+                {
+                    "fieldId": 796060603,
+                    "name": "rolling",
+                    "type": "entity",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 1530416318,
+                    "name": "fullSpeed",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                }
+            ]
+        },
+        {
+            "name": "Mover",
+            "scriptFields": [
+                {
+                    "fieldId": 2993584714,
+                    "name": "right",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 290963749,
+                    "name": "up",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 2236593633,
+                    "name": "ahead",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 1467343053,
+                    "name": "travels",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 1668859439,
+                    "name": "rests",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 3960306599,
+                    "name": "early",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                }
+            ]
+        },
+        {
+            "name": "Music",
+            "scriptFields": [
+                {
+                    "fieldId": 2459136086,
+                    "name": "note",
+                    "type": "asset",
+                    "list": false,
+                    "kind": "audio"
+                },
+                {
+                    "fieldId": 3974220466,
+                    "name": "beat",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 3669053121,
+                    "name": "key",
+                    "type": "integer",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 3392909628,
+                    "name": "volume",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                }
+            ]
+        },
+        {
+            "name": "Pad",
+            "scriptFields": [
+                {
+                    "fieldId": 2448895257,
+                    "name": "ahead",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 2977541981,
+                    "name": "up",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                }
+            ]
+        },
+        {
+            "name": "Path",
+            "scriptFields": [
+                {
+                    "fieldId": 195759051,
+                    "name": "points",
+                    "type": "entity",
+                    "list": true,
+                    "kind": ""
+                }
+            ]
+        },
+        {
+            "name": "Pins",
+            "scriptFields": [
+                {
+                    "fieldId": 3303838221,
+                    "name": "pins",
+                    "type": "entity",
+                    "list": true,
+                    "kind": ""
+                }
+            ]
+        },
+        {
+            "name": "Sounds",
+            "scriptFields": [
+                {
+                    "fieldId": 1746683255,
+                    "name": "knock",
+                    "type": "asset",
+                    "list": false,
+                    "kind": "audio"
+                },
+                {
+                    "fieldId": 1895906389,
+                    "name": "jump",
+                    "type": "asset",
+                    "list": false,
+                    "kind": "audio"
+                },
+                {
+                    "fieldId": 1116005828,
+                    "name": "gem",
+                    "type": "asset",
+                    "list": false,
+                    "kind": "audio"
+                },
+                {
+                    "fieldId": 3172621796,
+                    "name": "boost",
+                    "type": "asset",
+                    "list": false,
+                    "kind": "audio"
+                },
+                {
+                    "fieldId": 2112345758,
+                    "name": "bumper",
+                    "type": "asset",
+                    "list": false,
+                    "kind": "audio"
+                },
+                {
+                    "fieldId": 164004375,
+                    "name": "checkpoint",
+                    "type": "asset",
+                    "list": false,
+                    "kind": "audio"
+                },
+                {
+                    "fieldId": 3670175240,
+                    "name": "fall",
+                    "type": "asset",
+                    "list": false,
+                    "kind": "audio"
+                },
+                {
+                    "fieldId": 592576030,
+                    "name": "goal",
+                    "type": "asset",
+                    "list": false,
+                    "kind": "audio"
+                }
+            ]
+        },
+        {
+            "name": "Sparks",
+            "scriptFields": []
+        },
+        {
+            "name": "Spinner",
+            "scriptFields": [
+                {
+                    "fieldId": 1755384680,
+                    "name": "turns",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
+                }
+            ]
+        }
+    ]
+}

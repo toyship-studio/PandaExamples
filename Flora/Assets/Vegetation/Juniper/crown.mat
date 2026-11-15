@@ -1,0 +1,210 @@
+{
+    "shader": 59,
+    "inputs": [
+        {
+            "name": "baseColorTexture",
+            "type": 3,
+            "value": 0
+        },
+        {
+            "name": "baseColorFactor",
+            "type": 4,
+            "value": {
+                "x": 0.8500000238418579,
+                "y": 0.8799999952316284,
+                "z": 0.9399999976158142,
+                "w": 1.0
+            }
+        },
+        {
+            "name": "metallicRoughnessTexture",
+            "type": 3,
+            "value": 0
+        },
+        {
+            "name": "metallicFactor",
+            "type": 0,
+            "value": 0.0
+        },
+        {
+            "name": "roughnessFactor",
+            "type": 0,
+            "value": 0.7300000190734863
+        },
+        {
+            "name": "normalTexture",
+            "type": 3,
+            "value": 0
+        },
+        {
+            "name": "normalScale",
+            "type": 0,
+            "value": 1.0
+        },
+        {
+            "name": "occlusionTexture",
+            "type": 3,
+            "value": 0
+        },
+        {
+            "name": "occlusionStrength",
+            "type": 0,
+            "value": 0.0
+        },
+        {
+            "name": "emissiveTexture",
+            "type": 3,
+            "value": 0
+        },
+        {
+            "name": "emissiveFactor",
+            "type": 4,
+            "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            }
+        },
+        {
+            "name": "alphaMode",
+            "type": 1,
+            "value": 1
+        },
+        {
+            "name": "alphaCutoff",
+            "type": 0,
+            "value": 0.5
+        },
+        {
+            "name": "doubleSided",
+            "type": 1,
+            "value": 1
+        },
+        {
+            "name": "emissiveIntensity",
+            "type": 0,
+            "value": 1.0
+        },
+        {
+            "name": "transmissionFactor",
+            "type": 0,
+            "value": 0.0
+        },
+        {
+            "name": "viewFade",
+            "type": 0,
+            "value": 0.5
+        },
+        {
+            "name": "windStrength",
+            "type": 0,
+            "value": 0.4000000059604645
+        },
+        {
+            "name": "windGustiness",
+            "type": 0,
+            "value": 0.6000000238418579
+        },
+        {
+            "name": "canopyNormal",
+            "type": 0,
+            "value": 0.8600000143051147
+        },
+        {
+            "name": "translucency",
+            "type": 0,
+            "value": 0.15000000596046448
+        },
+        {
+            "name": "seasonPhase",
+            "type": 0,
+            "value": 0.25
+        },
+        {
+            "name": "seasonal",
+            "type": 1,
+            "value": 0
+        },
+        {
+            "name": "seasonLeafOutStart",
+            "type": 0,
+            "value": 0.03999999910593033
+        },
+        {
+            "name": "seasonLeafOutEnd",
+            "type": 0,
+            "value": 0.11999999731779099
+        },
+        {
+            "name": "seasonTurnStart",
+            "type": 0,
+            "value": 0.5199999809265137
+        },
+        {
+            "name": "seasonTurnEnd",
+            "type": 0,
+            "value": 0.6399999856948853
+        },
+        {
+            "name": "seasonTurnLength",
+            "type": 0,
+            "value": 0.03999999910593033
+        },
+        {
+            "name": "seasonColorBShare",
+            "type": 0,
+            "value": 0.30000001192092896
+        },
+        {
+            "name": "seasonHoldA",
+            "type": 0,
+            "value": 0.05000000074505806
+        },
+        {
+            "name": "seasonHoldB",
+            "type": 0,
+            "value": 0.07999999821186066
+        },
+        {
+            "name": "seasonHoldSpread",
+            "type": 0,
+            "value": 0.6000000238418579
+        },
+        {
+            "name": "seasonTreeSpread",
+            "type": 0,
+            "value": 0.029999999329447746
+        },
+        {
+            "name": "seasonColorA",
+            "type": 4,
+            "value": {
+                "x": 0.8600000143051147,
+                "y": 0.6800000071525574,
+                "z": 0.11999999731779099,
+                "w": 1.0
+            }
+        },
+        {
+            "name": "seasonColorB",
+            "type": 4,
+            "value": {
+                "x": 0.7200000286102295,
+                "y": 0.20000000298023224,
+                "z": 0.07999999821186066,
+                "w": 1.0
+            }
+        },
+        {
+            "name": "crownDensity",
+            "type": 0,
+            "value": 0.5
+        },
+        {
+            "name": "leafMapTexture",
+            "type": 3,
+            "value": 0
+        }
+    ]
+}

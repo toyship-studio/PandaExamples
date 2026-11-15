@@ -1,0 +1,292 @@
+{
+    "entities": [
+        {
+            "id": 2573310752,
+            "tagComponent": {
+                "tag": "Stage"
+            },
+            "relationshipComponent": {
+                "parent": 0,
+                "children": [
+                    598657267,
+                    1730029540,
+                    81502522
+                ]
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 598657267,
+            "tagComponent": {
+                "tag": "Camera"
+            },
+            "relationshipComponent": {
+                "parent": 2573310752,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 6,
+                    "z": 10
+                },
+                "rotation": {
+                    "x": -0.24192189559966773,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 0.9702957262759965
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "FollowCamera",
+                        "scriptFields": [
+                            {
+                                "name": "distance",
+                                "fieldId": 1919535352,
+                                "type": 1,
+                                "value": 8.5
+                            },
+                            {
+                                "name": "height",
+                                "fieldId": 4061904864,
+                                "type": 1,
+                                "value": 5.6
+                            },
+                            {
+                                "name": "lookAhead",
+                                "fieldId": 3515171493,
+                                "type": 1,
+                                "value": 2.0
+                            },
+                            {
+                                "name": "follows",
+                                "fieldId": 1080715555,
+                                "type": 1,
+                                "value": 0.12
+                            },
+                            {
+                                "name": "turns",
+                                "fieldId": 3041736669,
+                                "type": 1,
+                                "value": 0.45
+                            }
+                        ]
+                    }
+                ]
+            },
+            "audioListenerComponent": true,
+            "cameraComponent": {
+                "isMain": true,
+                "camera": {
+                    "projectionType": 0,
+                    "fieldOfView": 58.0,
+                    "orthoSize": 1.0,
+                    "zNear": 0.1,
+                    "zFar": 600.0
+                },
+                "postprocessing": 0,
+                "postprocessingEnabled": true,
+                "bloomEnabled": true,
+                "bloomIntensity": 0.6,
+                "bloomRadius": 1.0,
+                "autoExposureEnabled": false,
+                "autoExposureKey": 0.18,
+                "autoExposureSpeed": 2.0,
+                "autoExposureMin": 0.25,
+                "autoExposureMax": 4.0,
+                "tonemap": "neutral",
+                "exposure": 0.0,
+                "antialiasing": true,
+                "ambientOcclusion": true,
+                "ambientOcclusionRadius": 0.8,
+                "ambientOcclusionIntensity": 1.0
+            }
+        },
+        {
+            "id": 1730029540,
+            "tagComponent": {
+                "tag": "Sounds"
+            },
+            "relationshipComponent": {
+                "parent": 2573310752,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Sounds",
+                        "scriptFields": [
+                            {
+                                "name": "knock",
+                                "fieldId": 1746683255,
+                                "type": 8,
+                                "value": 290960076
+                            },
+                            {
+                                "name": "jump",
+                                "fieldId": 1895906389,
+                                "type": 8,
+                                "value": 480545849
+                            },
+                            {
+                                "name": "gem",
+                                "fieldId": 1116005828,
+                                "type": 8,
+                                "value": 274606093
+                            },
+                            {
+                                "name": "boost",
+                                "fieldId": 3172621796,
+                                "type": 8,
+                                "value": 1643602630
+                            },
+                            {
+                                "name": "bumper",
+                                "fieldId": 2112345758,
+                                "type": 8,
+                                "value": 2076285032
+                            },
+                            {
+                                "name": "checkpoint",
+                                "fieldId": 164004375,
+                                "type": 8,
+                                "value": 3204965979
+                            },
+                            {
+                                "name": "fall",
+                                "fieldId": 3670175240,
+                                "type": 8,
+                                "value": 1832121742
+                            },
+                            {
+                                "name": "goal",
+                                "fieldId": 592576030,
+                                "type": 8,
+                                "value": 2373618626
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 81502522,
+            "tagComponent": {
+                "tag": "Sparks"
+            },
+            "relationshipComponent": {
+                "parent": 2573310752,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Sparks",
+                        "scriptFields": []
+                    }
+                ]
+            },
+            "particleEmitterComponent": {
+                "playing": false,
+                "rate": 0.0,
+                "lifetime": 0.8,
+                "lifetimeVariation": 0.4,
+                "speed": 5.0,
+                "speedVariation": 0.6,
+                "spreadDegrees": 180.0,
+                "gravity": [
+                    0.0,
+                    -9.0,
+                    0.0
+                ],
+                "startSize": 0.16,
+                "endSize": 0.0,
+                "startColor": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1,
+                    "w": 1
+                },
+                "endColor": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1,
+                    "w": 0.4
+                },
+                "maxParticles": 600,
+                "material": 3629586753,
+                "worldSpace": true,
+                "emitRadius": 0.2,
+                "turbulence": 0.0,
+                "world": 0,
+                "orientation": 3,
+                "spinDegrees": 90.0,
+                "reach": 0.0,
+                "drawDistance": 0.0
+            }
+        }
+    ]
+}

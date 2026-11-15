@@ -1,0 +1,40 @@
+{
+    "shader": 17,
+    "inputs": [
+        {
+            "name": "baseColorFactor",
+            "type": 4,
+            "value": {
+                "x": 1.0,
+                "y": 0.12,
+                "z": 0.42,
+                "w": 1.0
+            }
+        },
+        {
+            "name": "metallicFactor",
+            "type": 0,
+            "value": 0.0
+        },
+        {
+            "name": "roughnessFactor",
+            "type": 0,
+            "value": 0.06
+        },
+        {
+            "name": "emissiveFactor",
+            "type": 4,
+            "value": {
+                "x": 1.0,
+                "y": 0.1,
+                "z": 0.4,
+                "w": 1.0
+            }
+        },
+        {
+            "name": "emissiveIntensity",
+            "type": 0,
+            "value": 0.9
+        }
+    ]
+}

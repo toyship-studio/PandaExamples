@@ -1,0 +1,1348 @@
+{
+    "entities": [
+        {
+            "id": 610299717,
+            "tagComponent": {
+                "tag": "Arena"
+            },
+            "relationshipComponent": {
+                "parent": 0,
+                "children": [
+                    516644048,
+                    2700783125,
+                    2444931765,
+                    1604347608,
+                    3644813023,
+                    2461977685,
+                    3670298820,
+                    227277232,
+                    3362579643,
+                    112638997
+                ]
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 516644048,
+            "tagComponent": {
+                "tag": "Camera"
+            },
+            "relationshipComponent": {
+                "parent": 610299717,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 26,
+                    "z": 13
+                },
+                "rotation": {
+                    "x": -0.5150380749100542,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 0.8571673007021123
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "FollowCamera",
+                        "scriptFields": [
+                            {
+                                "name": "width",
+                                "fieldId": 4018883601,
+                                "type": 1,
+                                "value": 27.0
+                            },
+                            {
+                                "name": "depth",
+                                "fieldId": 36726552,
+                                "type": 1,
+                                "value": 23.0
+                            },
+                            {
+                                "name": "tilt",
+                                "fieldId": 2350037800,
+                                "type": 1,
+                                "value": 62.0
+                            },
+                            {
+                                "name": "follows",
+                                "fieldId": 1080715555,
+                                "type": 1,
+                                "value": 5.0
+                            },
+                            {
+                                "name": "margin",
+                                "fieldId": 1915174601,
+                                "type": 1,
+                                "value": 2.5
+                            }
+                        ]
+                    }
+                ]
+            },
+            "audioListenerComponent": true,
+            "cameraComponent": {
+                "isMain": true,
+                "camera": {
+                    "projectionType": 0,
+                    "fieldOfView": 45.0,
+                    "orthoSize": 1.0,
+                    "zNear": 0.5,
+                    "zFar": 200.0
+                },
+                "postprocessing": 0,
+                "postprocessingEnabled": true,
+                "bloomEnabled": true,
+                "bloomIntensity": 0.9,
+                "bloomRadius": 1.0,
+                "autoExposureEnabled": false,
+                "autoExposureKey": 0.18,
+                "autoExposureSpeed": 2.0,
+                "autoExposureMin": 0.25,
+                "autoExposureMax": 4.0,
+                "tonemap": "aces",
+                "exposure": 0.0,
+                "antialiasing": true,
+                "ambientOcclusion": false,
+                "ambientOcclusionRadius": 0.5,
+                "ambientOcclusionIntensity": 1.0
+            }
+        },
+        {
+            "id": 2700783125,
+            "tagComponent": {
+                "tag": "Space"
+            },
+            "relationshipComponent": {
+                "parent": 610299717,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "skyComponent": {
+                "isMain": true,
+                "material": 966711537,
+                "ambientColor": {
+                    "x": 0.5,
+                    "y": 0.5,
+                    "z": 1,
+                    "w": 1.0
+                },
+                "ambientIntensity": 0.12,
+                "fog": {
+                    "enabled": false,
+                    "density": 0.01,
+                    "heightFalloff": 0.0,
+                    "baseHeight": 0.0,
+                    "startDistance": 0.0,
+                    "maxOpacity": 1.0,
+                    "tint": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1,
+                        "w": 1.0
+                    },
+                    "sunScatter": 0.0,
+                    "affectSky": false
+                }
+            }
+        },
+        {
+            "id": 2444931765,
+            "tagComponent": {
+                "tag": "Floor"
+            },
+            "relationshipComponent": {
+                "parent": 610299717,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "importedSubmeshComponent": {
+                "importedMesh": 858078695,
+                "overrideMaterial": 0,
+                "submeshIndex": 0,
+                "primitiveIndex": 0
+            }
+        },
+        {
+            "id": 1604347608,
+            "tagComponent": {
+                "tag": "Frame"
+            },
+            "relationshipComponent": {
+                "parent": 610299717,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "importedSubmeshComponent": {
+                "importedMesh": 1457734598,
+                "overrideMaterial": 0,
+                "submeshIndex": 0,
+                "primitiveIndex": 0
+            }
+        },
+        {
+            "id": 3644813023,
+            "tagComponent": {
+                "tag": "Sign"
+            },
+            "relationshipComponent": {
+                "parent": 610299717,
+                "children": [
+                    1008459871,
+                    840372777
+                ]
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 6,
+                    "z": 1.5
+                },
+                "rotation": {
+                    "x": -0.43837114678907746,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 0.898794046299167
+                },
+                "scale": {
+                    "x": 2.3,
+                    "y": 2.3,
+                    "z": 2.3
+                }
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "NeonSign",
+                        "scriptFields": [
+                            {
+                                "name": "upper",
+                                "fieldId": 3024040438,
+                                "type": 4,
+                                "value": 2937179394
+                            },
+                            {
+                                "name": "lower",
+                                "fieldId": 3026485495,
+                                "type": 4,
+                                "value": 952017084
+                            },
+                            {
+                                "name": "glow",
+                                "fieldId": 3833477399,
+                                "type": 1,
+                                "value": 2.2
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 1008459871,
+            "tagComponent": {
+                "tag": "Neon"
+            },
+            "relationshipComponent": {
+                "parent": 3644813023,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0.35,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "importedSubmeshComponent": {
+                "importedMesh": 3471505937,
+                "overrideMaterial": 0,
+                "submeshIndex": 0,
+                "primitiveIndex": 0
+            }
+        },
+        {
+            "id": 840372777,
+            "tagComponent": {
+                "tag": "Swarm"
+            },
+            "relationshipComponent": {
+                "parent": 3644813023,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": -1.6,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "importedSubmeshComponent": {
+                "importedMesh": 2810844827,
+                "overrideMaterial": 0,
+                "submeshIndex": 0,
+                "primitiveIndex": 0
+            }
+        },
+        {
+            "id": 2461977685,
+            "tagComponent": {
+                "tag": "Lamps"
+            },
+            "relationshipComponent": {
+                "parent": 610299717,
+                "children": [
+                    3312712201,
+                    604363711,
+                    2678647735,
+                    2403564023,
+                    888031743,
+                    2804027740,
+                    479142228,
+                    46086950
+                ]
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 3312712201,
+            "tagComponent": {
+                "tag": "Lamp 1"
+            },
+            "relationshipComponent": {
+                "parent": 2461977685,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 1.4,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "pointLightComponent": {
+                "color": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1,
+                    "w": 1.0
+                },
+                "intensity": 0.0,
+                "radius": 10.0,
+                "isEnabled": false,
+                "coneAngle": 0.0,
+                "coneSoftness": 0.2,
+                "castShadows": false
+            }
+        },
+        {
+            "id": 604363711,
+            "tagComponent": {
+                "tag": "Lamp 2"
+            },
+            "relationshipComponent": {
+                "parent": 2461977685,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 1.4,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "pointLightComponent": {
+                "color": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1,
+                    "w": 1.0
+                },
+                "intensity": 0.0,
+                "radius": 10.0,
+                "isEnabled": false,
+                "coneAngle": 0.0,
+                "coneSoftness": 0.2,
+                "castShadows": false
+            }
+        },
+        {
+            "id": 2678647735,
+            "tagComponent": {
+                "tag": "Lamp 3"
+            },
+            "relationshipComponent": {
+                "parent": 2461977685,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 1.4,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "pointLightComponent": {
+                "color": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1,
+                    "w": 1.0
+                },
+                "intensity": 0.0,
+                "radius": 10.0,
+                "isEnabled": false,
+                "coneAngle": 0.0,
+                "coneSoftness": 0.2,
+                "castShadows": false
+            }
+        },
+        {
+            "id": 2403564023,
+            "tagComponent": {
+                "tag": "Lamp 4"
+            },
+            "relationshipComponent": {
+                "parent": 2461977685,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 1.4,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "pointLightComponent": {
+                "color": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1,
+                    "w": 1.0
+                },
+                "intensity": 0.0,
+                "radius": 10.0,
+                "isEnabled": false,
+                "coneAngle": 0.0,
+                "coneSoftness": 0.2,
+                "castShadows": false
+            }
+        },
+        {
+            "id": 888031743,
+            "tagComponent": {
+                "tag": "Lamp 5"
+            },
+            "relationshipComponent": {
+                "parent": 2461977685,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 1.4,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "pointLightComponent": {
+                "color": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1,
+                    "w": 1.0
+                },
+                "intensity": 0.0,
+                "radius": 10.0,
+                "isEnabled": false,
+                "coneAngle": 0.0,
+                "coneSoftness": 0.2,
+                "castShadows": false
+            }
+        },
+        {
+            "id": 2804027740,
+            "tagComponent": {
+                "tag": "Lamp 6"
+            },
+            "relationshipComponent": {
+                "parent": 2461977685,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 1.4,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "pointLightComponent": {
+                "color": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1,
+                    "w": 1.0
+                },
+                "intensity": 0.0,
+                "radius": 10.0,
+                "isEnabled": false,
+                "coneAngle": 0.0,
+                "coneSoftness": 0.2,
+                "castShadows": false
+            }
+        },
+        {
+            "id": 479142228,
+            "tagComponent": {
+                "tag": "Lamp 7"
+            },
+            "relationshipComponent": {
+                "parent": 2461977685,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 1.4,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "pointLightComponent": {
+                "color": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1,
+                    "w": 1.0
+                },
+                "intensity": 0.0,
+                "radius": 10.0,
+                "isEnabled": false,
+                "coneAngle": 0.0,
+                "coneSoftness": 0.2,
+                "castShadows": false
+            }
+        },
+        {
+            "id": 46086950,
+            "tagComponent": {
+                "tag": "Lamp 8"
+            },
+            "relationshipComponent": {
+                "parent": 2461977685,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 1.4,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "pointLightComponent": {
+                "color": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1,
+                    "w": 1.0
+                },
+                "intensity": 0.0,
+                "radius": 10.0,
+                "isEnabled": false,
+                "coneAngle": 0.0,
+                "coneSoftness": 0.2,
+                "castShadows": false
+            }
+        },
+        {
+            "id": 3670298820,
+            "tagComponent": {
+                "tag": "Sparks"
+            },
+            "relationshipComponent": {
+                "parent": 610299717,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "particleEmitterComponent": {
+                "playing": false,
+                "rate": 0.0,
+                "lifetime": 0.8,
+                "lifetimeVariation": 0.5,
+                "speed": 19.0,
+                "speedVariation": 0.0,
+                "spreadDegrees": 180.0,
+                "gravity": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "startSize": 0.24,
+                "endSize": 0.05,
+                "startColor": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1,
+                    "w": 1.0
+                },
+                "endColor": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1,
+                    "w": 0.0
+                },
+                "maxParticles": 6000,
+                "material": 3310580013,
+                "worldSpace": true,
+                "emitRadius": 0.0,
+                "turbulence": 0.0,
+                "world": 0,
+                "orientation": 0,
+                "spinDegrees": 0.0,
+                "reach": 0.0,
+                "drawDistance": 0.0
+            }
+        },
+        {
+            "id": 227277232,
+            "tagComponent": {
+                "tag": "Music"
+            },
+            "relationshipComponent": {
+                "parent": 610299717,
+                "children": [
+                    299024712,
+                    2322367679,
+                    4211951770,
+                    3679784783
+                ]
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Music",
+                        "scriptFields": [
+                            {
+                                "name": "pad",
+                                "fieldId": 2530312027,
+                                "type": 2,
+                                "value": 299024712
+                            },
+                            {
+                                "name": "bass",
+                                "fieldId": 1132133585,
+                                "type": 2,
+                                "value": 2322367679
+                            },
+                            {
+                                "name": "drums",
+                                "fieldId": 1255541591,
+                                "type": 2,
+                                "value": 4211951770
+                            },
+                            {
+                                "name": "lead",
+                                "fieldId": 3470076648,
+                                "type": 2,
+                                "value": 3679784783
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 299024712,
+            "tagComponent": {
+                "tag": "Pad"
+            },
+            "relationshipComponent": {
+                "parent": 227277232,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "audioSourceComponent": {
+                "clip": 40854903,
+                "bus": "music",
+                "volume": 0.0,
+                "pitch": 1.0,
+                "loop": true,
+                "playOnStart": true,
+                "spatial": false,
+                "minDistance": 1.0,
+                "maxDistance": 50.0,
+                "rolloff": 1,
+                "dopplerFactor": 0.0
+            }
+        },
+        {
+            "id": 2322367679,
+            "tagComponent": {
+                "tag": "Bass"
+            },
+            "relationshipComponent": {
+                "parent": 227277232,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "audioSourceComponent": {
+                "clip": 260836454,
+                "bus": "music",
+                "volume": 0.0,
+                "pitch": 1.0,
+                "loop": true,
+                "playOnStart": true,
+                "spatial": false,
+                "minDistance": 1.0,
+                "maxDistance": 50.0,
+                "rolloff": 1,
+                "dopplerFactor": 0.0
+            }
+        },
+        {
+            "id": 4211951770,
+            "tagComponent": {
+                "tag": "Drums"
+            },
+            "relationshipComponent": {
+                "parent": 227277232,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "audioSourceComponent": {
+                "clip": 202771609,
+                "bus": "music",
+                "volume": 0.0,
+                "pitch": 1.0,
+                "loop": true,
+                "playOnStart": true,
+                "spatial": false,
+                "minDistance": 1.0,
+                "maxDistance": 50.0,
+                "rolloff": 1,
+                "dopplerFactor": 0.0
+            }
+        },
+        {
+            "id": 3679784783,
+            "tagComponent": {
+                "tag": "Lead"
+            },
+            "relationshipComponent": {
+                "parent": 227277232,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "audioSourceComponent": {
+                "clip": 4262661840,
+                "bus": "music",
+                "volume": 0.0,
+                "pitch": 1.0,
+                "loop": true,
+                "playOnStart": true,
+                "spatial": false,
+                "minDistance": 1.0,
+                "maxDistance": 50.0,
+                "rolloff": 1,
+                "dopplerFactor": 0.0
+            }
+        },
+        {
+            "id": 3362579643,
+            "tagComponent": {
+                "tag": "Sounds"
+            },
+            "relationshipComponent": {
+                "parent": 610299717,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Sounds",
+                        "scriptFields": [
+                            {
+                                "name": "shot",
+                                "fieldId": 3914454941,
+                                "type": 8,
+                                "value": 3926933073
+                            },
+                            {
+                                "name": "blast",
+                                "fieldId": 1447475297,
+                                "type": 8,
+                                "value": 1327317105
+                            },
+                            {
+                                "name": "boom",
+                                "fieldId": 4174872450,
+                                "type": 8,
+                                "value": 2922421850
+                            },
+                            {
+                                "name": "shard",
+                                "fieldId": 1000476051,
+                                "type": 8,
+                                "value": 1331655285
+                            },
+                            {
+                                "name": "warp",
+                                "fieldId": 1631200695,
+                                "type": 8,
+                                "value": 1263738958
+                            },
+                            {
+                                "name": "dash",
+                                "fieldId": 2817675981,
+                                "type": 8,
+                                "value": 140957266
+                            },
+                            {
+                                "name": "hit",
+                                "fieldId": 743883842,
+                                "type": 8,
+                                "value": 716517406
+                            },
+                            {
+                                "name": "death",
+                                "fieldId": 4145738197,
+                                "type": 8,
+                                "value": 2190568798
+                            },
+                            {
+                                "name": "start_clip",
+                                "fieldId": 512659614,
+                                "type": 8,
+                                "value": 2966309868
+                            },
+                            {
+                                "name": "power",
+                                "fieldId": 161780174,
+                                "type": 8,
+                                "value": 3312312902
+                            },
+                            {
+                                "name": "over",
+                                "fieldId": 886966855,
+                                "type": 8,
+                                "value": 2574128161
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 112638997,
+            "tagComponent": {
+                "tag": "Game"
+            },
+            "relationshipComponent": {
+                "parent": 610299717,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Game",
+                        "scriptFields": [
+                            {
+                                "name": "ship",
+                                "fieldId": 1565166125,
+                                "type": 5,
+                                "value": 2009315257
+                            },
+                            {
+                                "name": "shot",
+                                "fieldId": 1430650983,
+                                "type": 5,
+                                "value": 1172544045
+                            },
+                            {
+                                "name": "shard",
+                                "fieldId": 2414485745,
+                                "type": 5,
+                                "value": 881984333
+                            },
+                            {
+                                "name": "drifter",
+                                "fieldId": 3389631437,
+                                "type": 5,
+                                "value": 699938629
+                            },
+                            {
+                                "name": "hunter",
+                                "fieldId": 2095854549,
+                                "type": 5,
+                                "value": 631343818
+                            },
+                            {
+                                "name": "dodger",
+                                "fieldId": 2704434052,
+                                "type": 5,
+                                "value": 4003313017
+                            },
+                            {
+                                "name": "splitter",
+                                "fieldId": 2669173008,
+                                "type": 5,
+                                "value": 3632858202
+                            },
+                            {
+                                "name": "splinter",
+                                "fieldId": 3537655442,
+                                "type": 5,
+                                "value": 3892647291
+                            },
+                            {
+                                "name": "dasher",
+                                "fieldId": 3991048744,
+                                "type": 5,
+                                "value": 2787167039
+                            },
+                            {
+                                "name": "well",
+                                "fieldId": 2307463663,
+                                "type": 5,
+                                "value": 1744373834
+                            },
+                            {
+                                "name": "floor",
+                                "fieldId": 3338208283,
+                                "type": 4,
+                                "value": 3896389170
+                            },
+                            {
+                                "name": "sparks",
+                                "fieldId": 43915205,
+                                "type": 2,
+                                "value": 3670298820
+                            },
+                            {
+                                "name": "lamps",
+                                "fieldId": 3427898962,
+                                "type": 2,
+                                "value": [
+                                    3312712201,
+                                    604363711,
+                                    2678647735,
+                                    2403564023,
+                                    888031743,
+                                    2804027740,
+                                    479142228,
+                                    46086950
+                                ]
+                            },
+                            {
+                                "name": "font",
+                                "fieldId": 2257160430,
+                                "type": 6,
+                                "value": 3596598619
+                            }
+                        ]
+                    }
+                ]
+            }
+        }
+    ]
+}

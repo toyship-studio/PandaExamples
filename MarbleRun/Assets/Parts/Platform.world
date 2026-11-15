@@ -1,0 +1,175 @@
+{
+    "entities": [
+        {
+            "id": 3330424503,
+            "tagComponent": {
+                "tag": "Platform"
+            },
+            "relationshipComponent": {
+                "parent": 0,
+                "children": [
+                    723317531
+                ]
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Mover",
+                        "scriptFields": [
+                            {
+                                "name": "right",
+                                "fieldId": 2993584714,
+                                "type": 1,
+                                "value": 0.0
+                            },
+                            {
+                                "name": "up",
+                                "fieldId": 290963749,
+                                "type": 1,
+                                "value": 0.0
+                            },
+                            {
+                                "name": "ahead",
+                                "fieldId": 2236593633,
+                                "type": 1,
+                                "value": 6.0
+                            },
+                            {
+                                "name": "travels",
+                                "fieldId": 1467343053,
+                                "type": 1,
+                                "value": 3.0
+                            },
+                            {
+                                "name": "rests",
+                                "fieldId": 1668859439,
+                                "type": 1,
+                                "value": 1.0
+                            },
+                            {
+                                "name": "early",
+                                "fieldId": 3960306599,
+                                "type": 1,
+                                "value": 0.0
+                            }
+                        ]
+                    }
+                ]
+            },
+            "rigidbody3dComponent": {
+                "type": 2,
+                "fixedRotation": false
+            },
+            "boxCollider3dComponent": {
+                "isSensor": false,
+                "offset": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "size": {
+                    "x": 4,
+                    "y": 0.54,
+                    "z": 4
+                },
+                "density": 1.0,
+                "friction": 1.0,
+                "restitution": 0.0
+            }
+        },
+        {
+            "id": 723317531,
+            "tagComponent": {
+                "tag": "Plate"
+            },
+            "relationshipComponent": {
+                "parent": 3330424503,
+                "children": [
+                    2827294776
+                ]
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "importedSubmeshComponent": {
+                "importedMesh": 2092414597,
+                "overrideMaterial": 0,
+                "submeshIndex": 0,
+                "primitiveIndex": 0
+            }
+        },
+        {
+            "id": 2827294776,
+            "tagComponent": {
+                "tag": "Plate 2"
+            },
+            "relationshipComponent": {
+                "parent": 723317531,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "importedSubmeshComponent": {
+                "importedMesh": 2092414597,
+                "overrideMaterial": 0,
+                "submeshIndex": 0,
+                "primitiveIndex": 1
+            }
+        }
+    ]
+}

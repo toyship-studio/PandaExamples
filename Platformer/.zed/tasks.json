@@ -1,0 +1,31 @@
+[
+    {
+        "label": "Build Debug",
+        "command": "\"./Scripts/Platformer/scripts/build_scripts.sh\"",
+        "args": ["debug"]
+    },
+    {
+        "label": "Build Release",
+        "command": "\"./Scripts/Platformer/scripts/build_scripts.sh\"",
+        "args": ["release"]
+    },
+    {
+        "label": "Open Game in Xcode: macOS",
+        "command": "\"./Scripts/Platformer/scripts/open_export.sh\"",
+        "args": ["macos-debug"]
+    },
+    {
+        "label": "Open Game in Xcode: iOS",
+        "command": "\"./Scripts/Platformer/scripts/open_export.sh\"",
+        "args": ["ios-debug"]
+    },
+    {
+        "label": "Open Game in Visual Studio",
+        "command": "\"./Scripts/Platformer/scripts/open_export.sh\"",
+        "args": ["windows-debug"]
+    },
+    {
+        "label": "Format Code",
+        "command": "\"./Scripts/Platformer/scripts/format_code.sh\""
+    }
+]

@@ -1,0 +1,25 @@
+{
+    "shader": 17,
+    "inputs": [
+        {
+            "name": "baseColorFactor",
+            "type": 4,
+            "value": {
+                "x": 0.56,
+                "y": 0.32,
+                "z": 0.5,
+                "w": 1.0
+            }
+        },
+        {
+            "name": "metallicFactor",
+            "type": 0,
+            "value": 0.0
+        },
+        {
+            "name": "roughnessFactor",
+            "type": 0,
+            "value": 0.7
+        }
+    ]
+}

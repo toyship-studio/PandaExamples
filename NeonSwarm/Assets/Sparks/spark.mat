@@ -1,0 +1,40 @@
+{
+    "shader": 4044177570,
+    "inputs": [
+        {
+            "name": "glow",
+            "type": 0,
+            "value": 5.0
+        },
+        {
+            "name": "drag",
+            "type": 0,
+            "value": 3.6
+        },
+        {
+            "name": "trail",
+            "type": 0,
+            "value": 0.075
+        },
+        {
+            "name": "lift",
+            "type": 0,
+            "value": 0.5
+        },
+        {
+            "name": "everyWay",
+            "type": 0,
+            "value": 1.0
+        },
+        {
+            "name": "alphaMode",
+            "type": 1,
+            "value": 2
+        },
+        {
+            "name": "doubleSided",
+            "type": 1,
+            "value": 1
+        }
+    ]
+}

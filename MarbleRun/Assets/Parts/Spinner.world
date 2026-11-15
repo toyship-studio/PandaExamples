@@ -1,0 +1,183 @@
+{
+    "entities": [
+        {
+            "id": 2515632279,
+            "tagComponent": {
+                "tag": "Spinner"
+            },
+            "relationshipComponent": {
+                "parent": 0,
+                "children": [
+                    4242148730
+                ]
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Spinner",
+                        "scriptFields": [
+                            {
+                                "name": "turns",
+                                "fieldId": 1755384680,
+                                "type": 1,
+                                "value": 75.0
+                            }
+                        ]
+                    }
+                ]
+            },
+            "rigidbody3dComponent": {
+                "type": 2,
+                "fixedRotation": false
+            },
+            "boxCollider3dComponent": {
+                "isSensor": false,
+                "offset": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "size": {
+                    "x": 4.9,
+                    "y": 0.5,
+                    "z": 0.5
+                },
+                "density": 1.0,
+                "friction": 0.3,
+                "restitution": 0.0
+            }
+        },
+        {
+            "id": 4242148730,
+            "tagComponent": {
+                "tag": "Arm"
+            },
+            "relationshipComponent": {
+                "parent": 2515632279,
+                "children": [
+                    2248371291,
+                    1467176825
+                ]
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "importedSubmeshComponent": {
+                "importedMesh": 2060730861,
+                "overrideMaterial": 0,
+                "submeshIndex": 0,
+                "primitiveIndex": 0
+            }
+        },
+        {
+            "id": 2248371291,
+            "tagComponent": {
+                "tag": "Arm 2"
+            },
+            "relationshipComponent": {
+                "parent": 4242148730,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "importedSubmeshComponent": {
+                "importedMesh": 2060730861,
+                "overrideMaterial": 0,
+                "submeshIndex": 0,
+                "primitiveIndex": 1
+            }
+        },
+        {
+            "id": 1467176825,
+            "tagComponent": {
+                "tag": "Arm 3"
+            },
+            "relationshipComponent": {
+                "parent": 4242148730,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "importedSubmeshComponent": {
+                "importedMesh": 2060730861,
+                "overrideMaterial": 0,
+                "submeshIndex": 0,
+                "primitiveIndex": 2
+            }
+        }
+    ]
+}

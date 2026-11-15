@@ -1,0 +1,15 @@
+{
+    "id": 3169260813,
+    "type": 6,
+    "meta": {
+        "sourceHash": "bdee4eb07d62d407",
+        "materials": [],
+        "primitiveMaterials": [
+            {
+                "submeshIndex": 0,
+                "primitiveIndex": 0,
+                "materialIndex": -1
+            }
+        ]
+    }
+}

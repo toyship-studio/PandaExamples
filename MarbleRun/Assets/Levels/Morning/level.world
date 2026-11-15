@@ -1,0 +1,3907 @@
+{
+    "entities": [
+        {
+            "id": 510888139,
+            "tagComponent": {
+                "tag": "World"
+            },
+            "relationshipComponent": {
+                "parent": 0,
+                "children": [
+                    3558356946,
+                    1910971336,
+                    2999397783,
+                    1317189965,
+                    611330789,
+                    2324074232,
+                    2254853935,
+                    4166160981,
+                    1779426458,
+                    52611943
+                ]
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 3558356946,
+            "tagComponent": {
+                "tag": "Morning"
+            },
+            "relationshipComponent": {
+                "parent": 510888139,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Level",
+                        "scriptFields": [
+                            {
+                                "name": "levels",
+                                "fieldId": 3978771434,
+                                "type": 5,
+                                "value": [
+                                    3960771414,
+                                    1817657108,
+                                    212756596
+                                ]
+                            },
+                            {
+                                "name": "number",
+                                "fieldId": 1739978144,
+                                "type": 0,
+                                "value": 0
+                            },
+                            {
+                                "name": "depth",
+                                "fieldId": 1511990762,
+                                "type": 1,
+                                "value": 9.0
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 1910971336,
+            "world": 2216519280,
+            "tagComponent": {
+                "tag": "Stage"
+            },
+            "relationshipComponent": {
+                "parent": 510888139,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                }
+            }
+        },
+        {
+            "id": 2999397783,
+            "world": 714750909,
+            "tagComponent": {
+                "tag": "Marble"
+            },
+            "relationshipComponent": {
+                "parent": 510888139,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0.5,
+                    "z": -4
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                }
+            }
+        },
+        {
+            "id": 1317189965,
+            "tagComponent": {
+                "tag": "Sun"
+            },
+            "relationshipComponent": {
+                "parent": 510888139,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": -0.12230806744379265,
+                    "y": 0.8712637882327948,
+                    "z": 0.38791163099182213,
+                    "w": 0.2747084172239153
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "directionalLightComponent": {
+                "isMain": true,
+                "color": {
+                    "x": 1.0,
+                    "y": 0.96,
+                    "z": 0.88,
+                    "w": 1.0
+                },
+                "intensity": 2.6,
+                "isEnabled": true,
+                "castShadows": true,
+                "shadowStrength": 1.0,
+                "shadowSoftness": 1.2
+            }
+        },
+        {
+            "id": 611330789,
+            "tagComponent": {
+                "tag": "Sky"
+            },
+            "relationshipComponent": {
+                "parent": 510888139,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "skyComponent": {
+                "isMain": true,
+                "material": 3644054201,
+                "ambientColor": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1,
+                    "w": 1.0
+                },
+                "ambientIntensity": 0.0,
+                "fog": {
+                    "enabled": true,
+                    "density": 0.03,
+                    "heightFalloff": 9.0,
+                    "baseHeight": -30.0,
+                    "startDistance": 0.0,
+                    "maxOpacity": 1.0,
+                    "tint": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1,
+                        "w": 1.0
+                    },
+                    "sunScatter": 0.2,
+                    "affectSky": false
+                }
+            }
+        },
+        {
+            "id": 2324074232,
+            "tagComponent": {
+                "tag": "Music"
+            },
+            "relationshipComponent": {
+                "parent": 510888139,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Music",
+                        "scriptFields": [
+                            {
+                                "name": "note",
+                                "fieldId": 2459136086,
+                                "type": 8,
+                                "value": 2466912218
+                            },
+                            {
+                                "name": "beat",
+                                "fieldId": 3974220466,
+                                "type": 1,
+                                "value": 0.27
+                            },
+                            {
+                                "name": "key",
+                                "fieldId": 3669053121,
+                                "type": 0,
+                                "value": 0
+                            },
+                            {
+                                "name": "volume",
+                                "fieldId": 3392909628,
+                                "type": 1,
+                                "value": 0.22
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 2254853935,
+            "tagComponent": {
+                "tag": "Things"
+            },
+            "relationshipComponent": {
+                "parent": 510888139,
+                "children": [
+                    1133911051,
+                    2130064827,
+                    3199019789,
+                    2211250877,
+                    3295508589,
+                    4178399709,
+                    1261276621,
+                    1984799869,
+                    837672621,
+                    783469614,
+                    2396872908,
+                    3015526780,
+                    943282595,
+                    89747475,
+                    1123617475,
+                    2140742515,
+                    3451518819,
+                    4040808147,
+                    3078204419,
+                    2316928435,
+                    139006562,
+                    891894738,
+                    4083517958,
+                    3456476086,
+                    2309347686,
+                    3032871126,
+                    115682502,
+                    4266911912,
+                    666362465,
+                    1455868673,
+                    1366092341
+                ]
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 1133911051,
+            "world": 2956832186,
+            "tagComponent": {
+                "tag": "Gem"
+            },
+            "relationshipComponent": {
+                "parent": 2254853935,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.0,
+                    "y": 0.75,
+                    "z": -14.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                }
+            }
+        },
+        {
+            "id": 2130064827,
+            "world": 2956832186,
+            "tagComponent": {
+                "tag": "Gem"
+            },
+            "relationshipComponent": {
+                "parent": 2254853935,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.0,
+                    "y": 0.75,
+                    "z": -18.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                }
+            }
+        },
+        {
+            "id": 3199019789,
+            "world": 2956832186,
+            "tagComponent": {
+                "tag": "Gem"
+            },
+            "relationshipComponent": {
+                "parent": 2254853935,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.0,
+                    "y": 0.75,
+                    "z": -22.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                }
+            }
+        },
+        {
+            "id": 2211250877,
+            "world": 2956832186,
+            "tagComponent": {
+                "tag": "Gem"
+            },
+            "relationshipComponent": {
+                "parent": 2254853935,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -1.6697119976579948,
+                    "y": 0.7417401356912444,
+                    "z": -26.273290750970848
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.07265797072261061,
+                    "z": -0.0,
+                    "w": 0.9973569167005722
+                }
+            }
+        },
+        {
+            "id": 3295508589,
+            "world": 2956832186,
+            "tagComponent": {
+                "tag": "Gem"
+            },
+            "relationshipComponent": {
+                "parent": 2254853935,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -3.634185890265226,
+                    "y": 0.6704682167015147,
+                    "z": -31.826071808334316
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.25881904510252074,
+                    "z": -0.0,
+                    "w": 0.9659258262890683
+                }
+            }
+        },
+        {
+            "id": 4178399709,
+            "world": 2956832186,
+            "tagComponent": {
+                "tag": "Gem"
+            },
+            "relationshipComponent": {
+                "parent": 2254853935,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -7.499758123778057,
+                    "y": 0.5977242606723789,
+                    "z": -36.25447403090476
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.43575480991707943,
+                    "z": -0.0,
+                    "w": 0.9000654118641211
+                }
+            }
+        },
+        {
+            "id": 1261276621,
+            "world": 2956832186,
+            "tagComponent": {
+                "tag": "Gem"
+            },
+            "relationshipComponent": {
+                "parent": 2254853935,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -9.959347538325693,
+                    "y": 0.8816050928435947,
+                    "z": -41.716402331454134
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.3826834323650898,
+                    "z": -0.0,
+                    "w": 0.9238795325112867
+                }
+            }
+        },
+        {
+            "id": 1984799869,
+            "world": 2956832186,
+            "tagComponent": {
+                "tag": "Gem"
+            },
+            "relationshipComponent": {
+                "parent": 2254853935,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -12.660721202804122,
+                    "y": 0.7237071617113682,
+                    "z": -47.08379854590134
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.08715574274765817,
+                    "z": -0.0,
+                    "w": 0.9961946980917455
+                }
+            }
+        },
+        {
+            "id": 837672621,
+            "world": 2956832186,
+            "tagComponent": {
+                "tag": "Gem"
+            },
+            "relationshipComponent": {
+                "parent": 2254853935,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -11.817493565588403,
+                    "y": 0.5574804720327942,
+                    "z": -52.985897783534774
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": -0.21643961393810288,
+                    "z": 0.0,
+                    "w": 0.9762960071199334
+                }
+            }
+        },
+        {
+            "id": 783469614,
+            "world": 4246772714,
+            "tagComponent": {
+                "tag": "Checkpoint 1"
+            },
+            "relationshipComponent": {
+                "parent": 2254853935,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -8.292219904312184,
+                    "y": -2.5,
+                    "z": -81.38522194524415
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                }
+            }
+        },
+        {
+            "id": 2396872908,
+            "world": 2956832186,
+            "tagComponent": {
+                "tag": "Gem"
+            },
+            "relationshipComponent": {
+                "parent": 2254853935,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -8.292219904312184,
+                    "y": -1.3558604440730844,
+                    "z": -86.07252731915845
+                },
+                "rotation": {
+                    "x": -0.07828415308615205,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 0.9969310865729807
+                }
+            }
+        },
+        {
+            "id": 3015526780,
+            "world": 2956832186,
+            "tagComponent": {
+                "tag": "Gem"
+            },
+            "relationshipComponent": {
+                "parent": 2254853935,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -8.292219904312184,
+                    "y": -1.1403075427217677,
+                    "z": -88.12007783854271
+                },
+                "rotation": {
+                    "x": -0.1870133819329668,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 0.982357366225751
+                }
+            }
+        },
+        {
+            "id": 943282595,
+            "world": 2956832186,
+            "tagComponent": {
+                "tag": "Gem"
+            },
+            "relationshipComponent": {
+                "parent": 2254853935,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -8.292219904312184,
+                    "y": -2.473555917324113,
+                    "z": -89.57252731915845
+                },
+                "rotation": {
+                    "x": -0.07828415308615207,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 0.9969310865729807
+                }
+            }
+        },
+        {
+            "id": 89747475,
+            "world": 2956832186,
+            "tagComponent": {
+                "tag": "Gem"
+            },
+            "relationshipComponent": {
+                "parent": 2254853935,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -8.292219904312184,
+                    "y": -2.822458259131416,
+                    "z": -103.79219589430225
+                },
+                "rotation": {
+                    "x": 0.06213744155632878,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 0.9980676020975903
+                }
+            }
+        },
+        {
+            "id": 1123617475,
+            "world": 2956832186,
+            "tagComponent": {
+                "tag": "Gem"
+            },
+            "relationshipComponent": {
+                "parent": 2254853935,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -8.292219904312184,
+                    "y": -1.2891249257980824,
+                    "z": -111.79219589430225
+                },
+                "rotation": {
+                    "x": 0.06213744155632878,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 0.9980676020975903
+                }
+            }
+        },
+        {
+            "id": 2140742515,
+            "world": 2956832186,
+            "tagComponent": {
+                "tag": "Gem"
+            },
+            "relationshipComponent": {
+                "parent": 2254853935,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -8.466324041965478,
+                    "y": -1.1500000000000004,
+                    "z": -115.87524134474845
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.08715574274765817,
+                    "z": -0.0,
+                    "w": 0.9961946980917455
+                }
+            }
+        },
+        {
+            "id": 3451518819,
+            "world": 2956832186,
+            "tagComponent": {
+                "tag": "Gem"
+            },
+            "relationshipComponent": {
+                "parent": 2254853935,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -10.364749228034182,
+                    "y": -1.1500000000000004,
+                    "z": -120.45844517610617
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.3007057995042731,
+                    "z": -0.0,
+                    "w": 0.9537169507482269
+                }
+            }
+        },
+        {
+            "id": 4040808147,
+            "world": 2956832186,
+            "tagComponent": {
+                "tag": "Gem"
+            },
+            "relationshipComponent": {
+                "parent": 2254853935,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -14.022252393686466,
+                    "y": -1.1500000000000001,
+                    "z": -123.80992934586077
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.49999999999999994,
+                    "z": -0.0,
+                    "w": 0.8660254037844387
+                }
+            }
+        },
+        {
+            "id": 3078204419,
+            "world": 2956832186,
+            "tagComponent": {
+                "tag": "Gem"
+            },
+            "relationshipComponent": {
+                "parent": 2254853935,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -39.72149688441301,
+                    "y": -3.5442337124320966,
+                    "z": -126.89469282834197
+                },
+                "rotation": {
+                    "x": -0.07009664028149257,
+                    "y": 0.6142688888738941,
+                    "z": 0.05491721057967742,
+                    "w": 0.7840563073944534
+                }
+            }
+        },
+        {
+            "id": 2316928435,
+            "world": 2956832186,
+            "tagComponent": {
+                "tag": "Gem"
+            },
+            "relationshipComponent": {
+                "parent": 2254853935,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -43.95299605520378,
+                    "y": -4.6870835843719405,
+                    "z": -128.62428223241912
+                },
+                "rotation": {
+                    "x": -0.1272213336954764,
+                    "y": 0.4988497251403833,
+                    "z": 0.07430778011369547,
+                    "w": 0.8540737894319687
+                }
+            }
+        },
+        {
+            "id": 139006562,
+            "world": 2956832186,
+            "tagComponent": {
+                "tag": "Gem"
+            },
+            "relationshipComponent": {
+                "parent": 2254853935,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -47.509025235776406,
+                    "y": -6.1912604449198065,
+                    "z": -131.40352439432658
+                },
+                "rotation": {
+                    "x": -0.15322748373728035,
+                    "y": 0.3773835024206991,
+                    "z": 0.06346890189228438,
+                    "w": 0.9110843697599115
+                }
+            }
+        },
+        {
+            "id": 891894738,
+            "world": 2956832186,
+            "tagComponent": {
+                "tag": "Gem"
+            },
+            "relationshipComponent": {
+                "parent": 2254853935,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -50.15607822344568,
+                    "y": -7.678037157426106,
+                    "z": -134.9933863920958
+                },
+                "rotation": {
+                    "x": -0.14250260298098089,
+                    "y": 0.2511813447012262,
+                    "z": 0.03741553255435501,
+                    "w": 0.9566613915808472
+                }
+            }
+        },
+        {
+            "id": 4083517958,
+            "world": 2956832186,
+            "tagComponent": {
+                "tag": "Gem"
+            },
+            "relationshipComponent": {
+                "parent": 2254853935,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -51.73458099193278,
+                    "y": -8.77955460455772,
+                    "z": -139.1024487108477
+                },
+                "rotation": {
+                    "x": -0.08839814168617702,
+                    "y": 0.12005783499604608,
+                    "z": 0.010733477676698001,
+                    "w": 0.9887652285853586
+                }
+            }
+        },
+        {
+            "id": 3456476086,
+            "world": 2956832186,
+            "tagComponent": {
+                "tag": "Gem"
+            },
+            "relationshipComponent": {
+                "parent": 2254853935,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -51.74897100067371,
+                    "y": -9.23561628768415,
+                    "z": -146.70426142309395
+                },
+                "rotation": {
+                    "x": -0.07205489237811037,
+                    "y": 0.09677558909079532,
+                    "z": 0.007024647077388385,
+                    "w": 0.9926697498029979
+                }
+            }
+        },
+        {
+            "id": 2309347686,
+            "world": 2956832186,
+            "tagComponent": {
+                "tag": "Gem"
+            },
+            "relationshipComponent": {
+                "parent": 2254853935,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -53.53424987489056,
+                    "y": -10.314247719177947,
+                    "z": -151.70448779901596
+                },
+                "rotation": {
+                    "x": -0.12271057250533303,
+                    "y": 0.2319612486174536,
+                    "z": 0.02951168748378229,
+                    "w": 0.9645025426804767
+                }
+            }
+        },
+        {
+            "id": 3032871126,
+            "world": 2956832186,
+            "tagComponent": {
+                "tag": "Gem"
+            },
+            "relationshipComponent": {
+                "parent": 2254853935,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -56.5761894234753,
+                    "y": -11.654405495286134,
+                    "z": -155.93454726869703
+                },
+                "rotation": {
+                    "x": -0.11744582486126971,
+                    "y": 0.3632044002813764,
+                    "z": 0.04620933374744746,
+                    "w": 0.9231217359121812
+                }
+            }
+        },
+        {
+            "id": 115682502,
+            "world": 2956832186,
+            "tagComponent": {
+                "tag": "Gem"
+            },
+            "relationshipComponent": {
+                "parent": 2254853935,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -60.57532313591554,
+                    "y": -12.692603515332536,
+                    "z": -159.11692121636509
+                },
+                "rotation": {
+                    "x": -0.06305308442982462,
+                    "y": 0.49009805592449174,
+                    "z": 0.03557473437804331,
+                    "w": 0.8686556523714394
+                }
+            }
+        },
+        {
+            "id": 4266911912,
+            "world": 4246772714,
+            "tagComponent": {
+                "tag": "Checkpoint 2"
+            },
+            "relationshipComponent": {
+                "parent": 2254853935,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -77.83079979580737,
+                    "y": -13.9,
+                    "z": -161.5841248575299
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.7071067811865475,
+                    "z": -0.0,
+                    "w": 0.7071067811865476
+                }
+            }
+        },
+        {
+            "id": 666362465,
+            "world": 2201877255,
+            "tagComponent": {
+                "tag": "BoostPad 1"
+            },
+            "relationshipComponent": {
+                "parent": 2254853935,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -86.83079979580737,
+                    "y": -13.9,
+                    "z": -161.5841248575299
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.7071067811865475,
+                    "z": -0.0,
+                    "w": 0.7071067811865476
+                }
+            }
+        },
+        {
+            "id": 1455868673,
+            "world": 1527891374,
+            "tagComponent": {
+                "tag": "Pins 1"
+            },
+            "relationshipComponent": {
+                "parent": 2254853935,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -102.83079979580737,
+                    "y": -13.9,
+                    "z": -161.5841248575299
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.7071067811865475,
+                    "z": -0.0,
+                    "w": 0.7071067811865476
+                }
+            }
+        },
+        {
+            "id": 1366092341,
+            "world": 2781861950,
+            "tagComponent": {
+                "tag": "Goal 1"
+            },
+            "relationshipComponent": {
+                "parent": 2254853935,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -117.83079979580737,
+                    "y": -13.9,
+                    "z": -161.5841248575299
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.7071067811865475,
+                    "z": -0.0,
+                    "w": 0.7071067811865476
+                }
+            }
+        },
+        {
+            "id": 4166160981,
+            "tagComponent": {
+                "tag": "Track"
+            },
+            "relationshipComponent": {
+                "parent": 510888139,
+                "children": [
+                    262795287,
+                    3526220049,
+                    586729289
+                ]
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 262795287,
+            "tagComponent": {
+                "tag": "Floor"
+            },
+            "relationshipComponent": {
+                "parent": 4166160981,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "importedSubmeshComponent": {
+                "importedMesh": 2222565251,
+                "overrideMaterial": 0,
+                "submeshIndex": 0,
+                "primitiveIndex": 0
+            },
+            "rigidbody3dComponent": {
+                "type": 0,
+                "fixedRotation": false
+            },
+            "meshCollider3dComponent": {
+                "isSensor": false,
+                "mesh": 0,
+                "convex": false,
+                "density": 1.0,
+                "friction": 1.0,
+                "restitution": 0.0
+            }
+        },
+        {
+            "id": 3526220049,
+            "tagComponent": {
+                "tag": "Under"
+            },
+            "relationshipComponent": {
+                "parent": 4166160981,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "importedSubmeshComponent": {
+                "importedMesh": 2222565251,
+                "overrideMaterial": 0,
+                "submeshIndex": 0,
+                "primitiveIndex": 1
+            }
+        },
+        {
+            "id": 586729289,
+            "tagComponent": {
+                "tag": "Rim"
+            },
+            "relationshipComponent": {
+                "parent": 4166160981,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            },
+            "importedSubmeshComponent": {
+                "importedMesh": 2222565251,
+                "overrideMaterial": 0,
+                "submeshIndex": 0,
+                "primitiveIndex": 2
+            },
+            "rigidbody3dComponent": {
+                "type": 0,
+                "fixedRotation": false
+            },
+            "meshCollider3dComponent": {
+                "isSensor": false,
+                "mesh": 0,
+                "convex": false,
+                "density": 1.0,
+                "friction": 0.0,
+                "restitution": 0.0
+            }
+        },
+        {
+            "id": 1779426458,
+            "tagComponent": {
+                "tag": "Path"
+            },
+            "relationshipComponent": {
+                "parent": 510888139,
+                "children": [
+                    3518638949,
+                    1606971036,
+                    289563343,
+                    2556289839,
+                    820190312,
+                    3197196689,
+                    2331489378,
+                    221494704,
+                    1136243171,
+                    3934270564,
+                    2136678283,
+                    160441615,
+                    2510335642,
+                    3825618951,
+                    1644837660,
+                    348193176,
+                    103906501,
+                    2035026538,
+                    3850142207,
+                    1481572774,
+                    3449039433,
+                    3143569613,
+                    661625688,
+                    1456039365,
+                    3502575326,
+                    2785948762,
+                    3969052870,
+                    2481948265,
+                    266276348,
+                    2161831719,
+                    352437448,
+                    1674247756,
+                    4294604249,
+                    2388429636,
+                    139518047,
+                    2124143323,
+                    1718695233,
+                    420234222,
+                    2235353211,
+                    1550028070,
+                    3384321737,
+                    3212024909,
+                    591599576,
+                    1390799173,
+                    3572073054,
+                    2720184538,
+                    3904797766,
+                    2546141929,
+                    200507772,
+                    2230739879,
+                    288180296,
+                    1743155916,
+                    4225169753,
+                    2322597828,
+                    209480927,
+                    2058835547,
+                    1866828399,
+                    272170176,
+                    2349365077,
+                    826013452,
+                    2766200035,
+                    3526092391,
+                    1310420466,
+                    1069388655,
+                    3115448436,
+                    3480929008,
+                    2246444652
+                ]
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Path",
+                        "scriptFields": [
+                            {
+                                "name": "points",
+                                "fieldId": 195759051,
+                                "type": 2,
+                                "value": [
+                                    3518638949,
+                                    1606971036,
+                                    289563343,
+                                    2556289839,
+                                    820190312,
+                                    3197196689,
+                                    2331489378,
+                                    221494704,
+                                    1136243171,
+                                    3934270564,
+                                    2136678283,
+                                    160441615,
+                                    2510335642,
+                                    3825618951,
+                                    1644837660,
+                                    348193176,
+                                    103906501,
+                                    2035026538,
+                                    3850142207,
+                                    1481572774,
+                                    3449039433,
+                                    3143569613,
+                                    661625688,
+                                    1456039365,
+                                    3502575326,
+                                    2785948762,
+                                    3969052870,
+                                    2481948265,
+                                    266276348,
+                                    2161831719,
+                                    352437448,
+                                    1674247756,
+                                    4294604249,
+                                    2388429636,
+                                    139518047,
+                                    2124143323,
+                                    1718695233,
+                                    420234222,
+                                    2235353211,
+                                    1550028070,
+                                    3384321737,
+                                    3212024909,
+                                    591599576,
+                                    1390799173,
+                                    3572073054,
+                                    2720184538,
+                                    3904797766,
+                                    2546141929,
+                                    200507772,
+                                    2230739879,
+                                    288180296,
+                                    1743155916,
+                                    4225169753,
+                                    2322597828,
+                                    209480927,
+                                    2058835547,
+                                    1866828399,
+                                    272170176,
+                                    2349365077,
+                                    826013452,
+                                    2766200035,
+                                    3526092391,
+                                    1310420466,
+                                    1069388655,
+                                    3115448436,
+                                    3480929008,
+                                    2246444652
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 3518638949,
+            "tagComponent": {
+                "tag": "Point 1"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0.5,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 1606971036,
+            "tagComponent": {
+                "tag": "Point 2"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.0,
+                    "y": 0.5,
+                    "z": -4.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 289563343,
+            "tagComponent": {
+                "tag": "Point 3"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.0,
+                    "y": 0.5,
+                    "z": -8.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 2556289839,
+            "tagComponent": {
+                "tag": "Point 4"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.0,
+                    "y": 0.5,
+                    "z": -12.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 820190312,
+            "tagComponent": {
+                "tag": "Point 5"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.0,
+                    "y": 0.5,
+                    "z": -16.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 3197196689,
+            "tagComponent": {
+                "tag": "Point 6"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.0,
+                    "y": 0.5,
+                    "z": -20.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 2331489378,
+            "tagComponent": {
+                "tag": "Point 7"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.0,
+                    "y": 0.5,
+                    "z": -24.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 221494704,
+            "tagComponent": {
+                "tag": "Point 8"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -0.46334088127406003,
+                    "y": 0.5,
+                    "z": -27.96413458529366
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 1136243171,
+            "tagComponent": {
+                "tag": "Point 9"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -1.8283846982554386,
+                    "y": 0.5,
+                    "z": -31.714561649016144
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 3934270564,
+            "tagComponent": {
+                "tag": "Point 10"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -4.021541585442247,
+                    "y": 0.5,
+                    "z": -35.049094697400314
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 2136678283,
+            "tagComponent": {
+                "tag": "Point 11"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -6.924577887368742,
+                    "y": 0.5,
+                    "z": -37.78796819069606
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 160441615,
+            "tagComponent": {
+                "tag": "Point 12"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -10.23102522815928,
+                    "y": 0.5,
+                    "z": -40.03219332141001
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 2510335642,
+            "tagComponent": {
+                "tag": "Point 13"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -12.789344854233699,
+                    "y": 0.5,
+                    "z": -43.081079926788476
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 3825618951,
+            "tagComponent": {
+                "tag": "Point 14"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -14.15059829471234,
+                    "y": 0.5,
+                    "z": -46.82109301665846
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 1644837660,
+            "tagComponent": {
+                "tag": "Point 15"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -14.15059829471234,
+                    "y": 0.5,
+                    "z": -50.801131815667055
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 348193176,
+            "tagComponent": {
+                "tag": "Point 16"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -12.789344854233699,
+                    "y": 0.5,
+                    "z": -54.54114490553704
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 103906501,
+            "tagComponent": {
+                "tag": "Point 17"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -10.468881105585835,
+                    "y": 0.5,
+                    "z": -57.79430223257431
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 2035026538,
+            "tagComponent": {
+                "tag": "Point 18"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -8.847133408660282,
+                    "y": 0.5,
+                    "z": -61.43680719786358
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 3850142207,
+            "tagComponent": {
+                "tag": "Point 19"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -8.292219904312184,
+                    "y": 0.5,
+                    "z": -65.38522194524415
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 1481572774,
+            "tagComponent": {
+                "tag": "Point 20"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -8.292219904312184,
+                    "y": -0.14814814814814814,
+                    "z": -69.38522194524415
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 3449039433,
+            "tagComponent": {
+                "tag": "Point 21"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -8.292219904312184,
+                    "y": -1.3518518518518516,
+                    "z": -73.38522194524415
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 3143569613,
+            "tagComponent": {
+                "tag": "Point 22"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -8.292219904312184,
+                    "y": -2.0,
+                    "z": -77.38522194524415
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 661625688,
+            "tagComponent": {
+                "tag": "Point 23"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -8.292219904312184,
+                    "y": -2.0,
+                    "z": -81.38522194524415
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 1456039365,
+            "tagComponent": {
+                "tag": "Point 24"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -8.292219904312184,
+                    "y": -2.0,
+                    "z": -85.38522194524415
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 3502575326,
+            "tagComponent": {
+                "tag": "Point 25"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -8.292219904312184,
+                    "y": -3.158847736625514,
+                    "z": -89.38522194524415
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 2785948762,
+            "tagComponent": {
+                "tag": "Point 26"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -8.292219904312184,
+                    "y": -3.2,
+                    "z": -93.38522194524415
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 3969052870,
+            "tagComponent": {
+                "tag": "Point 27"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -8.292219904312184,
+                    "y": -3.2,
+                    "z": -97.38522194524415
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 2481948265,
+            "tagComponent": {
+                "tag": "Point 28"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -8.292219904312184,
+                    "y": -3.2,
+                    "z": -101.38522194524415
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 266276348,
+            "tagComponent": {
+                "tag": "Point 29"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -8.292219904312184,
+                    "y": -2.829947916666667,
+                    "z": -105.38522194524415
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 2161831719,
+            "tagComponent": {
+                "tag": "Point 30"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -8.292219904312184,
+                    "y": -1.9695312500000002,
+                    "z": -109.38522194524415
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 352437448,
+            "tagComponent": {
+                "tag": "Point 31"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -8.292219904312184,
+                    "y": -1.4091145833333334,
+                    "z": -113.38522194524415
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 1674247756,
+            "tagComponent": {
+                "tag": "Point 32"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -8.822626656152124,
+                    "y": -1.4000000000000001,
+                    "z": -117.33132994704965
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 4294604249,
+            "tagComponent": {
+                "tag": "Point 33"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -10.660404052215974,
+                    "y": -1.4000000000000001,
+                    "z": -120.86166747823991
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 2388429636,
+            "tagComponent": {
+                "tag": "Point 34"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -13.594796458349993,
+                    "y": -1.4000000000000001,
+                    "z": -123.55054271678051
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 139518047,
+            "tagComponent": {
+                "tag": "Point 35"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -17.255052865030994,
+                    "y": -1.4000000000000001,
+                    "z": -125.13006909707273
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 2124143323,
+            "tagComponent": {
+                "tag": "Point 36"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -21.149417349878266,
+                    "y": -1.4000000000000001,
+                    "z": -126.02915398127308
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 1718695233,
+            "tagComponent": {
+                "tag": "Point 37"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -25.131010578624217,
+                    "y": -1.4000000000000001,
+                    "z": -126.37749825155994
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 420234222,
+            "tagComponent": {
+                "tag": "Point 38"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -29.1309915401563,
+                    "y": -1.9634999999999998,
+                    "z": -126.38186151930913
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 2235353211,
+            "tagComponent": {
+                "tag": "Point 39"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -33.1309915401563,
+                    "y": -3.0875000000000004,
+                    "z": -126.38186151930913
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 1550028070,
+            "tagComponent": {
+                "tag": "Point 40"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -37.128996211902844,
+                    "y": -3.457606964041876,
+                    "z": -126.44978474822759
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 3384321737,
+            "tagComponent": {
+                "tag": "Point 41"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -41.03054261424362,
+                    "y": -4.091880974055531,
+                    "z": -127.28729964627286
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 3212024909,
+            "tagComponent": {
+                "tag": "Point 42"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -44.61828673472803,
+                    "y": -5.217734410559855,
+                    "z": -129.03417905252724
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 591599576,
+            "tagComponent": {
+                "tag": "Point 43"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -47.68372192599278,
+                    "y": -6.572991579426492,
+                    "z": -131.58890068554751
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 1390799173,
+            "tagComponent": {
+                "tag": "Point 44"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -50.04869623712512,
+                    "y": -7.895476786527084,
+                    "z": -134.80299341005787
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 3572073054,
+            "tagComponent": {
+                "tag": "Point 45"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -51.57576595749388,
+                    "y": -8.923014337733273,
+                    "z": -138.4896658396614
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 2720184538,
+            "tagComponent": {
+                "tag": "Point 46"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -52.17618334562382,
+                    "y": -9.393428538916705,
+                    "z": -142.43466197325864
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 3904797766,
+            "tagComponent": {
+                "tag": "Point 47"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -52.522817248914194,
+                    "y": -9.671506386175809,
+                    "z": -146.4127209656676
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 2546141929,
+            "tagComponent": {
+                "tag": "Point 48"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -53.72320757941969,
+                    "y": -10.477667167543201,
+                    "z": -150.2198726987059
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 200507772,
+            "tagComponent": {
+                "tag": "Point 49"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -55.73285969038886,
+                    "y": -11.536269722013524,
+                    "z": -153.66902326903838
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 2230739879,
+            "tagComponent": {
+                "tag": "Point 50"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -58.45301842051626,
+                    "y": -12.558809166040572,
+                    "z": -156.59067994751024
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 288180296,
+            "tagComponent": {
+                "tag": "Point 51"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -61.75001401039242,
+                    "y": -13.256780616078137,
+                    "z": -158.84127127964607
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 1743155916,
+            "tagComponent": {
+                "tag": "Point 52"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -65.45486112068205,
+                    "y": -13.4,
+                    "z": -160.33233243529358
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 4225169753,
+            "tagComponent": {
+                "tag": "Point 53"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -69.34922560552933,
+                    "y": -13.4,
+                    "z": -161.23141731949386
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 2322597828,
+            "tagComponent": {
+                "tag": "Point 54"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -73.33081883427528,
+                    "y": -13.4,
+                    "z": -161.5797615897807
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 209480927,
+            "tagComponent": {
+                "tag": "Point 55"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -77.33079979580737,
+                    "y": -13.4,
+                    "z": -161.5841248575299
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 2058835547,
+            "tagComponent": {
+                "tag": "Point 56"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -81.33079979580737,
+                    "y": -13.4,
+                    "z": -161.5841248575299
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 1866828399,
+            "tagComponent": {
+                "tag": "Point 57"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -85.33079979580737,
+                    "y": -13.4,
+                    "z": -161.5841248575299
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 272170176,
+            "tagComponent": {
+                "tag": "Point 58"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -89.33079979580737,
+                    "y": -13.4,
+                    "z": -161.5841248575299
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 2349365077,
+            "tagComponent": {
+                "tag": "Point 59"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -93.33079979580737,
+                    "y": -13.4,
+                    "z": -161.5841248575299
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 826013452,
+            "tagComponent": {
+                "tag": "Point 60"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -97.33079979580737,
+                    "y": -13.4,
+                    "z": -161.5841248575299
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 2766200035,
+            "tagComponent": {
+                "tag": "Point 61"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -101.33079979580737,
+                    "y": -13.4,
+                    "z": -161.5841248575299
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 3526092391,
+            "tagComponent": {
+                "tag": "Point 62"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -105.33079979580737,
+                    "y": -13.4,
+                    "z": -161.5841248575299
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 1310420466,
+            "tagComponent": {
+                "tag": "Point 63"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -109.33079979580737,
+                    "y": -13.4,
+                    "z": -161.5841248575299
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 1069388655,
+            "tagComponent": {
+                "tag": "Point 64"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -113.33079979580737,
+                    "y": -13.4,
+                    "z": -161.5841248575299
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 3115448436,
+            "tagComponent": {
+                "tag": "Point 65"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -117.33079979580737,
+                    "y": -13.4,
+                    "z": -161.5841248575299
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 3480929008,
+            "tagComponent": {
+                "tag": "Point 66"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -121.33079979580737,
+                    "y": -13.4,
+                    "z": -161.5841248575299
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 2246444652,
+            "tagComponent": {
+                "tag": "Point 67"
+            },
+            "relationshipComponent": {
+                "parent": 1779426458,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -121.83079979580737,
+                    "y": -13.4,
+                    "z": -161.5841248575299
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 52611943,
+            "tagComponent": {
+                "tag": "Clouds"
+            },
+            "relationshipComponent": {
+                "parent": 510888139,
+                "children": [
+                    4161932245,
+                    1986022956,
+                    1694897011,
+                    3961098899,
+                    2727583424,
+                    752999225,
+                    2220827774,
+                    60501420,
+                    856166498,
+                    1884239475,
+                    3967794662,
+                    2595522402,
+                    258976909
+                ]
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 4161932245,
+            "world": 1320781271,
+            "tagComponent": {
+                "tag": "Cloud 1"
+            },
+            "relationshipComponent": {
+                "parent": 52611943,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -18.0,
+                    "y": -7,
+                    "z": 0.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.0,
+                    "w": 1.0
+                }
+            }
+        },
+        {
+            "id": 1986022956,
+            "world": 1320781271,
+            "tagComponent": {
+                "tag": "Cloud 2"
+            },
+            "relationshipComponent": {
+                "parent": 52611943,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 25.0,
+                    "y": -10.0,
+                    "z": -22.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.3987490689252462,
+                    "z": -0.0,
+                    "w": 0.917060074385124
+                }
+            }
+        },
+        {
+            "id": 1694897011,
+            "world": 1320781271,
+            "tagComponent": {
+                "tag": "Cloud 3"
+            },
+            "relationshipComponent": {
+                "parent": 52611943,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -30.70177969919495,
+                    "y": -13.0,
+                    "z": -15.63609813743927
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.7313537016191705,
+                    "z": -0.0,
+                    "w": 0.6819983600624985
+                }
+            }
+        },
+        {
+            "id": 3961098899,
+            "world": 1320781271,
+            "tagComponent": {
+                "tag": "Cloud 4"
+            },
+            "relationshipComponent": {
+                "parent": 52611943,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 6.845904703698386,
+                    "y": -16.0,
+                    "z": -52.26753969045459
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.9426414910921784,
+                    "z": -0.0,
+                    "w": 0.3338068592337709
+                }
+            }
+        },
+        {
+            "id": 2727583424,
+            "world": 1320781271,
+            "tagComponent": {
+                "tag": "Cloud 5"
+            },
+            "relationshipComponent": {
+                "parent": 52611943,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -33.292219904312184,
+                    "y": -9.5,
+                    "z": -81.38522194524415
+                },
+                "rotation": {
+                    "x": -0.0,
+                    "y": 0.9975640502598242,
+                    "z": -0.0,
+                    "w": -0.06975647374412533
+                }
+            }
+        },
+        {
+            "id": 752999225,
+            "world": 1320781271,
+            "tagComponent": {
+                "tag": "Cloud 6"
+            },
+            "relationshipComponent": {
+                "parent": 52611943,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 23.707780095687816,
+                    "y": -13.62265625,
+                    "z": -103.38522194524415
+                },
+                "rotation": {
+                    "x": -0.0,
+                    "y": 0.8870108331782218,
+                    "z": -0.0,
+                    "w": -0.4617486132350338
+                }
+            }
+        },
+        {
+            "id": 2220827774,
+            "world": 1320781271,
+            "tagComponent": {
+                "tag": "Cloud 7"
+            },
+            "relationshipComponent": {
+                "parent": 52611943,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -23.266189408592822,
+                    "y": -14.9,
+                    "z": -108.36949669214857
+                },
+                "rotation": {
+                    "x": -0.0,
+                    "y": 0.6293203910498374,
+                    "z": -0.0,
+                    "w": -0.7771459614569709
+                }
+            }
+        },
+        {
+            "id": 60501420,
+            "world": 1320781271,
+            "tagComponent": {
+                "tag": "Cloud 8"
+            },
+            "relationshipComponent": {
+                "parent": 52611943,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -35.1309915401563,
+                    "y": -19.8855,
+                    "z": -151.38186151930913
+                },
+                "rotation": {
+                    "x": -0.0,
+                    "y": 0.267238376078257,
+                    "z": -0.0,
+                    "w": -0.963630453208623
+                }
+            }
+        },
+        {
+            "id": 856166498,
+            "world": 1320781271,
+            "tagComponent": {
+                "tag": "Cloud 9"
+            },
+            "relationshipComponent": {
+                "parent": 52611943,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -82.4004315910144,
+                    "y": -16.42301433773327,
+                    "z": -129.89664608048133
+                },
+                "rotation": {
+                    "x": -0.0,
+                    "y": -0.13917310096006552,
+                    "z": 0.0,
+                    "w": -0.9902680687415703
+                }
+            }
+        },
+        {
+            "id": 1884239475,
+            "world": 1320781271,
+            "tagComponent": {
+                "tag": "Cloud 10"
+            },
+            "relationshipComponent": {
+                "parent": 52611943,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -49.890773590712826,
+                    "y": -23.46639744552968,
+                    "z": -172.67416590003282
+                },
+                "rotation": {
+                    "x": -0.0,
+                    "y": -0.5224985647159488,
+                    "z": 0.0,
+                    "w": -0.8526401643540923
+                }
+            }
+        },
+        {
+            "id": 3967794662,
+            "world": 1320781271,
+            "tagComponent": {
+                "tag": "Cloud 11"
+            },
+            "relationshipComponent": {
+                "parent": 52611943,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -81.33079979580737,
+                    "y": -26.9,
+                    "z": -136.5841248575299
+                },
+                "rotation": {
+                    "x": -0.0,
+                    "y": -0.8191520442889916,
+                    "z": 0.0,
+                    "w": -0.5735764363510464
+                }
+            }
+        },
+        {
+            "id": 2595522402,
+            "world": 1320781271,
+            "tagComponent": {
+                "tag": "Cloud 12"
+            },
+            "relationshipComponent": {
+                "parent": 52611943,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -103.33079979580737,
+                    "y": -29.9,
+                    "z": -193.5841248575299
+                },
+                "rotation": {
+                    "x": -0.0,
+                    "y": -0.9799247046208296,
+                    "z": 0.0,
+                    "w": -0.1993679344171973
+                }
+            }
+        },
+        {
+            "id": 258976909,
+            "world": 1320781271,
+            "tagComponent": {
+                "tag": "Cloud 13"
+            },
+            "relationshipComponent": {
+                "parent": 52611943,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -121.83079979580737,
+                    "y": -20.9,
+                    "z": -143.5841248575299
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": -0.9781476007338056,
+                    "z": 0.0,
+                    "w": 0.20791169081775945
+                }
+            }
+        }
+    ]
+}
