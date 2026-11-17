@@ -1,0 +1,78 @@
+{
+    "Calm/forested.ogg": {
+        "size": 3210308,
+        "lufs": -20.0
+    },
+    "Calm/menu-soundtrack.mp3": {
+        "size": 3766433,
+        "lufs": -21.9
+    },
+    "Calm/mountain-top.mp3": {
+        "size": 4243456,
+        "lufs": -15.7
+    },
+    "Calm/rusty-sunrise.mp3": {
+        "size": 2606240,
+        "lufs": -10.7
+    },
+    "Calm/the-sun-awoke.ogg": {
+        "size": 3160628,
+        "lufs": -16.2
+    },
+    "Calm/unbound-space.ogg": {
+        "size": 2724335,
+        "lufs": -13.1
+    },
+    "Calm/verdant-zen.ogg": {
+        "size": 2335770,
+        "lufs": -19.9
+    },
+    "Calm/water.ogg": {
+        "size": 4551861,
+        "lufs": -16.3
+    },
+    "Fast/confusion.mp3": {
+        "size": 4596784,
+        "lufs": -9.8
+    },
+    "Fast/fragrance.mp3": {
+        "size": 5214946,
+        "lufs": -13.0
+    },
+    "Fast/i5.mp3": {
+        "size": 3424965,
+        "lufs": -11.3
+    },
+    "Fast/powder.mp3": {
+        "size": 4951005,
+        "lufs": -13.3
+    },
+    "Fast/princess-peach.mp3": {
+        "size": 4542868,
+        "lufs": -9.9
+    },
+    "Fast/sunflower.mp3": {
+        "size": 4148422,
+        "lufs": -11.8
+    },
+    "Fast/sunshine.mp3": {
+        "size": 5018713,
+        "lufs": -13.6
+    },
+    "Fast/super-sonic.mp3": {
+        "size": 3177286,
+        "lufs": -11.7
+    },
+    "Fast/tac-town-ballad.mp3": {
+        "size": 3246359,
+        "lufs": -13.1
+    },
+    "Fast/tracer.mp3": {
+        "size": 4013731,
+        "lufs": -9.6
+    },
+    "Fast/wavy.mp3": {
+        "size": 3746949,
+        "lufs": -10.1
+    }
+}

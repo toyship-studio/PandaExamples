@@ -66,11 +66,33 @@ def test_save_does_not_overwrite_a_changed_file(editor):
 
 def test_a_second_world_opens_in_a_tab(editor):
     editor.open_world("Assets/Levels/level2.world")
-    editor.expect("tab:level2.world", selected=True)
+    editor.expect("centerDock/tab:level2.world", selected=True)
     editor.expect("hierarchy/Flag 2")
     editor.expect("hierarchy/Crate", gone=True)
     worlds = {world["file"]: world["active"] for world in editor.status()["worlds"]}
     assert worlds == {WORLD: False, "Assets/Levels/level2.world": True}
     # The tab of the first world brings it back.
-    editor.tap("tab:world.world")
+    editor.tap("centerDock/tab:world.world")
     editor.expect("hierarchy/Crate")
+
+
+@pandatest.scripts
+def test_unsaved_edits_survive_a_crash_of_the_editor(editor):
+    # The game code runs in the editor, and a crash of it takes the editor along: Play keeps a copy
+    # of the unsaved edits aside first, the next start offers them back, and restored they are
+    # unsaved edits of their world again — Save writes them; the file is not touched before.
+    rename_in_the_editor(editor, "Player", "Hero")
+    editor.command("world.play")
+    editor.process.kill()
+    editor.process.wait()
+    editor.start()
+    dialog = editor.find("dialog", wait=5)
+    assert dialog.label == "Restore Unsaved Changes?"
+    assert dialog.labels(role="button") == ["Discard", "Restore"]
+    assert editor.world().has("Player")
+    editor.tap("dialog/Restore")
+    editor.expect("hierarchy/Hero")
+    assert editor.status()["unsaved"] == ['world "world"']
+    editor.save()
+    assert editor.world().has("Hero") and not editor.world().has("Player")
+

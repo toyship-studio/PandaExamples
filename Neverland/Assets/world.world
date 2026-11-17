@@ -1,16 +1,7 @@
 {
-    "lighting": {
-        "ambientColor": {
-            "x": 1.0,
-            "y": 1.0,
-            "z": 1.0,
-            "w": 1.0
-        },
-        "ambientIntensity": 0.11999999731779099
-    },
     "entities": [
         {
-            "id": 732211536,
+            "id": 1001,
             "tagComponent": {
                 "tag": "Camera"
             },
@@ -20,9 +11,9 @@
             },
             "transformComponent": {
                 "position": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 4.0
+                    "x": 80.0,
+                    "y": 34.0,
+                    "z": 86.0
                 },
                 "rotation": {
                     "x": 0.0,
@@ -37,23 +28,36 @@
                 }
             },
             "cameraComponent": {
-                "isPrimary": true,
+                "isMain": true,
                 "camera": {
                     "projectionType": 0,
                     "fieldOfView": 70.0,
                     "orthoSize": 1.0,
-                    "zNear": 0.10000000149011612,
-                    "zFar": 1000.0
-                }
+                    "zNear": 0.08,
+                    "zFar": 600.0
+                },
+                "postprocessing": 0,
+                "postprocessingEnabled": true,
+                "bloomEnabled": true,
+                "bloomIntensity": 0.45,
+                "bloomRadius": 1.0,
+                "autoExposureEnabled": false,
+                "autoExposureKey": 0.18,
+                "autoExposureSpeed": 2.0,
+                "autoExposureMin": 0.25,
+                "autoExposureMax": 4.0,
+                "tonemap": "aces",
+                "exposure": -0.25,
+                "antialiasing": true
             },
             "scriptListComponent": {
                 "scripts": []
             }
         },
         {
-            "id": 4165951998,
+            "id": 1002,
             "tagComponent": {
-                "tag": "Directional Light"
+                "tag": "Sun"
             },
             "relationshipComponent": {
                 "parent": 0,
@@ -61,50 +65,9 @@
             },
             "transformComponent": {
                 "position": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                },
-                "rotation": {
-                    "x": -0.3303661048412323,
-                    "y": -0.24321037530899048,
-                    "z": -0.0885213315486908,
-                    "w": 0.9076734781265259
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0,
-                    "z": 1.0
-                }
-            },
-            "directionalLightComponent": {
-                "color": {
-                    "x": 1.0,
-                    "y": 1.0,
-                    "z": 1.0,
-                    "w": 1.0
-                },
-                "intensity": 1.0,
-                "isEnabled": true
-            },
-            "scriptListComponent": {
-                "scripts": []
-            }
-        },
-        {
-            "id": 423811906,
-            "tagComponent": {
-                "tag": "Orange Sprite"
-            },
-            "relationshipComponent": {
-                "parent": 0,
-                "children": []
-            },
-            "transformComponent": {
-                "position": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
+                    "x": 80.0,
+                    "y": 60.0,
+                    "z": 80.0
                 },
                 "rotation": {
                     "x": 0.0,
@@ -118,25 +81,25 @@
                     "z": 1.0
                 }
             },
-            "spriteRendererComponent": {
+            "directionalLightComponent": {
+                "isMain": true,
                 "color": {
                     "x": 1.0,
-                    "y": 0.5,
-                    "z": 0.20000000298023224,
+                    "y": 0.86,
+                    "z": 0.7,
                     "w": 1.0
                 },
-                "cols": 1,
-                "rows": 1,
-                "index": 0,
-                "material": 0,
-                "texture": 0
+                "intensity": 2.4,
+                "isEnabled": true,
+                "castShadows": true,
+                "shadowSoftness": 0.0
             },
             "scriptListComponent": {
                 "scripts": []
             }
         },
         {
-            "id": 1898192272,
+            "id": 1003,
             "tagComponent": {
                 "tag": "Sky"
             },
@@ -162,8 +125,437 @@
                     "z": 1.0
                 }
             },
-            "cubeMapComponent": {
-                "material": 0
+            "skyComponent": {
+                "isMain": true,
+                "material": 2063677831,
+                "environmentMap": 3488234885,
+                "ambientColor": {
+                    "x": 0.72,
+                    "y": 0.8,
+                    "z": 1.0,
+                    "w": 1.0
+                },
+                "fog": {
+                    "enabled": true,
+                    "density": 0.0018,
+                    "heightFalloff": 30.0,
+                    "startDistance": 30.0,
+                    "maxOpacity": 0.8,
+                    "tint": {
+                        "x": 1.0,
+                        "y": 0.95,
+                        "z": 0.92,
+                        "w": 1.0
+                    },
+                    "sunScatter": 0.35
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 1004,
+            "tagComponent": {
+                "tag": "Neverland"
+            },
+            "relationshipComponent": {
+                "parent": 0,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                }
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "NeverlandGame",
+                        "scriptFields": [
+                            {
+                                "name": "opaqueMaterial",
+                                "fieldId": 1114942490,
+                                "type": 4,
+                                "value": 1391836611
+                            },
+                            {
+                                "name": "cutoutMaterial",
+                                "fieldId": 1955288925,
+                                "type": 4,
+                                "value": 4135282166
+                            },
+                            {
+                                "name": "glassMaterial",
+                                "fieldId": 3078856837,
+                                "type": 4,
+                                "value": 713512218
+                            },
+                            {
+                                "name": "outlineMaterial",
+                                "fieldId": 219371467,
+                                "type": 4,
+                                "value": 3493172397
+                            },
+                            {
+                                "name": "glowMaterial",
+                                "fieldId": 3227289452,
+                                "type": 4,
+                                "value": 2618943698
+                            },
+                            {
+                                "name": "skyMaterial",
+                                "fieldId": 2655546680,
+                                "type": 4,
+                                "value": 2063677831
+                            },
+                            {
+                                "name": "atlas",
+                                "fieldId": 3220923287,
+                                "type": 3,
+                                "value": 3739400337
+                            },
+                            {
+                                "name": "icons",
+                                "fieldId": 2671232758,
+                                "type": 3,
+                                "value": 491051325
+                            },
+                            {
+                                "name": "skyMorning",
+                                "fieldId": 2152288503,
+                                "type": 3,
+                                "value": 580136041
+                            },
+                            {
+                                "name": "skyDay",
+                                "fieldId": 3156051685,
+                                "type": 3,
+                                "value": 3488234885
+                            },
+                            {
+                                "name": "skyEvening",
+                                "fieldId": 3170456823,
+                                "type": 3,
+                                "value": 4273910629
+                            },
+                            {
+                                "name": "skyNight",
+                                "fieldId": 3639373001,
+                                "type": 3,
+                                "value": 3943259090
+                            },
+                            {
+                                "name": "models",
+                                "fieldId": 2465241722,
+                                "type": 7,
+                                "value": [
+                                    3169260813,
+                                    371872599,
+                                    157859864,
+                                    1169961637,
+                                    3547614123,
+                                    2965215925,
+                                    4110381497,
+                                    2127540906,
+                                    4050481485,
+                                    2480196212,
+                                    911209214,
+                                    513267323,
+                                    3246255191,
+                                    219391184,
+                                    1791087891,
+                                    1761013919,
+                                    1842198114,
+                                    2659977625,
+                                    2591963823,
+                                    4028716396,
+                                    318261629,
+                                    3364594437,
+                                    4107183953,
+                                    3904108888,
+                                    700545412,
+                                    178862647,
+                                    1633347136,
+                                    728538321,
+                                    3177416776,
+                                    1179002809,
+                                    1168437723,
+                                    1483417040,
+                                    10286288,
+                                    3976040233,
+                                    575766933,
+                                    2707782578,
+                                    2368871611,
+                                    1780788293,
+                                    3531838880,
+                                    388370750,
+                                    8483654,
+                                    1227610826,
+                                    2096770793
+                                ]
+                            },
+                            {
+                                "name": "soundPlace",
+                                "fieldId": 54108190,
+                                "type": 8,
+                                "value": 2158646197
+                            },
+                            {
+                                "name": "soundErase",
+                                "fieldId": 1732501907,
+                                "type": 8,
+                                "value": 964859221
+                            },
+                            {
+                                "name": "soundPaint",
+                                "fieldId": 2396542781,
+                                "type": 8,
+                                "value": 3172277481
+                            },
+                            {
+                                "name": "soundUse",
+                                "fieldId": 728984390,
+                                "type": 8,
+                                "value": 1192351783
+                            },
+                            {
+                                "name": "soundSteps",
+                                "fieldId": 3206707754,
+                                "type": 8,
+                                "value": [
+                                    2313345790,
+                                    3153960861
+                                ]
+                            },
+                            {
+                                "name": "soundClick",
+                                "fieldId": 2362087505,
+                                "type": 8,
+                                "value": 894694350
+                            },
+                            {
+                                "name": "soundHeart",
+                                "fieldId": 3802003173,
+                                "type": 8,
+                                "value": 2369840051
+                            },
+                            {
+                                "name": "soundHello",
+                                "fieldId": 2791129205,
+                                "type": 8,
+                                "value": 947909948
+                            },
+                            {
+                                "name": "soundPurr",
+                                "fieldId": 3554331828,
+                                "type": 8,
+                                "value": 3066292805
+                            },
+                            {
+                                "name": "airDay",
+                                "fieldId": 164832462,
+                                "type": 8,
+                                "value": 2991922803
+                            },
+                            {
+                                "name": "airNight",
+                                "fieldId": 496662778,
+                                "type": 8,
+                                "value": 2676596198
+                            },
+                            {
+                                "name": "soundBirds",
+                                "fieldId": 4022571877,
+                                "type": 8,
+                                "value": [
+                                    1190394911,
+                                    591578038,
+                                    3928715015,
+                                    972186977,
+                                    4222491921
+                                ]
+                            },
+                            {
+                                "name": "soundCrickets",
+                                "fieldId": 4011854879,
+                                "type": 8,
+                                "value": [
+                                    2637034072,
+                                    2828742264
+                                ]
+                            },
+                            {
+                                "name": "musicCalm",
+                                "fieldId": 2489510368,
+                                "type": 8,
+                                "value": [
+                                    2459933074,
+                                    391593131,
+                                    3885908821,
+                                    3366044496,
+                                    1098330551,
+                                    1064714989,
+                                    2128479909,
+                                    224238457
+                                ]
+                            },
+                            {
+                                "name": "musicLively",
+                                "fieldId": 1207016394,
+                                "type": 8,
+                                "value": [
+                                    1810914167,
+                                    1900714045,
+                                    3907943251,
+                                    700439276,
+                                    1151559503,
+                                    3923485970,
+                                    3881207785,
+                                    3233673856,
+                                    795351839,
+                                    2751781248,
+                                    1222357802
+                                ]
+                            },
+                            {
+                                "name": "musicCalmVolumes",
+                                "fieldId": 3479196467,
+                                "type": 1,
+                                "value": [
+                                    0.447,
+                                    0.556,
+                                    0.272,
+                                    0.153,
+                                    0.288,
+                                    0.202,
+                                    0.442,
+                                    0.292
+                                ]
+                            },
+                            {
+                                "name": "musicLivelyVolumes",
+                                "fieldId": 4270821885,
+                                "type": 1,
+                                "value": [
+                                    0.138,
+                                    0.2,
+                                    0.164,
+                                    0.207,
+                                    0.14,
+                                    0.174,
+                                    0.214,
+                                    0.172,
+                                    0.202,
+                                    0.135,
+                                    0.143
+                                ]
+                            },
+                            {
+                                "name": "camera",
+                                "fieldId": 3139359631,
+                                "type": 2,
+                                "value": 1001
+                            },
+                            {
+                                "name": "sun",
+                                "fieldId": 3692093294,
+                                "type": 2,
+                                "value": 1002
+                            },
+                            {
+                                "name": "sky",
+                                "fieldId": 3536960749,
+                                "type": 2,
+                                "value": 1003
+                            },
+                            {
+                                "name": "seed",
+                                "fieldId": 3165405493,
+                                "type": 0,
+                                "value": 0
+                            },
+                            {
+                                "name": "fieldOfView",
+                                "fieldId": 1268401264,
+                                "type": 1,
+                                "value": 70.0
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 1005,
+            "tagComponent": {
+                "tag": "Chips"
+            },
+            "relationshipComponent": {
+                "parent": 0,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                }
+            },
+            "particleEmitterComponent": {
+                "playing": false,
+                "rate": 0.0,
+                "lifetime": 0.65,
+                "lifetimeVariation": 0.3,
+                "speed": 2.3,
+                "speedVariation": 0.6,
+                "spreadDegrees": 80.0,
+                "gravity": [
+                    0.0,
+                    -12.0,
+                    0.0
+                ],
+                "startSize": 0.18,
+                "endSize": 0.05,
+                "startColor": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0,
+                    "w": 1.0
+                },
+                "endColor": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0,
+                    "w": 1.0
+                },
+                "maxParticles": 480,
+                "texture": 3739400337,
+                "worldSpace": true
             },
             "scriptListComponent": {
                 "scripts": []

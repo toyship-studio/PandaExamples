@@ -2,14 +2,14 @@
 
 
 def test_a_project_setting_reaches_project_json(editor):
-    assert "wind" not in editor.json(".Panda/project.json")["rendering"]["features"]
+    assert "wind" not in editor.json(".Panda/project.json")["shaderFeatures"]
     editor.show(settings="project")
     # The window is in front: the elements and the input are its.
     editor.expect("RENDERING/Wind/toggle", value="off")
     editor.tap("RENDERING/Wind/toggle")
     editor.expect("RENDERING/Wind/toggle", value="on")
     editor.save()
-    assert "wind" in editor.json(".Panda/project.json")["rendering"]["features"]
+    assert "wind" in editor.json(".Panda/project.json")["shaderFeatures"]
     editor.show(settings="close")
     # The main window is in front again.
     editor.expect("hierarchy/tree")

@@ -24,6 +24,12 @@
 	<string>public.app-category.games</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>14.0</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Neverland finds the islands of your family in this Wi-Fi network to visit them.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_neverland._tcp</string>
+	</array>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 </dict>

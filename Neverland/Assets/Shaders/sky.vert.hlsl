@@ -1,0 +1,18 @@
+// The sky of Neverland (sky.frag.hlsl tells what it shows).
+#include "panda/draw.hlsli"
+
+struct VSInput {
+    float3 position : POSITION;
+};
+
+struct VSOutput {
+    float4 position : SV_POSITION;
+    float3 texCoord : TEXCOORD0;
+};
+
+VSOutput main(VSInput input) {
+    VSOutput output;
+    output.position = mul(projViewMtx, mul(modelMtx, float4(input.position, 1.0)));
+    output.texCoord = input.position;
+    return output;
+}

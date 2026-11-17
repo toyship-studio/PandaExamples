@@ -1,12 +1,252 @@
 {
     "scripts": [
         {
-            "name": "SampleScript",
+            "name": "NeverlandGame",
             "scriptFields": [
                 {
-                    "fieldId": 3516922139,
-                    "name": "var",
-                    "type": "integer"
+                    "fieldId": 1114942490,
+                    "name": "opaqueMaterial",
+                    "type": "material",
+                    "list": false,
+                    "kind": "material"
+                },
+                {
+                    "fieldId": 1955288925,
+                    "name": "cutoutMaterial",
+                    "type": "material",
+                    "list": false,
+                    "kind": "material"
+                },
+                {
+                    "fieldId": 3078856837,
+                    "name": "glassMaterial",
+                    "type": "material",
+                    "list": false,
+                    "kind": "material"
+                },
+                {
+                    "fieldId": 219371467,
+                    "name": "outlineMaterial",
+                    "type": "material",
+                    "list": false,
+                    "kind": "material"
+                },
+                {
+                    "fieldId": 3227289452,
+                    "name": "glowMaterial",
+                    "type": "material",
+                    "list": false,
+                    "kind": "material"
+                },
+                {
+                    "fieldId": 2655546680,
+                    "name": "skyMaterial",
+                    "type": "material",
+                    "list": false,
+                    "kind": "material"
+                },
+                {
+                    "fieldId": 3220923287,
+                    "name": "atlas",
+                    "type": "texture",
+                    "list": false,
+                    "kind": "texture"
+                },
+                {
+                    "fieldId": 2671232758,
+                    "name": "icons",
+                    "type": "texture",
+                    "list": false,
+                    "kind": "texture"
+                },
+                {
+                    "fieldId": 2152288503,
+                    "name": "skyMorning",
+                    "type": "texture",
+                    "list": false,
+                    "kind": "texture"
+                },
+                {
+                    "fieldId": 3156051685,
+                    "name": "skyDay",
+                    "type": "texture",
+                    "list": false,
+                    "kind": "texture"
+                },
+                {
+                    "fieldId": 3170456823,
+                    "name": "skyEvening",
+                    "type": "texture",
+                    "list": false,
+                    "kind": "texture"
+                },
+                {
+                    "fieldId": 3639373001,
+                    "name": "skyNight",
+                    "type": "texture",
+                    "list": false,
+                    "kind": "texture"
+                },
+                {
+                    "fieldId": 2465241722,
+                    "name": "models",
+                    "type": "mesh",
+                    "list": true,
+                    "kind": "mesh"
+                },
+                {
+                    "fieldId": 54108190,
+                    "name": "soundPlace",
+                    "type": "asset",
+                    "list": false,
+                    "kind": "audio"
+                },
+                {
+                    "fieldId": 1732501907,
+                    "name": "soundErase",
+                    "type": "asset",
+                    "list": false,
+                    "kind": "audio"
+                },
+                {
+                    "fieldId": 2396542781,
+                    "name": "soundPaint",
+                    "type": "asset",
+                    "list": false,
+                    "kind": "audio"
+                },
+                {
+                    "fieldId": 728984390,
+                    "name": "soundUse",
+                    "type": "asset",
+                    "list": false,
+                    "kind": "audio"
+                },
+                {
+                    "fieldId": 3206707754,
+                    "name": "soundSteps",
+                    "type": "asset",
+                    "list": true,
+                    "kind": "audio"
+                },
+                {
+                    "fieldId": 2362087505,
+                    "name": "soundClick",
+                    "type": "asset",
+                    "list": false,
+                    "kind": "audio"
+                },
+                {
+                    "fieldId": 3802003173,
+                    "name": "soundHeart",
+                    "type": "asset",
+                    "list": false,
+                    "kind": "audio"
+                },
+                {
+                    "fieldId": 2791129205,
+                    "name": "soundHello",
+                    "type": "asset",
+                    "list": false,
+                    "kind": "audio"
+                },
+                {
+                    "fieldId": 3554331828,
+                    "name": "soundPurr",
+                    "type": "asset",
+                    "list": false,
+                    "kind": "audio"
+                },
+                {
+                    "fieldId": 164832462,
+                    "name": "airDay",
+                    "type": "asset",
+                    "list": false,
+                    "kind": "audio"
+                },
+                {
+                    "fieldId": 496662778,
+                    "name": "airNight",
+                    "type": "asset",
+                    "list": false,
+                    "kind": "audio"
+                },
+                {
+                    "fieldId": 4022571877,
+                    "name": "soundBirds",
+                    "type": "asset",
+                    "list": true,
+                    "kind": "audio"
+                },
+                {
+                    "fieldId": 4011854879,
+                    "name": "soundCrickets",
+                    "type": "asset",
+                    "list": true,
+                    "kind": "audio"
+                },
+                {
+                    "fieldId": 2489510368,
+                    "name": "musicCalm",
+                    "type": "asset",
+                    "list": true,
+                    "kind": "audio"
+                },
+                {
+                    "fieldId": 1207016394,
+                    "name": "musicLively",
+                    "type": "asset",
+                    "list": true,
+                    "kind": "audio"
+                },
+                {
+                    "fieldId": 3479196467,
+                    "name": "musicCalmVolumes",
+                    "type": "float",
+                    "list": true,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 4270821885,
+                    "name": "musicLivelyVolumes",
+                    "type": "float",
+                    "list": true,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 3139359631,
+                    "name": "camera",
+                    "type": "entity",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 3692093294,
+                    "name": "sun",
+                    "type": "entity",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 3536960749,
+                    "name": "sky",
+                    "type": "entity",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 3165405493,
+                    "name": "seed",
+                    "type": "integer",
+                    "list": false,
+                    "kind": ""
+                },
+                {
+                    "fieldId": 1268401264,
+                    "name": "fieldOfView",
+                    "type": "float",
+                    "list": false,
+                    "kind": ""
                 }
             ]
         }

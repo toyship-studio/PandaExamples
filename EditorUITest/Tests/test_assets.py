@@ -40,6 +40,31 @@ def test_a_toggle_and_a_choice_of_a_material(editor):
     assert saved["alphaMode"] == 1
 
 
+def test_the_shader_is_found_by_its_name(editor):
+    # The shader of a material is a field like the other asset fields: its picker searches the
+    # shaders built into the engine and those of the project. It is a part of the material
+    # document, as its fields are: another shader gives the material its own fields and keeps the
+    # values not saved yet, and the choice is in the .mat on Save (the sidecar holds only the id).
+    open_red(editor)
+    shader = editor.json(RED)["shader"]
+    editor.expect("assetEditor/Shader/assetWell", value="PBR")
+    editor.tap("assetEditor/Base Color Texture/Replace Asset")
+    editor.type_text("popup/textField", "checker")
+    editor.expect("assetEditor/Base Color Texture/assetWell", value="checker.png")
+    editor.tap("assetEditor/Shader/Replace Asset")
+    editor.type_text("popup/textField", "unl")  # Enter takes the best match
+    editor.expect("assetEditor/Shader/assetWell", value="Unlit")
+    editor.expect("assetEditor/Roughness Factor", gone=True)
+    editor.expect("assetEditor/Base Color Texture/assetWell", value="checker.png")  # not read again from the file
+    assert editor.json(RED)["shader"] == shader
+    editor.save()
+    saved = editor.json(RED)
+    assert saved["shader"] != shader
+    assert "roughnessFactor" not in inputs(editor)
+    assert inputs(editor)["baseColorTexture"] == editor.json("Assets/Textures/checker.png.pmeta")["id"]
+    assert "meta" not in editor.json(RED + ".pmeta")
+
+
 def test_undo_belongs_to_the_document_in_front(editor):
     # An edit of the world, then an edit of the material: Undo in the tab of the material takes
     # back the edit of the material and leaves the world alone.

@@ -1,84 +1,4 @@
 {
-    "lighting": {
-        "ambientColor": {
-            "x": 1.0,
-            "y": 1.0,
-            "z": 1.0,
-            "w": 1.0
-        },
-        "ambientIntensity": 0.0,
-        "environmentMap": 104356661,
-        "environmentIntensity": 1.5
-    },
-    "graphics": {
-        "shadows": {
-            "enabled": true,
-            "cascadeCount": 4,
-            "tileSize": 2048,
-            "distance": 60.0,
-            "strength": 1.0,
-            "slopeBias": 2.0,
-            "normalOffset": 1.0,
-            "receiverBias": 0.5,
-            "softness": 1.5,
-            "lampTileSize": 512
-        },
-        "occlusion": {
-            "enabled": true,
-            "aoStrength": 0.800000011920929,
-            "sunStrengthNear": 0.30000001192092896,
-            "sunStrengthFar": 0.800000011920929,
-            "cellSize": 2.0,
-            "windowChunks": 8,
-            "extinction": 0.699999988079071,
-            "surfaceOffset": 2.0,
-            "contrast": 1.0
-        },
-        "ssao": {
-            "enabled": true,
-            "radius": 0.6000000238418579,
-            "intensity": 1.0,
-            "slices": 3,
-            "steps": 4,
-            "fullResolution": false
-        },
-        "fog": {
-            "enabled": true,
-            "density": 0.006000000052154064,
-            "heightFalloff": 10.0,
-            "baseHeight": 0.0,
-            "startDistance": 0.0,
-            "maxOpacity": 1.0,
-            "tint": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0,
-                "w": 1.0
-            },
-            "sunScatter": 0.25,
-            "affectSky": true
-        }
-    },
-    "wind": {
-        "strength": 0.25,
-        "speed": 1.600000023841858,
-        "gustiness": 0.6000000238418579,
-        "directionDegrees": 0.0
-    },
-    "terrain": {
-        "lod1": 120.0,
-        "lod2": 240.0,
-        "drawDistance": 0.0,
-        "ring2Width": 4,
-        "ring3Width": 16,
-        "ring4Width": 32
-    },
-    "flora": {
-        "grass": 80.0,
-        "grassDissolve": 0.0,
-        "tree": 80.0,
-        "imposter": 4000.0
-    },
     "entities": [
         {
             "id": 3641348187,
@@ -2966,7 +2886,7 @@
                 }
             },
             "cameraComponent": {
-                "isPrimary": true,
+                "isMain": true,
                 "camera": {
                     "projectionType": 0,
                     "fieldOfView": 38.0,
@@ -2979,14 +2899,17 @@
                 "bloomEnabled": true,
                 "bloomIntensity": 0.6000000238418579,
                 "bloomRadius": 1.0,
-                "autoExposureEnabled": false,
-                "autoExposureKey": 0.18000000715255737,
+                "autoExposureEnabled": true,
+                "autoExposureKey": 0.4000000059604645,
                 "autoExposureSpeed": 2.0,
                 "autoExposureMin": 0.25,
                 "autoExposureMax": 4.0,
                 "tonemap": "agx",
                 "exposure": -1.399999976158142,
-                "antialiasing": true
+                "antialiasing": true,
+                "ambientOcclusion": true,
+                "ambientOcclusionRadius": 0.6000000238418579,
+                "ambientOcclusionIntensity": 1.0
             },
             "scriptListComponent": {
                 "scripts": []
@@ -3099,11 +3022,40 @@
                     "z": 1.0
                 }
             },
-            "cubeMapComponent": {
-                "material": 0
+            "skyComponent": {
+                "isMain": true,
+                "material": 0,
+                "environmentMap": 104356661,
+                "environmentIntensity": 1.0,
+                "ambientColor": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0,
+                    "w": 1.0
+                },
+                "ambientIntensity": 0.11999999731779099,
+                "fog": {
+                    "enabled": false,
+                    "density": 0.009999999776482582,
+                    "heightFalloff": 20.0,
+                    "baseHeight": 0.0,
+                    "startDistance": 0.0,
+                    "maxOpacity": 1.0,
+                    "tint": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0,
+                        "w": 1.0
+                    },
+                    "sunScatter": 0.25,
+                    "affectSky": true
+                }
             },
             "scriptListComponent": {
                 "scripts": []
+            },
+            "cubeMapComponent": {
+                "material": 0
             }
         },
         {
@@ -3179,6 +3131,7 @@
                 }
             },
             "directionalLightComponent": {
+                "isMain": true,
                 "color": {
                     "x": 0.9760144352912903,
                     "y": 1.0,
@@ -3187,7 +3140,9 @@
                 },
                 "intensity": 3.799999952316284,
                 "isEnabled": true,
-                "castShadows": true
+                "castShadows": true,
+                "shadowStrength": 1.0,
+                "shadowSoftness": 1.5
             },
             "scriptListComponent": {
                 "scripts": []

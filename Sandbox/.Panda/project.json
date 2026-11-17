@@ -1,18 +1,13 @@
 {
-    "rendering": {
-        "features": [
-            "lights",
-            "shadows",
-            "environment",
-            "ssao"
-        ]
-    },
-    "world": {
-        "startWorld": "Assets/world.world"
-    },
-    "modules": {
-        "entries": []
-    },
+    "name": "Sandbox",
+    "startWorld": "Assets/world.world",
+    "shaderFeatures": [
+        "lights",
+        "lamps",
+        "shadows",
+        "environment",
+        "ssao"
+    ],
     "mcp": {
         "enabled": true,
         "port": 7717

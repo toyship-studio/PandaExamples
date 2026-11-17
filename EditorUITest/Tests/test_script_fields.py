@@ -94,8 +94,8 @@ def test_a_row_is_dragged_by_its_index(editor):
 
 def test_an_asset_dropped_on_the_header_joins_the_list(editor):
     select_player(editor)
-    editor.double_tap("contentBrowser/files/Levels")
-    editor.drag("contentBrowser/files/level10.world", PROBE + "levels")
+    editor.double_tap("contentBrowser/list/Levels")
+    editor.drag("contentBrowser/list/level10.world", PROBE + "levels")
     editor.expect(PROBE + "levels/summary", label="3 items")
     editor.expect(PROBE + "levels.2/assetWell", value="level10.world")
     editor.save()
@@ -110,7 +110,7 @@ def test_a_folder_dropped_on_the_header_gives_its_assets_of_the_kind(editor):
     select_player(editor)
     # Frames holds three pictures and a material: a list of textures takes the pictures, in the
     # order of their names (frame2 before frame10), as one edit.
-    editor.drag("contentBrowser/files/Frames", PROBE + "frames")
+    editor.drag("contentBrowser/list/Frames", PROBE + "frames")
     editor.expect(PROBE + "frames/summary", label="3 items")
     editor.save()
     assert editor.world().fields("Player", "Probe")["frames"] == [
@@ -122,27 +122,38 @@ def test_a_folder_dropped_on_the_header_gives_its_assets_of_the_kind(editor):
     editor.expect(PROBE + "frames/summary", label="Empty")
 
 
-def test_several_assets_go_to_the_list_of_a_pinned_tab(editor):
-    # The form of an entity gives way to the form of the assets when assets are selected — unless
-    # its tab is pinned (a double click on the tab). Then a selection of several assets is taken
-    # to its list at once, and the tab stays in front after the drop.
+def test_several_selected_assets_go_to_a_list_at_once(editor):
+    # The files selected in the Content Browser leave the form of the entity in its world tab: a
+    # selection of several assets is dragged into a list of it at once.
     select_player(editor)
-    editor.expect("tab:Player", value="preview")
-    editor.double_tap("tab:Player")
-    editor.expect("tab:Player", value="")
-    editor.double_tap("contentBrowser/files/Textures")
-    editor.tap("contentBrowser/files/checker.png")
-    editor.tap("contentBrowser/files/stripes.png", shift=True)  # a range: checker, dots, stripes
-    editor.expect("tab:3 assets", selected=True)
-    editor.tap("tab:Player")
-    editor.drag("contentBrowser/files/dots.png", PROBE + "frames")
-    editor.expect("tab:Player", selected=True)
+    editor.double_tap("contentBrowser/list/Textures")
+    editor.tap("contentBrowser/list/checker.png")
+    editor.tap("contentBrowser/list/stripes.png", shift=True)  # a range: checker, dots, stripes
+    editor.expect("inspector/name", value="Player")
+    editor.drag("contentBrowser/list/dots.png", PROBE + "frames")
     editor.expect(PROBE + "frames/summary", label="3 items")
     editor.save()
     assert editor.world().fields("Player", "Probe")["frames"] == [
         asset_id(editor, "Assets/Textures/checker.png"),
         asset_id(editor, "Assets/Textures/dots.png"),
         asset_id(editor, "Assets/Textures/stripes.png"),
+    ]
+
+
+def test_what_the_searched_list_of_the_browser_finds_goes_to_a_list(editor):
+    # The Content Browser as one tree (the project panel of Zed) and its search: the frames found
+    # across the folders are selected as a range and dragged together into a list of the script.
+    select_player(editor)
+    editor.type_text("contentBrowser/search", "frame", submit=False)
+    editor.tap("contentBrowser/list/frame1.png")
+    editor.tap("contentBrowser/list/frame10.png", shift=True)  # found in the order of names: 1, 2, 10
+    editor.drag("contentBrowser/list/frame2.png", PROBE + "frames")
+    editor.expect(PROBE + "frames/summary", label="3 items")
+    editor.save()
+    assert editor.world().fields("Player", "Probe")["frames"] == [
+        asset_id(editor, "Assets/Frames/frame1.png"),
+        asset_id(editor, "Assets/Frames/frame2.png"),
+        asset_id(editor, "Assets/Frames/frame10.png"),
     ]
 
 
@@ -157,8 +168,8 @@ def test_an_entity_dropped_on_the_header_joins_the_list(editor):
 
 def test_a_drop_on_a_value_replaces_it(editor):
     select_player(editor)
-    editor.double_tap("contentBrowser/files/Textures")
-    editor.drag("contentBrowser/files/dots.png", PROBE + "icon/assetWell")
+    editor.double_tap("contentBrowser/list/Textures")
+    editor.drag("contentBrowser/list/dots.png", PROBE + "icon/assetWell")
     editor.expect(PROBE + "icon/assetWell", value="dots.png")
     editor.save()
     assert editor.world().fields("Player", "Probe")["icon"] == asset_id(editor, "Assets/Textures/dots.png")

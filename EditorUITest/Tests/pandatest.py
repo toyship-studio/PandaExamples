@@ -118,7 +118,7 @@ def sync_project(source: Path = PROJECT_DIR, target: Path | None = None) -> Path
     # A project opens the worlds of its session, and the session is not a part of the project (it
     # is not copied): every test starts with the start world of the project open.
     settings = target / ".Panda" / "project.json"
-    start = json.loads(settings.read_text()).get("world", {}).get("startWorld", "") if settings.exists() else ""
+    start = json.loads(settings.read_text()).get("startWorld", "") if settings.exists() else ""
     if start:
         session = {"worlds": [{"path": start}], "activeWorld": start}
         (target / ".Panda" / "session.json").write_text(json.dumps(session, indent=4) + "\n")
@@ -216,11 +216,22 @@ class World:
         self.path = path
         self.data = json.loads(path.read_text())
 
+    @staticmethod
+    def _name(entity: dict) -> str | None:
+        # An entry that places a prefab has the name of its instance, like any entity.
+        return entity.get("tagComponent", {}).get("tag")
+
     def names(self) -> list[str]:
-        return [entity["tagComponent"]["tag"] for entity in self.data["entities"]]
+        """The names the file holds: of its entities, and of the instances of prefabs that have
+        a name of their own."""
+        return [name for name in map(self._name, self.data["entities"]) if name is not None]
+
+    def instances(self) -> list[dict]:
+        """The entries that place a prefab: the prefab, and what the instance differs in."""
+        return [entity for entity in self.data["entities"] if "prefab" in entity]
 
     def entity(self, name: str) -> dict:
-        found = [entity for entity in self.data["entities"] if entity["tagComponent"]["tag"] == name]
+        found = [entity for entity in self.data["entities"] if self._name(entity) == name]
         assert len(found) == 1, "%s: %d entities are named %r (%s)" % (self.path.name, len(found), name, self.names())
         return found[0]
 
@@ -235,12 +246,12 @@ class World:
         parent = self.entity(name)["relationshipComponent"]["parent"]
         for entity in self.data["entities"]:
             if entity["id"] == parent:
-                return entity["tagComponent"]["tag"]
+                return self._name(entity)
         return None
 
     def children(self, name: str) -> list[str]:
         ids = self.entity(name)["relationshipComponent"]["children"]
-        by_id = {entity["id"]: entity["tagComponent"]["tag"] for entity in self.data["entities"]}
+        by_id = {entity["id"]: self._name(entity) for entity in self.data["entities"]}
         return [by_id[child] for child in ids if child in by_id]
 
     def scripts(self, name: str) -> list[str]:
@@ -490,6 +501,12 @@ class Editor:
 
     def reload(self, discard: bool = False) -> str:
         return self.call("reload", discard=discard or None)
+
+    def focus(self, front: bool = True, wait: float = 0.0) -> str:
+        """The user comes back to the editor (it is the application in front and takes what
+        changed on disk by itself), or leaves it behind. The editor of a test is behind until
+        told. Answers after `wait` seconds with what the editor logged."""
+        return self.call("focus", front=front, wait=wait)
 
     def play(self) -> str:
         return self.call("play")

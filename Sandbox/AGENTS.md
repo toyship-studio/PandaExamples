@@ -30,10 +30,10 @@ files stay the way to change the project; the tools are for what a file cannot d
 | --- | --- |
 | `status` | the project, Edit or Play, the open worlds, unsaved documents, the viewports, the frame statistics |
 | `reload` | the editor takes what changed on disk: worlds, assets, shaders, settings, the script build |
-| `screenshot` | a picture of the `scene` view (the editor camera), of the `game` view (the main camera, the game UI) or of the whole editor `window` |
+| `screenshot` | a picture of the `world` view (the editor camera), of the `game` view (the main camera, the game UI) or of the whole editor `window` |
 | `logs` | the log of the editor: shader, import and script errors |
 | `play`, `stop` | runs the game inside the editor, returns to editing |
-| `camera` | places the editor camera of the `scene` view |
+| `camera` | places the editor camera of the `world` view |
 | `save` | writes what the user changed in the editor to the files |
 | `open_world`, `restart`, `quit` | another world, a new start of the editor |
 

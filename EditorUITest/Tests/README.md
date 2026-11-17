@@ -76,7 +76,7 @@ A test is a function `test_*(editor)` in a file `test_*.py` of this folder. `edi
 
 ```python
 def test_position_reaches_the_world_file(editor):
-    editor.tap("hierarchy/Crate")                                  # a click on a row of the Hierarchy
+    editor.tap("hierarchy/Crate")                                  # a click on a row of the tree of the world
     editor.type_text("inspector/Transform/Position/X", "2.5")      # into a field of the form
     editor.expect("inspector/Transform/Position/X", value="2.50")  # what the field shows
     editor.save()
@@ -96,15 +96,18 @@ goes by its tooltip); its **role** (`menu`, `dialog`, `popup`, `tree`, `numberFi
 
 | Path | What it names |
 | --- | --- |
-| `hierarchy/Crate` | the row of the entity in the Hierarchy |
+| `hierarchy/Crate` | the row of the entity in the tree of the world tab |
 | `inspector/Transform/Position/X` | a number field of the form of the selected entity |
 | `inspector/Probe/numbers/Add Item` | the "+" of a list field of a script |
 | `inspector/Probe/numbers.1/Remove Item` | the bin of the second item of that list |
-| `contentBrowser/files/red.mat` | a file in the grid of the Content Browser |
-| `contentBrowser/folders/Levels` | a folder in its tree |
+| `contentBrowser/list/red.mat` | a file in the list of the Content Browser (a list is its default view) |
+| `contentBrowser/files/red.mat` | the same file in its grid (after `contentBrowser/viewIcons`) |
+| `contentBrowser/path/Assets` | a folder of the path above the grid |
+| `contentBrowser/folders/Levels` | a folder in the tree beside the grid — where the browser has room for both (`leftDock/Toggle Fullscreen` gives it the window) |
+| `centerDock/showInspector` | the button of the inspector in the bar of a world tab (`showHierarchy` — of its tree) |
 | `toolbar/play` | the Play button |
-| `viewport/scene` | the surface of the Scene |
-| `tab:Player` | the tab named Player — `role:name` where a row is named Player too |
+| `viewport/world` | the surface of the World view (the middle of the world tab while it does not show the Game) |
+| `tab:red.mat` | the tab of the file red.mat — `role:name` where a row has that name too |
 | `menu/Duplicate` | an item of the menu that is open |
 | `hierarchy/Crate[1]` | the second of two entities named Crate |
 

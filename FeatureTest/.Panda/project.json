@@ -2,11 +2,13 @@
     "rendering": {
         "features": [
             "lights",
+            "lamps",
             "shadows",
             "environment",
             "ssao"
         ]
     },
+    "name": "FeatureTest",
     "world": {
         "startWorld": "Assets/showcase.world"
     },

@@ -10,17 +10,17 @@ def rows(editor):
 def test_a_row_unfolds_and_folds(editor):
     assert "Coin A" not in rows(editor)
     # The arrow of a row is at its left edge.
-    editor.tap("hierarchy/Group", at=(0.08, 0.5))
+    editor.tap("hierarchy/Group", at=(0.17, 0.5))
     editor.expect("hierarchy/Group", value="expanded")
     assert rows(editor) == ["world", "Group", "Coin A", "Coin B", "Camera", "Crate", "Player", "Sky", "Sun"]
-    editor.tap("hierarchy/Group", at=(0.08, 0.5))
+    editor.tap("hierarchy/Group", at=(0.17, 0.5))
     editor.expect("hierarchy/Coin A", gone=True)
 
 
 def test_selection_follows_the_click(editor):
     editor.tap("hierarchy/Crate")
     editor.expect("hierarchy/Crate", selected=True)
-    editor.expect("tab:Crate", selected=True)
+    editor.expect("inspector/name", value="Crate")
     editor.tap("hierarchy/Sun")
     editor.expect("hierarchy/Sun", selected=True)
     editor.expect("hierarchy/Crate", selected=False)
@@ -28,7 +28,6 @@ def test_selection_follows_the_click(editor):
     editor.tap("hierarchy/Sky", super=True)
     editor.expect("hierarchy/Sky", selected=True)
     editor.expect("hierarchy/Sun", selected=True)
-    assert editor.find("hierarchy").find_all(role="label", label="2 of 8 entities selected")
 
 
 def test_the_search_filters_the_tree(editor):
@@ -53,7 +52,9 @@ def test_duplicate_and_delete(editor):
 
 def test_the_menu_of_a_row(editor):
     editor.right_tap("hierarchy/Player")
-    assert editor.find("menu").labels(role="menuItem") == ["Add Child", "Rename", "Duplicate", "Copy", "Paste", "Delete"]
+    assert editor.find("menu").labels(role="menuItem") == [
+        "Create Prefab", "Add Child", "Rename", "Duplicate", "Copy", "Paste", "Delete",
+    ]
     editor.tap("menu/Delete")
     editor.expect("menu", gone=True)
     editor.expect("hierarchy/Player", gone=True)

@@ -6,7 +6,7 @@ def test_project_opens(editor):
     assert state["state"] == "edit"
     assert [world["file"] for world in state["worlds"]] == ["Assets/world.world"]
     assert state["unsaved"] == []
-    assert editor.find("tab:world.world").selected
+    assert editor.find("centerDock/tab:world.world").selected
 
 
 def test_hierarchy_lists_the_world(editor):

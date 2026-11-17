@@ -1,6 +1,6 @@
-"""The Scene: the picking, the gizmo and the editor camera, all driven by the pointer."""
+"""The World view: the picking, the gizmo and the editor camera, all driven by the pointer."""
 
-SCENE = "viewport/scene"
+SCENE = "viewport/world"
 
 
 def look_at_the_crate(editor):
@@ -46,7 +46,7 @@ def test_the_wheel_and_the_right_button_move_the_camera(editor):
 
 
 def test_the_tools_of_the_gizmo(editor):
-    editor.expect("viewport/Move (1)", selected=True)
-    editor.tap("viewport/Rotate (2)")
-    editor.expect("viewport/Rotate (2)", selected=True)
-    editor.expect("viewport/Move (1)", selected=False)
+    editor.expect("viewport/move", selected=True)
+    editor.tap("viewport/rotate")
+    editor.expect("viewport/rotate", selected=True)
+    editor.expect("viewport/move", selected=False)

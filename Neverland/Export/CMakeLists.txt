@@ -35,6 +35,17 @@ set(APP_SOURCES
     App/StartApp.cpp
 )
 
+# The game on Apple platforms: its bundle identifier, and the team that signs a build for a
+# device — the Team ID of the Apple account (Xcode → Settings → Accounts). A Mac build and a
+# simulator build need no team. Both may be chosen in Xcode instead (Signing & Capabilities of
+# the project an export makes): what is chosen there stays through the exports that follow, for
+# as long as the build folder is there, and is written into no file of the game.
+# (The team is of a build for a device or a simulator: a Mac build is given none.)
+set(GAME_BUNDLE_IDENTIFIER "com.company.Neverland")
+set(GAME_DEVELOPMENT_TEAM "")
+panda_keep_xcode_choice(GAME_BUNDLE_IDENTIFIER PRODUCT_BUNDLE_IDENTIFIER)
+panda_keep_xcode_choice(GAME_DEVELOPMENT_TEAM DEVELOPMENT_TEAM)
+
 get_filename_component(GAME_PROJECT_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/.." ABSOLUTE)
 set(GAME_SCRIPT_DIR "${GAME_PROJECT_ROOT}/Scripts/Neverland/src")
 set(PANDA_GAME_RUNTIME_DATA_DIR "${GAME_PROJECT_ROOT}/.Panda/Cooked/Runtime")
@@ -158,7 +169,7 @@ if(PLATFORM_MACOS)
     add_executable(Neverland MACOSX_BUNDLE ${APP_SOURCES} ${APPLE_RESOURCES})
     set_target_properties(Neverland PROPERTIES
         MACOSX_BUNDLE_INFO_PLIST "${CMAKE_CURRENT_SOURCE_DIR}/native/OSX/Info.plist"
-        XCODE_ATTRIBUTE_PRODUCT_BUNDLE_IDENTIFIER "com.company.Neverland"
+        XCODE_ATTRIBUTE_PRODUCT_BUNDLE_IDENTIFIER "${GAME_BUNDLE_IDENTIFIER}"
         XCODE_ATTRIBUTE_ASSETCATALOG_COMPILER_APPICON_NAME "AppIcon"
         RESOURCE "${APPLE_RESOURCES}"
     )
@@ -174,11 +185,17 @@ elseif(PLATFORM_IOS)
     add_executable(Neverland MACOSX_BUNDLE ${APP_SOURCES} ${APPLE_RESOURCES})
     set_target_properties(Neverland PROPERTIES
         MACOSX_BUNDLE_INFO_PLIST "${CMAKE_CURRENT_SOURCE_DIR}/native/IOS/Info.plist"
-        XCODE_ATTRIBUTE_PRODUCT_BUNDLE_IDENTIFIER "com.company.Neverland"
+        XCODE_ATTRIBUTE_PRODUCT_BUNDLE_IDENTIFIER "${GAME_BUNDLE_IDENTIFIER}"
         RESOURCE "${APPLE_RESOURCES}"
         XCODE_ATTRIBUTE_CODE_SIGN_IDENTITY "iPhone Developer"
         BUILD_RPATH "@executable_path"
     )
+    if(GAME_DEVELOPMENT_TEAM)
+        set_target_properties(Neverland PROPERTIES
+            XCODE_ATTRIBUTE_DEVELOPMENT_TEAM "${GAME_DEVELOPMENT_TEAM}"
+            XCODE_ATTRIBUTE_CODE_SIGN_STYLE "Automatic"
+        )
+    endif()
     if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/native/IOS/Assets.xcassets")
         set_target_properties(Neverland PROPERTIES XCODE_ATTRIBUTE_ASSETCATALOG_COMPILER_APPICON_NAME "AppIcon")
     endif()

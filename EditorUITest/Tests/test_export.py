@@ -59,12 +59,12 @@ def test_a_world_named_by_a_list_joins_the_game(editor):
     # A row of the list shows its asset in the Content Browser: the folder of level10 opens there.
     editor.tap("exportWindow/leftOut/cell[%d]" % left_out.index("Assets/Levels/level10.world"))
     editor.call("show", settings="close")
-    editor.expect("contentBrowser/files/level10.world")
+    editor.expect("contentBrowser/list/level10.world")
 
     # A drop on the list of the Probe names the world. The game is made of the saved files, and
     # the window says what is not saved; Save All there clears the way.
     editor.tap("hierarchy/Player")
-    editor.drag("contentBrowser/files/level10.world", "inspector/Probe/levels")
+    editor.drag("contentBrowser/list/level10.world", "inspector/Probe/levels")
     editor.expect("inspector/Probe/levels/summary", label="3 items")
     editor.command("export.open")
     assert any(label.startswith("Not saved") for label in editor.find("exportWindow/notices").labels(role="label"))

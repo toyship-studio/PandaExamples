@@ -1,4 +1,5 @@
 {
+    "shader": 17,
     "inputs": [
         {
             "name": "baseColorTexture",

@@ -1,0 +1,39 @@
+#pragma once
+
+#include "World/VoxelWorld.hpp"
+
+#include <Bamboo/Assets/MeshAPI.hpp>
+
+#include <glm/glm.hpp>
+
+#include <array>
+
+namespace nl {
+
+// The geometry of a chunk, one mesh per pass (opaque, cutout, glass, and the models of the
+// furniture that stand in its cells), in the coordinates of the chunk. A face between two cells is
+// drawn only when the cell next to it does not hide it. Every vertex carries the light of its
+// place, as the shader of the blocks reads it (Assets/Shaders/blocks): the color is the paint of
+// the cell times the shade of its corner — the corners next to walls are darker —, the alpha of
+// the color is how much of the lamps reaches it and `light` how much of the sky: a room under a
+// roof is dimmer than a meadow, and lit where its lamps are.
+class Mesher final {
+public:
+    using Meshes = std::array<Bamboo::MeshData, static_cast<size_t>(Pass::Count)>;
+
+    static void meshChunk(const VoxelWorld &world, int cx, int cy, int cz, Meshes &out);
+    // One cell alone, at the origin, lit evenly: the held block, the preview of a placement.
+    static void meshCell(const Cell &cell, Meshes &out);
+    // The outline of a box of cells (a frame of thin bars), for the cell a player points at.
+    static void meshOutline(float x0, float y0, float z0, float x1, float y1, float z1, float thickness, Bamboo::MeshData &out);
+
+    // The light at a point of the world, as the vertices of the blocks carry it: the share of the
+    // sky and of the lamps, each 0..1. For what moves over the island on the material of the
+    // blocks — the figures of the players, the cat.
+    static void lightAt(const VoxelWorld &world, glm::vec3 point, float &sky, float &lamp);
+
+    // The UV rectangle of a tile in the atlas.
+    static void tileRect(uint8_t tile, float &u0, float &v0, float &u1, float &v1);
+};
+
+} // namespace nl

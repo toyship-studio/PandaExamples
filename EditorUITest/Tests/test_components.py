@@ -37,3 +37,26 @@ def test_values_are_copied_between_components(editor):
     editor.tap("inspector/Sprite Renderer/header/Component Actions")
     editor.tap("menu/Paste Values")
     editor.expect("inspector/Sprite Renderer/Color/colorWell", value="#FF8033FF")
+
+
+def test_a_second_sky_is_a_spare_until_it_is_made_the_main_one(editor):
+    # A world uses one sky, its main one. A sky added next to it is a spare; Main makes it the
+    # sky of the world and the first a spare — one edit, one step of Undo — and the file says so.
+    editor.tap("hierarchy/Group")
+    editor.tap("inspector/Add Component")
+    editor.key(text="sky")
+    editor.key("Enter")
+    editor.expect("inspector/Sky/Main/toggle", value="off")
+    editor.expect("inspector/Sky/A spare: the world uses Sky.")
+    editor.tap("inspector/Sky/Main/toggle")
+    editor.expect("inspector/Sky/Main/toggle", value="on")
+    editor.tap("hierarchy/Sky")
+    editor.expect("inspector/Sky/Main/toggle", value="off")
+    editor.save()
+    assert editor.world().entity("Group")["skyComponent"]["isMain"] is True
+    assert editor.world().entity("Sky")["skyComponent"]["isMain"] is False
+    editor.command("edit.undo")
+    editor.expect("inspector/Sky/Main/toggle", value="on")
+    editor.save()
+    assert editor.world().entity("Group")["skyComponent"]["isMain"] is False
+    assert editor.world().entity("Sky")["skyComponent"]["isMain"] is True

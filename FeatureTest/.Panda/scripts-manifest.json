@@ -7,7 +7,8 @@
                     "fieldId": 3516922139,
                     "name": "var",
                     "type": "integer",
-                    "list": false
+                    "list": false,
+                    "kind": ""
                 }
             ]
         }

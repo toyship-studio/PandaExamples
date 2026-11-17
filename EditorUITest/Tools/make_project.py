@@ -108,8 +108,8 @@ def material(relative, color):
         {"name": "emissiveIntensity", "type": 0, "value": 1.0},
         {"name": "transmissionFactor", "type": 0, "value": 0.0},
     ]
-    write_json(os.path.join(ASSETS, relative), {"inputs": inputs})
-    return sidecar(relative, MATERIAL, {"shader": PBR_SHADER})
+    write_json(os.path.join(ASSETS, relative), {"shader": PBR_SHADER, "inputs": inputs})
+    return sidecar(relative, MATERIAL)
 
 
 class World:
@@ -144,15 +144,12 @@ class World:
 
     def camera(self, name="Camera", position=(0, 0, 6)):
         return self.entity(name, position=position, cameraComponent={
-            "isPrimary": True,
+            "isMain": True,
             "camera": {"projectionType": 0, "fieldOfView": 70.0, "orthoSize": 1.0, "zNear": 0.1, "zFar": 1000.0},
         })
 
     def write(self):
-        write_json(os.path.join(ASSETS, self.relative), {
-            "lighting": {"ambientColor": vec4(1, 1, 1, 1), "ambientIntensity": 0.12},
-            "entities": self.entities,
-        })
+        write_json(os.path.join(ASSETS, self.relative), {"entities": self.entities})
         return sidecar(self.relative, WORLD)
 
 
@@ -215,8 +212,10 @@ def main():
     world = World("world.world")
     world.camera()
     # Aside: the icon of a light is picked like the entity, and the middle of the picture is the crate's.
-    world.entity("Sun", position=(-3, 3, 0), directionalLightComponent={"color": vec4(1, 1, 1, 1), "intensity": 1.0, "isEnabled": True})
-    world.entity("Sky", cubeMapComponent={"material": 0})
+    world.entity("Sun", position=(-3, 3, 0), directionalLightComponent={
+        "isMain": True, "color": vec4(1, 1, 1, 1), "intensity": 1.0, "isEnabled": True,
+    })
+    world.entity("Sky", skyComponent={"isMain": True, "material": 0})
     crate = world.sprite("Crate", (1.0, 0.5, 0.2))
     group = world.entity("Group", position=(0, 1.5, 0))
     coin_a = world.sprite("Coin A", (1.0, 0.85, 0.2), position=(-2, 0, 0), parent=group)
