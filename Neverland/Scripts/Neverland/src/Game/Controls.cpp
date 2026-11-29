@@ -16,7 +16,7 @@ namespace {
     constexpr float TAP_DISTANCE = 9.f;    // points a finger may move and still tap
     constexpr float TAP_TIME = 0.35f;      // seconds
     constexpr float HOLD_TIME = 0.5f;      // a finger held still this long breaks what it is on,
-    constexpr float HOLD_REPEAT = 0.3f;    // and then what comes under it, at this pace
+    constexpr float HOLD_REPEAT = 0.3f;    // and then, still or moving, what comes under it, at this pace
     constexpr float LOOK_TOUCH = 0.0062f;  // radians per point of a finger
     constexpr float LOOK_MOUSE = 0.0026f;  // radians per point of the locked mouse
     constexpr float STICK_CURVE = 1.6f;    // the pace of the stick by how far it is pushed
@@ -62,6 +62,7 @@ void Controls::update(float deltaTime, float width, float height, bool cursorLoc
         move = glm::normalize(move) * (shift ? MoveIntent::RUN : 1.f);
     }
     out.intent.down = flying && control;
+    out.intent.hold = control; // on a ladder: stay
     out.sneak = control;
     for (int i = 0; i < 9; i++) {
         if (Input::isKeyJustPressed(static_cast<Key>(static_cast<int>(Key::KEY_1) + i))) { out.slot = i; }
@@ -141,16 +142,16 @@ void Controls::update(float deltaTime, float width, float height, bool cursorLoc
             const glm::vec2 delta = position - p.last;
             if (glm::length(position - p.start) > TAP_DISTANCE) { p.moved = true; }
             if (p.moved) { out.look += glm::vec2(-delta.x, -delta.y) * LOOK_TOUCH; }
-            if (!p.moved && p.age >= HOLD_TIME) {
-                // Held still: it breaks what it is on, and while it stays, what comes under it.
-                if (!p.held) {
-                    p.held = true;
-                    p.holdWait = HOLD_REPEAT;
-                    out.taps.push_back({position, ControlFrame::TapKind::Hold});
-                } else if ((p.holdWait -= deltaTime) <= 0.f) {
-                    p.holdWait += HOLD_REPEAT;
-                    out.taps.push_back({position, ControlFrame::TapKind::Hold, true});
-                }
+            // Held still, it breaks what it is on. From then on it breaks what comes under it for
+            // as long as it is on the screen: it may move — and looks around then, as a finger
+            // that moves does — and the breaking goes on where it is now.
+            if (!p.held && !p.moved && p.age >= HOLD_TIME) {
+                p.held = true;
+                p.holdWait = HOLD_REPEAT;
+                out.taps.push_back({position, ControlFrame::TapKind::Hold});
+            } else if (p.held && (p.holdWait -= deltaTime) <= 0.f) {
+                p.holdWait += HOLD_REPEAT;
+                out.taps.push_back({position, ControlFrame::TapKind::Hold, true});
             }
         }
         p.last = position;
@@ -181,8 +182,10 @@ void Controls::update(float deltaTime, float width, float height, bool cursorLoc
         if (m_waitRelease) {
             m_break = m_use = Repeat();
         } else {
-            if (repeats(m_break, left, deltaTime)) { out.taps.push_back({middleOfScreen, ControlFrame::TapKind::Break}); }
-            if (repeats(m_use, right, deltaTime)) { out.taps.push_back({middleOfScreen, ControlFrame::TapKind::Use}); }
+            // A button that was down already acts again: the tap says so.
+            const bool breakHeld = m_break.down, useHeld = m_use.down;
+            if (repeats(m_break, left, deltaTime)) { out.taps.push_back({middleOfScreen, ControlFrame::TapKind::Break, breakHeld}); }
+            if (repeats(m_use, right, deltaTime)) { out.taps.push_back({middleOfScreen, ControlFrame::TapKind::Use, useHeld}); }
             if (Input::isMouseButtonJustPressed(MouseButton::MIDDLE)) { out.taps.push_back({middleOfScreen, ControlFrame::TapKind::Pick}); }
         }
     } else {

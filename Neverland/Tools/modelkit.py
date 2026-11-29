@@ -7,15 +7,16 @@ and a PART — how the game treats it:
     FIXED  the color as it is
     PAINT  the color of the thing until its cell is painted, then the paint (the upholstery of a
            sofa, a door) — as light or dark as the color is among the painted colors of the model
-    GLOW   it shines when the lamp is on (a lampshade, a flame)
+    GLOW   it shines when the lamp is on (a lampshade)
     GLASS  a pane: drawn with the glass of the windows
+    FIRE   a flame: it is there, shining, only while the thing burns — put out, it is gone
 
 A face may show a picture instead of a flat color: a tile of the block atlas (Mesh.picture) —
 the canvas of a painting, the front of a door, the fire of a hearth. The color of such a face is
 white, or what the face is when a GLOW picture is off.
 
 The glTF holds one mesh of one primitive: POSITION, NORMAL (flat: a model is facets, not
-smoothing), COLOR_0 — linear RGB with the part in alpha (1, 0.75, 0.5, 0.25) — and TEXCOORD_0:
+smoothing), COLOR_0 — linear RGB with the part in alpha (1, 0.75, 0.5, 0.25, 0.1) — and TEXCOORD_0:
 (0, 0) for a flat face, and for a picture the place in its tile (u to the right, v down, 0..1)
 with the number of the tile added to u — 1 for the first of the list the tool is given
 (Generated/ModelList.hpp has the same list). In the file the model stands as glTF asks: centered
@@ -27,7 +28,7 @@ import json
 import math
 import struct
 
-FIXED, PAINT, GLOW, GLASS = 1.0, 0.75, 0.5, 0.25
+FIXED, PAINT, GLOW, GLASS, FIRE = 1.0, 0.75, 0.5, 0.25, 0.1
 
 
 def rgb(text):

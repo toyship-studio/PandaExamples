@@ -15,6 +15,16 @@ namespace {
     constexpr float STEP_UP = 0.55f;
     constexpr float MAX_FALL = 30.f;
     constexpr float PITCH_LIMIT = 1.52f;
+    constexpr float CLIMB_UP = 2.4f;    // meters a second up a ladder
+    constexpr float CLIMB_SLIDE = 3.f;  // and down it with nothing held; sideways no faster either
+
+    // The cell the feet are in is a ladder. A body that stands has its soles a hair under the
+    // top of the ground: the cell is the one just over them.
+    bool onLadder(const VoxelWorld &world, glm::vec3 feet) {
+        const Cell cell = world.get(static_cast<int>(std::floor(feet.x)), static_cast<int>(std::floor(feet.y + 0.002f)),
+                                    static_cast<int>(std::floor(feet.z)));
+        return !cell.isAir() && Blocks::info(cell.kind).climb;
+    }
 } // namespace
 
 void Player::place(glm::vec3 feet, float yaw) {
@@ -136,6 +146,9 @@ void Player::update(const VoxelWorld &world, const MoveIntent &intent, float del
         m_pace = MoveIntent::RUN;
     }
     glm::vec3 horizontal = (right * move.x + fwd * move.y) * (m_flying ? FLY_SPEED : WALK_SPEED);
+    const bool ladder = !m_flying && onLadder(world, m_feet);
+    // Hanging on a ladder one moves sideways no faster than one slides down it.
+    if (ladder && !m_onGround && glm::length(horizontal) > CLIMB_SLIDE) { horizontal *= CLIMB_SLIDE / glm::length(horizontal); }
 
     if (m_flying) {
         // Rising and sinking keep up with a run.
@@ -148,6 +161,10 @@ void Player::update(const VoxelWorld &world, const MoveIntent &intent, float del
         m_velocity.x = horizontal.x;
         m_velocity.z = horizontal.z;
         m_velocity.y = std::max(m_velocity.y - GRAVITY * deltaTime, -MAX_FALL);
+        if (ladder) {
+            m_velocity.y = std::max(m_velocity.y, -CLIMB_SLIDE);
+            if (intent.hold && m_velocity.y < 0.f) { m_velocity.y = 0.f; }
+        }
         if (intent.jump && m_onGround) { m_velocity.y = JUMP_SPEED; }
     }
 
@@ -166,11 +183,14 @@ void Player::update(const VoxelWorld &world, const MoveIntent &intent, float del
 
     const glm::vec3 before = m_feet;
     // Horizontal moves step up what is low enough: a stair, a slab, a roof.
+    bool stopped = false; // walked into something
     for (int axis : {0, 2}) {
         const float amount = m_velocity[axis] * deltaTime;
         if (amount == 0.f) { continue; }
         const glm::vec3 start = m_feet;
-        if (moveAxis(world, axis, amount) && (m_onGround || m_flying)) {
+        const bool hitSide = moveAxis(world, axis, amount);
+        stopped = stopped || hitSide;
+        if (hitSide && (m_onGround || m_flying)) {
             glm::vec3 raised = start;
             raised.y += STEP_UP;
             if (!collides(world, raised)) {
@@ -185,6 +205,8 @@ void Player::update(const VoxelWorld &world, const MoveIntent &intent, float del
             }
         }
     }
+    // Up the ladder: walked into the wall it hangs on, or with the jump held.
+    if (ladder && (stopped || intent.up) && !intent.hold) { m_velocity.y = CLIMB_UP; }
     const float vertical = m_velocity.y * deltaTime;
     const bool hit = moveAxis(world, 1, vertical);
     m_onGround = false;
@@ -202,6 +224,7 @@ void Player::update(const VoxelWorld &world, const MoveIntent &intent, float del
         probe.y -= 0.02f;
         m_onGround = collides(world, probe) && m_velocity.y <= 0.f;
     }
+    m_climbing = ladder && !m_onGround;
     if (m_onGround) {
         const glm::vec3 d = m_feet - before;
         m_walked += std::sqrt(d.x * d.x + d.z * d.z);

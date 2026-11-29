@@ -12,10 +12,9 @@
 namespace nl {
 
 namespace {
-    // 3: the hello names the tables of the game; 2: the welcome names the shape of the island, the
-    // world is wider. The number is for what the tables do not tell — the way an island is made
-    // from its seed, the messages themselves.
-    constexpr uint16_t PROTOCOL = 3;
+    // The number is for what the tables do not tell — the way an island is made from its seed, the
+    // messages themselves. 5: an island twice as wide; its seed alone names it.
+    constexpr uint16_t PROTOCOL = 5;
     constexpr uint8_t BYE_VERSION = 1; // why a host closes a link: another version of the game
     constexpr float STATE_PERIOD = 1.f / 15.f;
     constexpr size_t MAX_FRAME = 8u * 1024u * 1024u;
@@ -34,6 +33,12 @@ namespace {
         add(VoxelWorld::SIZE_Y);
         add(VoxelWorld::SIZE_Z);
         add(static_cast<uint32_t>(Shape::Count));
+        for (uint32_t shape = 0; shape < static_cast<uint32_t>(Shape::Count); shape++) {
+            const ShapeInfo &info = Blocks::shape(static_cast<Shape>(shape));
+            add(static_cast<uint32_t>(info.set) | (info.flips ? 1u << 8 : 0u) | (info.clear ? 1u << 9 : 0u) | (info.joins ? 1u << 10 : 0u) |
+                (info.bulk ? 1u << 11 : 0u) | (info.onWall ? 1u << 12 : 0u) | (info.spans ? 1u << 13 : 0u) | (info.every ? 1u << 14 : 0u) |
+                (info.engages ? 1u << 15 : 0u) | (static_cast<uint32_t>(info.figure) << 16));
+        }
         add(static_cast<uint32_t>(Palette::COUNT));
         for (uint32_t kind = 1; kind < 256; kind++) {
             if (!Blocks::exists(static_cast<Kind>(kind))) { continue; }
@@ -41,7 +46,9 @@ namespace {
             add(kind);
             add(static_cast<uint32_t>(info.shape) | (static_cast<uint32_t>(info.pass) << 8) | (static_cast<uint32_t>(info.model) << 16));
             add(static_cast<uint32_t>(info.partY) | (static_cast<uint32_t>(info.partZ) << 8) | (info.solid ? 1u << 16 : 0u) |
-                (info.material ? 1u << 17 : 0u) | (info.wall ? 1u << 18 : 0u) | (static_cast<uint32_t>(info.glow) << 24));
+                (info.material ? 1u << 17 : 0u) | (info.wall ? 1u << 18 : 0u) | (info.across ? 1u << 19 : 0u) | (info.ornate ? 1u << 22 : 0u) |
+                (info.climb ? 1u << 20 : 0u) | (info.hangs ? 1u << 21 : 0u) | (static_cast<uint32_t>(info.glow) << 24));
+            add(static_cast<uint32_t>(info.opening) | (static_cast<uint32_t>(info.onSide) << 8));
         }
         return hash;
     }
@@ -279,7 +286,8 @@ void Session::writeEdits(std::vector<uint8_t> &out, const std::vector<CellEdit> 
         w.i16(e.y);
         w.i16(e.z);
         w.u8(e.cell.kind);
-        w.u8(e.cell.form);
+        w.u8(e.cell.shapeId);
+        w.u8(e.cell.stance);
         w.u8(e.cell.paint);
     }
     out.insert(out.end(), w.bytes.begin(), w.bytes.end());
@@ -287,7 +295,7 @@ void Session::writeEdits(std::vector<uint8_t> &out, const std::vector<CellEdit> 
 
 bool Session::readEdits(Wire::Reader &in, std::vector<CellEdit> &edits) {
     const uint32_t count = in.u32();
-    if (count > in.left() / 9 + 1) { return false; }
+    if (count > in.left() / 10 + 1) { return false; }
     edits.resize(count);
     unsigned unknown = 0;
     for (CellEdit &e : edits) {
@@ -295,11 +303,12 @@ bool Session::readEdits(Wire::Reader &in, std::vector<CellEdit> &edits) {
         e.y = in.i16();
         e.z = in.i16();
         e.cell.kind = in.u8();
-        e.cell.form = in.u8();
+        e.cell.shapeId = in.u8();
+        e.cell.stance = in.u8();
         e.cell.paint = in.u8();
         // A kind this version does not know is air. (A host lets in only a guest with its own
         // kinds — tablesOfTheGame —, so this is for a message that is wrong in itself.)
-        if (!Blocks::exists(e.cell.kind)) {
+        if (!Blocks::exists(e.cell.kind) || Blocks::shape(e.cell.shape()).name[0] == '\0') {
             e.cell = Cell();
             unknown++;
         }
@@ -349,14 +358,11 @@ void Session::handle(Link &link, Message type, const uint8_t *data, size_t size)
             }
             link.player = m_nextId++;
             link.greeted = true;
-            // The island as it is now: the seed and the shape, the time and every edit.
-            uint32_t seed = 0;
-            uint8_t shape = 0;
-            if (m_listener) { m_listener->sessionIsland(seed, shape); }
+            // The island as it is now: the seed, the time and every edit.
+            const uint32_t seed = m_listener ? m_listener->sessionIsland() : 0;
             Wire::Writer w;
             w.u8(link.player);
             w.u32(seed);
-            w.u8(shape);
             w.u8(m_listener ? m_listener->sessionTimeOfDay() : 1);
             w.u8(m_profile.avatar);
             w.str(m_profile.name);
@@ -390,7 +396,6 @@ void Session::handle(Link &link, Message type, const uint8_t *data, size_t size)
             if (m_role != Role::Connecting) { return; }
             m_myId = in.u8();
             const uint32_t seed = in.u32();
-            const uint8_t shape = in.u8();
             const uint8_t time = in.u8();
             RemotePlayer hostPlayer;
             hostPlayer.id = 0;
@@ -406,7 +411,7 @@ void Session::handle(Link &link, Message type, const uint8_t *data, size_t size)
             m_players.clear();
             m_players.push_back(hostPlayer);
             if (m_listener) {
-                m_listener->sessionJoined(seed, shape, time, edits);
+                m_listener->sessionJoined(seed, time, edits);
                 m_listener->sessionPeer(hostPlayer, true);
             }
             LOG_INFO("Neverland: on %s's island, %zu edits", hostPlayer.name.c_str(), edits.size());

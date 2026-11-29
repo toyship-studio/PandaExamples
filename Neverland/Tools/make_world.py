@@ -12,7 +12,9 @@ shadows — is the project's (.Panda/project.json), and this file writes that to
 The ids of the atlas textures are the editor's (it writes the sidecars when it first sees the
 files) and the ids of the script fields come from .Panda/scripts-manifest.json, written when the
 scripts are loaded: open the project in the editor once after the textures and the scripts
-change, then run this file.
+change, then run this file. The looks of the blocks to choose from (the packs of
+Tools/make_textures.py) are given to the game script here, their atlases in the order of the
+packs, and every pack gets its emitter of chips.
 
 The sounds and the music are no entities: the game script holds their clips in its fields (a
 clip, a list of clips) and plays them itself. The music is the files of Assets/Music/Calm and
@@ -175,6 +177,12 @@ def vec3(x, y, z):
     return {"x": float(x), "y": float(y), "z": float(z)}
 
 
+def material(relative, shader, inputs):
+    """A .mat: the shader it is drawn with and the values of the fields of that shader."""
+    write_json(os.path.join(ASSETS, relative), {"shader": shader, "inputs": inputs})
+    return sidecar(relative, MATERIAL)
+
+
 def pbr(relative, albedo, normal, glow, alpha_mode=0, double_sided=0, roughness=0.85, transmission=0.0,
         glow_intensity=2.2, normal_scale=0.7, emissive=(1, 1, 1), base=(1, 1, 1)):
     inputs = [
@@ -195,8 +203,7 @@ def pbr(relative, albedo, normal, glow, alpha_mode=0, double_sided=0, roughness=
         {"name": "emissiveIntensity", "type": 0, "value": glow_intensity},
         {"name": "transmissionFactor", "type": 0, "value": transmission},
     ]
-    write_json(os.path.join(ASSETS, relative), {"inputs": inputs})
-    return sidecar(relative, MATERIAL, {"shader": PBR_SHADER})
+    return material(relative, PBR_SHADER, inputs)
 
 
 def blocks(relative, shader, albedo, glow, alpha_mode=0, double_sided=0, glow_intensity=2.2):
@@ -213,8 +220,7 @@ def blocks(relative, shader, albedo, glow, alpha_mode=0, double_sided=0, glow_in
         {"name": "emissiveIntensity", "type": 0, "value": glow_intensity},
         {"name": "lampIntensity", "type": 0, "value": 1.0},
     ]
-    write_json(os.path.join(ASSETS, relative), {"inputs": inputs})
-    return sidecar(relative, MATERIAL, {"shader": shader})
+    return material(relative, shader, inputs)
 
 
 def sky_material(relative, shader, day):
@@ -231,8 +237,23 @@ def sky_material(relative, shader, day):
         {"name": "bodySize", "type": 0, "value": 4.6},
         {"name": "bodyIntensity", "type": 0, "value": 9.0},
     ]
-    write_json(os.path.join(ASSETS, relative), {"inputs": inputs})
-    return sidecar(relative, MATERIAL, {"shader": shader})
+    return material(relative, shader, inputs)
+
+
+def packs():
+    """The atlases of the looks of the blocks, in the order of Tools/make_textures.py (PACKS): the
+    first is the atlas of the game, another is Textures/Packs/<pack>_albedo.png and — when the pack
+    has one, glowing in its own way — <pack>_glow.png; else the glow atlas of the first."""
+    source = open(os.path.join(PROJECT, "Tools", "make_textures.py")).read()
+    names = re.findall(r'^    \("([a-z0-9_]+)", "[^"]+", ', source[source.index("PACKS = ("):], re.M)
+    if not names:
+        raise SystemExit("Tools/make_textures.py names no packs")
+    albedo = [texture_id("Textures/blocks_albedo.png")] + [texture_id("Textures/Packs/%s_albedo.png" % name) for name in names[1:]]
+    glow = [texture_id("Textures/blocks_glow.png")]
+    for name in names[1:]:
+        own = "Textures/Packs/%s_glow.png" % name
+        glow.append(texture_id(own) if os.path.isfile(os.path.join(ASSETS, own)) else glow[0])
+    return albedo, glow
 
 
 def model_ids():
@@ -304,6 +325,7 @@ def main():
     sky_shader = sidecar("Shaders/sky.vert.hlsl", SHADER)
     sky_look = sky_material("Materials/sky.mat", sky_shader, sky)
 
+    pack_albedo, pack_glow = packs()
     camera_id, sun_id, sky_id, game_id, chips_id = 1001, 1002, 1003, 1004, 1005
     camera = entity(camera_id, "Camera", position=(80, 34, 86), cameraComponent={
         "isMain": True,
@@ -335,6 +357,8 @@ def main():
         "glowMaterial": glow,
         "skyMaterial": sky_look,
         "atlas": albedo,
+        "packAlbedo": pack_albedo,
+        "packGlow": pack_glow,
         "icons": texture_id("Textures/icons.png"),
         "models": model_ids(),
         **sound_clips(),
@@ -348,14 +372,15 @@ def main():
     })])
     # The chips of a block that is taken away (Game/Chips.cpp): an emitter of the Particles
     # module that gives nothing by itself — the game asks it for a burst —, with the atlas of the
-    # blocks for its texture. The chips fly apart, fall and grow small.
-    chips = entity(chips_id, "Chips", particleEmitterComponent={
+    # blocks for its texture. The chips fly apart, fall and grow small. An emitter shows one
+    # texture, so every look of the blocks has its own: "Chips", then "Chips 1", "Chips 2", ...
+    chips = [entity(chips_id + number, "Chips" if number == 0 else "Chips %d" % number, particleEmitterComponent={
         "playing": False, "rate": 0.0, "lifetime": 0.65, "lifetimeVariation": 0.3, "speed": 2.3, "speedVariation": 0.6,
         "spreadDegrees": 80.0, "gravity": [0.0, -12.0, 0.0], "startSize": 0.18, "endSize": 0.05,
-        "startColor": vec4(1, 1, 1, 1), "endColor": vec4(1, 1, 1, 1), "maxParticles": 480, "texture": albedo,
+        "startColor": vec4(1, 1, 1, 1), "endColor": vec4(1, 1, 1, 1), "maxParticles": 480, "texture": atlas,
         "worldSpace": True,
-    })
-    write_json(os.path.join(ASSETS, "world.world"), {"entities": [camera, sun, sky_entity, game, chips]})
+    }) for number, atlas in enumerate(pack_albedo)]
+    write_json(os.path.join(ASSETS, "world.world"), {"entities": [camera, sun, sky_entity, game] + chips})
     sidecar("world.world", WORLD)
     # What a frame of a phone pays for: two cascades of 2048 over 60 m. No screen-space occlusion
     # and no lamps of the engine: the project has neither feature — the joints of the blocks and

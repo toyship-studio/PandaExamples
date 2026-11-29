@@ -53,6 +53,20 @@
                     "kind": "texture"
                 },
                 {
+                    "fieldId": 264961364,
+                    "name": "packAlbedo",
+                    "type": "texture",
+                    "list": true,
+                    "kind": "texture"
+                },
+                {
+                    "fieldId": 2338801336,
+                    "name": "packGlow",
+                    "type": "texture",
+                    "list": true,
+                    "kind": "texture"
+                },
+                {
                     "fieldId": 2671232758,
                     "name": "icons",
                     "type": "texture",

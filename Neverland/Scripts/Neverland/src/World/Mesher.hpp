@@ -7,6 +7,7 @@
 #include <glm/glm.hpp>
 
 #include <array>
+#include <vector>
 
 namespace nl {
 
@@ -24,6 +25,9 @@ public:
     static void meshChunk(const VoxelWorld &world, int cx, int cy, int cz, Meshes &out);
     // One cell alone, at the origin, lit evenly: the held block, the preview of a placement.
     static void meshCell(const Cell &cell, Meshes &out);
+    // A few cells that stand together, each where its edit says, lit evenly: the picture of a
+    // shape that is made by its neighbours — an arch of two cells.
+    static void meshScene(const std::vector<CellEdit> &cells, Meshes &out);
     // The outline of a box of cells (a frame of thin bars), for the cell a player points at.
     static void meshOutline(float x0, float y0, float z0, float x1, float y1, float z1, float thickness, Bamboo::MeshData &out);
 

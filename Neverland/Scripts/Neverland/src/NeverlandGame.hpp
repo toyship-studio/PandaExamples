@@ -19,6 +19,8 @@
 #include "World/Starters.hpp"
 #include "World/VoxelWorld.hpp"
 
+#include <future>
+#include <map>
 #include <Bamboo/Bamboo.hpp>
 #include <Bamboo/Script.hpp>
 
@@ -43,6 +45,10 @@ public:
     MaterialHandle glowMaterial; // the fireflies
     MaterialHandle skyMaterial;  // the sky: the maps of the time of day and the sun (Game/Sky.hpp)
     TextureHandle atlas; // the albedo atlas: the pictures of the blocks on the screen
+    // The looks of the blocks to choose from (Generated/Packs.hpp, Tools/make_textures.py): the
+    // two atlases of every pack, in the order of the packs — the first is `atlas` and its glow.
+    std::vector<TextureHandle> packAlbedo;
+    std::vector<TextureHandle> packGlow;
     TextureHandle icons; // the sheet of the signs of the screen (Tools/make_icons.py)
     TextureHandle skyMorning;
     TextureHandle skyDay;
@@ -76,6 +82,8 @@ public:
     PANDA_FIELD(glowMaterial)
     PANDA_FIELD(skyMaterial)
     PANDA_FIELD(atlas)
+    PANDA_FIELD(packAlbedo)
+    PANDA_FIELD(packGlow)
     PANDA_FIELD(icons)
     PANDA_FIELD(skyMorning)
     PANDA_FIELD(skyDay)
@@ -117,23 +125,33 @@ private:
     void loadModels();
     // The island in the world: generated from its seed in its shape (IslandGenerator), the edits
     // over it, lit and meshed.
-    void buildIsland(uint32_t islandSeed, uint8_t shape, const std::vector<nl::CellEdit> &edits);
+    void buildIsland(uint32_t islandSeed, const std::vector<nl::CellEdit> &edits);
     void goHome(); // the island of the save, after a visit
     void saveHome();
     // A new island takes the place of the one at home: another seed, and what the starter puts
-    // on it. The island there is put away — the island before — when somebody built on it.
+    // on it. The island there is kept — one more of the islands of this device — when somebody
+    // built on it.
     void newIsland(nl::Starter starter);
-    // The island before comes back, and the one there takes its place (when it was built on).
-    void islandBefore();
-    // An island of the first shape whose buildings all stand on its meadow grows into the wide
-    // shape around them: the meadow is the same ground in both. The island as it was is put away.
-    void widenIsland();
-    bool onFirstMeadow(int x, int z) const;
+    // A kept island comes back, and the one there is kept in its turn (when it was built on).
+    void openIsland(const std::string &file);
+    // A kept island is given up.
+    void dropIsland(const std::string &file);
+    // The islands of this device and what a new one begins with, as the screen of the islands
+    // shows them: looked up when that screen opens. Their pictures are drawn after — one at a
+    // time, on a thread of its own, while the menu is open — and kept until what they show changes.
+    void listIslands();
+    void drawIslandPicture();
+    // A name for one more island that none of this device has: the name itself, or with a number.
+    std::string freeTitle(const std::string &name) const;
     // The island at home is another one: who visits goes home, the island is open again.
     void islandChanged(const std::string &notice);
     void notify(const std::string &text);
     void chooseAnimal(uint8_t animal);
     void chooseTime(nl::Sky::Time time);
+    // Another look of the blocks: the materials of the island, the pictures of the screen and the
+    // chips take the atlases of the pack. A choice of this device, kept in its save.
+    void choosePack(int pack);
+    void applyPack();
     // A bed was used: the night passes into the morning, a day into the evening. On the island
     // of another the host's sky turns: the wish goes to the host.
     void sleep();
@@ -159,20 +177,19 @@ private:
     std::string statusLine() const;
 
     // nl::SessionListener
-    void sessionJoined(uint32_t islandSeed, uint8_t shape, uint8_t time, const std::vector<nl::CellEdit> &edits) override;
+    void sessionJoined(uint32_t islandSeed, uint8_t time, const std::vector<nl::CellEdit> &edits) override;
     void sessionEdits(const std::vector<nl::CellEdit> &edits) override;
     void sessionEmote(uint8_t player, uint8_t emote) override;
     void sessionTime(uint8_t time) override;
     void sessionEnded(const std::string &why) override;
     void sessionPeer(const nl::RemotePlayer &player, bool joined) override;
-    void sessionIsland(uint32_t &islandSeed, uint8_t &shape) override;
+    uint32_t sessionIsland() override;
     uint8_t sessionTimeOfDay() override;
     std::vector<nl::CellEdit> sessionSnapshot() override;
 
     std::unique_ptr<nl::VoxelWorld> m_world;
     std::unique_ptr<nl::Builder> m_builder;
     uint32_t m_seed = 0;
-    uint8_t m_shape = nl::IslandGenerator::SHAPE_NEW; // of the island in the world
     bool m_viewReady = false;
     nl::WorldView m_view;
     nl::Sky m_sky;
@@ -204,8 +221,18 @@ private:
     bool m_applyingRemote = false; // edits of the network are not sent back to it
     bool m_saveDirty = false;
     bool m_touched = false;   // somebody built on the island at home since it began
-    bool m_hasBefore = false; // an island was put away: it can come back
-    bool m_widens = false;    // the island at home is of the first shape and all built on it stands on its meadow
+    int m_pack = 0;           // the look of the blocks (Generated/Packs.hpp)
+    uint32_t m_iconAtlas = 0; // the atlas the pictures of the blocks are drawn from
+    std::string m_title;      // the name of the island at home
+    uint8_t m_starter = nl::IslandSave::NO_STARTER; // what it began with
+    // The screen of the islands: the cards it shows, what each picture is of — its key —, and
+    // the pictures drawn so far by their keys.
+    std::vector<nl::IslandCard> m_yours, m_starters;
+    std::vector<std::string> m_yoursKeys, m_startersKeys;
+    std::map<std::string, PandaUI::TextureHandle> m_pictures;
+    std::future<nl::IconRenderer::Picture> m_drawing; // the picture that is being drawn
+    std::string m_drawingKey;                         // and what it is of
+    uint32_t m_islandCards = 0; // counts every change of the cards
     float m_sinceSave = 0.f;
     std::string m_notice;
     float m_noticeLeft = 0.f;

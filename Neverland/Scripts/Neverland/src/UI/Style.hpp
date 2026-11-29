@@ -60,10 +60,19 @@ namespace Style {
 // pressed, when it is chosen — is of that ground.
 enum class Ground { World, Tray, Card };
 
+// What the screens of the game are made of answers a hand — a finger, a click — and never a key:
+// the keys are the island's. A control of PandaUI that was pressed keeps the keyboard, and Space
+// presses it again; here Space is a jump. So nothing of the game takes the keyboard: every
+// control of its screens is one of these.
+class Tappable : public PandaUI::Control {
+protected:
+    Tappable();
+};
+
 // A plate that answers a tap. It is lighter while pressed and ringed in honey while chosen. A
 // bare one has no plate of its own: it shows only while the button is pressed or chosen — a slot
 // on the tray of the hands, a block among all the blocks.
-class Pill final : public PandaUI::Control {
+class Pill final : public Tappable {
 public:
     // A width of zero is as wide as what the plate holds.
     Pill(float width, float height, std::function<void()> onTap);
@@ -92,7 +101,7 @@ private:
 // A sign as a button, with no plate under it: a round place to touch with the sign in its
 // middle. The sign is white, or of a tint of its own, and honey when chosen — then a round plate
 // shows under it. A ghost one is under a thumb: a ring shows where it is.
-class Sign final : public PandaUI::Control {
+class Sign final : public Tappable {
 public:
     Sign(PandaUI::TextureHandle sign, float side, float signSide, std::function<void()> onTap);
 
@@ -128,7 +137,7 @@ private:
 // What lies under a window of the game — a card of the catalog, the menu, a row of choices — over
 // the whole screen: a tap on it, outside the window, closes the window. The window itself is a
 // Surface: it takes the taps that fall on it between its buttons, so they do not close it.
-class Veil final : public PandaUI::Control {
+class Veil final : public Tappable {
 public:
     Veil(PandaUI::Color color, std::function<void()> onTap);
 
@@ -139,7 +148,7 @@ private:
     std::function<void()> m_onTap;
 };
 
-class Surface final : public PandaUI::Control {
+class Surface final : public Tappable {
 public:
     // A card of the game, or — `tray` — a tray over the island.
     explicit Surface(float cornerRadius, bool tray = false);

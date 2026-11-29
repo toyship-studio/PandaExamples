@@ -1,0 +1,11 @@
+{
+    "id": 168353386,
+    "type": 1,
+    "meta": {
+        "minFiltering": 3,
+        "magFiltering": 0,
+        "numMips": 16,
+        "srgb": true,
+        "compressed": false
+    }
+}

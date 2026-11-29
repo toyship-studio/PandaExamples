@@ -67,8 +67,12 @@ struct HudActions {
 //
 // What is in hand, tapped again, opens its choices next to it: the slot in hand — the shapes and
 // the paints of its block (a block that takes no paint has none to choose); the brush — the
-// paints it paints with. A choice is made by one tap and the tray closes. What opens over the
-// island — the blocks, the choices — closes by a tap outside of it.
+// paints it paints with. A choice is made by one tap and the tray closes. The tray shows the
+// plain shapes — a block, a slab, stairs, a roof — and the shape in hand; the last button of the
+// row opens all the others in a window like the one of the blocks: the sets on top — the walls
+// and fences, and for a material they suit the sets of architecture —, the shapes of the open
+// set below, each with its picture and its name. What opens over the island — the blocks, the
+// choices, the shapes — closes by a tap outside of it.
 class Hud final {
 public:
     void initialize(IconRenderer &icons, HudActions actions);
@@ -78,9 +82,12 @@ public:
     void burstHearts();
     // Nothing of the screen is drawn or touched: a picture of the island without buttons.
     void setHidden(bool hidden);
+    // The pictures of the blocks are other ones — the blocks got another look: every one on the
+    // screen is asked for again.
+    void blocksChanged();
     // A window is open over the game: all the blocks, or the choices of what is in hand.
     bool overlayOpen() const {
-        return m_catalogShown || m_choices != Choices::None;
+        return m_catalogShown || m_shapesShown || m_choices != Choices::None;
     }
     void toggleCatalog();
     // The choices of what is in hand: of the block with the Build tool, of the brush with Paint.
@@ -98,6 +105,7 @@ private:
     void buildTouch();
     void buildChoices();
     void buildCatalog();
+    void buildShapes();
     // A view kept at a distance from an edge of the screen, out of the notch and the home bar:
     // the distance grows by the safe area of that edge. Pinned again, it moves.
     void pin(PandaUI::View &view, PandaUI::Edge edge, float distance);
@@ -107,6 +115,8 @@ private:
     // Whose choices are open.
     enum class Choices { None, Block, Brush };
     void showCatalog(bool shown);
+    void showShapes(bool shown);
+    void fillShapes(ShapeSet set);
     void showChoices(Choices choices);
     void fillCatalog(Category category);
     void fillChoices();
@@ -168,6 +178,19 @@ private:
     std::shared_ptr<PandaUI::Panel> m_shapesRow;
     std::shared_ptr<PandaUI::Panel> m_paintsGrid;
     Choices m_choices = Choices::None;
+    // All the shapes of the block in hand that are not in the tray: a window.
+    std::shared_ptr<PandaUI::View> m_shapes;
+    std::shared_ptr<PandaUI::Panel> m_shapesGrid;
+    std::shared_ptr<PandaUI::ImageView> m_shapesBlock; // what the shapes are of
+    struct SetTab {
+        ShapeSet set;
+        std::shared_ptr<Pill> pill;
+        std::shared_ptr<PandaUI::Label> name;
+    };
+    std::vector<SetTab> m_setTabs;
+    ShapeSet m_shapeSet = ShapeSet::Fences;
+    bool m_shapesFilled = false; // since the window was opened
+    bool m_shapesShown = false;
     // All the blocks.
     std::shared_ptr<PandaUI::View> m_catalog;
     std::shared_ptr<PandaUI::Panel> m_catalogGrid;

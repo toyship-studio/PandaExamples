@@ -11,8 +11,7 @@ field of the game script lists the meshes in the same order: Tools/make_world.py
 A face of a model may show a tile of the block atlas instead of a flat color — the canvas of the
 painting, the front of the door, the fire of the hearth, the rug, the picnic blanket: PICTURES
 names those tiles, and a picture of Tools/tiles that takes the place of such a tile is seen on
-the furniture too. (The bookshelf is modeled, book by book: the `books` tile keeps its number in
-PICTURES and is on no model.) A tile on a face that takes paint is listed in PAINTED of
+the furniture too. A tile on a face that takes paint is listed in PAINTED of
 Tools/make_textures.py: it needs its twin for the paint.
 
 A model may be redrawn in a modeling tool: keep its place in the cell, its front toward +Z of the
@@ -22,7 +21,7 @@ file, the part of every face in the alpha of COLOR_0 and the tile of a picture i
 import math
 import os
 
-from modelkit import FIXED, GLASS, GLOW, PAINT, Mesh, rgb, write
+from modelkit import FIRE, FIXED, GLASS, GLOW, PAINT, Mesh, rgb, write
 
 PROJECT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(PROJECT, "Assets", "Models")
@@ -37,11 +36,14 @@ LEAF, LEAF_DARK, LEAF_LIGHT = rgb("#5fa24a"), rgb("#3f7d3a"), rgb("#8cc36a")
 PINK, ROSE, YELLOW, RED, BLUE, SKY = rgb("#f4a7ba"), rgb("#e2607a"), rgb("#f2cf55"), rgb("#d2564a"), rgb("#6c9bd1"), rgb("#a9d0f0")
 GLASS_TINT, LIGHT, FLAME, FLAME_CORE = rgb("#d6ecf5"), rgb("#fff0cc"), rgb("#ff9d3c"), rgb("#ffd76a")
 STRAW, TAN = rgb("#cfa565"), rgb("#c9a273")
+IRON, WAX, STEM = rgb("#4b4a50"), rgb("#efe6d2"), rgb("#4d6a34")
+CHAIN_STEEL = rgb("#74777f")  # lighter than the iron of a lantern: a chain is thin, and is seen on a dark tray too
 BOOKS = [rgb(c) for c in ("#b5534a", "#4a7fb5", "#5a9a6a", "#d9a441", "#8a5aa8", "#e8e0d0", "#c97b5a", "#3f6f7a")]
 
 # The tiles of the atlas the faces of the models show (Mesh.picture), in the order of their
 # numbers in the files: add new ones at the end.
-PICTURES = ("door", "books", "painting", "fire", "rug", "quilt")
+# Slot 2 used to show a bookshelf. Keep the picture numbers encoded in existing meshes.
+PICTURES = ("door", "white", "painting", "fire", "rug", "quilt")
 
 
 def shade(color, k):
@@ -523,7 +525,7 @@ def cake():
         a = math.radians(i * 60)
         m.ball(8 + 3.2 * math.cos(a), 6.4, 8 + 3.2 * math.sin(a), 0.7, RED, sides=5, rings=2)
     m.prism(8, 8, 0.35, 5.9, 8.2, 6, WHITE)
-    m.lathe(8, 8, [(0, 8.2), (0.45, 8.7), (0, 9.6)], 5, FLAME_CORE, GLOW, caps=False)
+    m.lathe(8, 8, [(0, 8.2), (0.45, 8.7), (0, 9.6)], 5, FLAME_CORE, FIRE, caps=False)
     return m
 
 
@@ -603,6 +605,161 @@ def rose_arch():
     return m
 
 
+# ------------------------------ the small things of a house and a garden
+
+def gate():
+    """A garden gate across its cell, the hinge at x = 0: the game swings it open around there, as
+    it does a door. Its rails are at the heights of the rails of a fence: a fence runs into it."""
+    m = Mesh()
+    m.box(0, 0.6, 7, 1.7, 15.4, 9, WOOD, PAINT)
+    m.box(14.3, 0.6, 7, 16, 15.4, 9, WOOD, PAINT)
+    for y in (4.8, 11.2):
+        m.box(1.7, y, 7.1, 14.3, y + 2.4, 8.9, WOOD, PAINT, faces="yYzZ")
+    for i, x in enumerate((2.5, 5.5, 8.5, 11.5)):
+        m.box(x, 1.6, 7.5, x + 2, 14.7 if i in (1, 2) else 13.8, 8.5, shade(WOOD, 0.9), PAINT)
+    m.box(13.6, 8.6, 6.5, 16, 9.8, 7, IRON)
+    for y in (5.3, 11.7):
+        m.box(0, y, 6.7, 3.4, y + 1.4, 7, IRON)
+    return m
+
+
+SHUTTER_THICK = 3.0  # World/Shapes.hpp has the same number: SHUTTER_THICK
+
+
+def shutter():
+    """A shutter of slats in a frame. It is modeled lying on the floor of its cell, the hinge along
+    its back edge: so it is a hatch, and the game stands it up against the back of the cell — the
+    shutter beside a window — and lifts it under the ceiling when it was put up there. Its two
+    faces are alike: either may look into the room."""
+    t = SHUTTER_THICK
+    m = Mesh()
+    m.box(0, 0, 0, 2, t, 16, WOOD, PAINT)
+    m.box(14, 0, 0, 16, t, 16, WOOD, PAINT)
+    for z0, z1 in ((0, 2), (7.1, 8.9), (14, 16)):
+        m.box(2, 0, z0, 14, t, z1, WOOD, PAINT, faces="yYzZ")
+    m.box(2, 0.9, 2, 14, t - 0.9, 14, shade(WOOD, 0.7), PAINT, faces="yY")
+    for z0 in (2.375, 3.95, 5.525, 9.275, 10.85, 12.425):
+        m.box(2, t - 0.9, z0, 14, t - 0.4, z0 + 1.2, shade(WOOD, 0.88), PAINT, faces="YzZ")
+        m.box(2, 0.4, z0, 14, 0.9, z0 + 1.2, shade(WOOD, 0.88), PAINT, faces="yzZ")
+    return m
+
+
+def ladder():
+    """Two rails and four rungs on the wall behind its cell; the rungs go on evenly from a ladder
+    into the one over it."""
+    m = Mesh()
+    for x in (2.2, 12.2):
+        m.box(x, 0, 14.2, x + 1.6, 16, 16, WOOD, PAINT)
+    for y in (2, 6, 10, 14):
+        m.box(3.8, y - 0.6, 14.6, 12.2, y + 0.6, 15.6, shade(WOOD, 0.9), PAINT, faces="yYzZ")
+    return m
+
+
+def chain():
+    """Four links through the middle of the cell, each across the next. They reach a little past
+    the floor and the ceiling of the cell: into the links of a chain over and under it, and to the
+    ring of a lantern that hangs there."""
+    m = Mesh()
+    for i, y in enumerate((2, 6, 10, 14)):
+        link = Mesh()
+        color = CHAIN_STEEL if i % 2 == 0 else shade(CHAIN_STEEL, 1.3)
+        for x in (6.8, 8.65):
+            link.box(x, y - 2.8, 7.725, x + 0.55, y + 2.8, 8.275, color)
+        for y0 in (y - 2.8, y + 2.25):
+            link.box(7.35, y0, 7.725, 8.65, y0 + 0.55, 8.275, color, faces="yYzZ")
+        m.add(link if i % 2 == 0 else link.turned(90))
+    return m
+
+
+def chain_across():
+    """The chain put on the side of a block: it runs from the back of its cell to its front."""
+    return chain().tilted(90, 8, 8)
+
+
+def flame(m, x, y, z, size=1.0):
+    """A flame over a point: orange below, its tip yellow."""
+    m.lathe(x, z, [(0.9 * size, y), (1.45 * size, y + 1.1 * size), (0.95 * size, y + 2.6 * size)], 6, FLAME, FIRE, caps=False)
+    m.lathe(x, z, [(0.95 * size, y + 2.6 * size), (0, y + 4.4 * size)], 6, FLAME_CORE, FIRE, caps=False)
+
+
+def candle():
+    """A candle in a little holder with a handle."""
+    m = Mesh()
+    m.lathe(8, 8, [(0, 0), (2.7, 0), (3.0, 0.5), (2.5, 0.9), (0, 0.9)], 8, BRASS)
+    m.box(10.4, 0.2, 7.4, 12.3, 0.9, 8.6, BRASS)
+    m.prism(8, 8, 1.15, 0.9, 6.4, 8, WAX, PAINT)
+    m.box(7.85, 6.4, 7.85, 8.15, 7.1, 8.15, CHARCOAL)
+    m.lathe(8, 8, [(0.1, 6.9), (0.62, 7.6), (0.42, 8.5), (0, 9.6)], 5, FLAME_CORE, FIRE, caps=False)
+    return m
+
+
+TORCH_LENGTH = 11.4  # from its foot to the top of what burns
+
+
+def torch_stick():
+    m = Mesh()
+    m.prism(8, 8, 0.75 * 1.4142, 0, 9.6, 4, WOOD_DARK, r1=0.95 * 1.4142)
+    m.prism(8, 8, 1.5, 8.8, 9.8, 6, IRON)
+    m.prism(8, 8, 1.35, 9.8, TORCH_LENGTH, 6, CHARCOAL, r1=1.1)
+    return m
+
+
+def torch():
+    """A torch standing on the floor."""
+    m = torch_stick()
+    flame(m, 8, TORCH_LENGTH - 0.4, 8)
+    return m
+
+
+def torch_wall():
+    """The torch on the wall behind its cell: it leans out of an iron ring there into the room,
+    and its flame stands upright."""
+    lean = math.radians(24)
+    foot_y, foot_z = 1.4, 15.3
+    m = torch_stick().moved(0, foot_y, foot_z - 8).tilted(-math.degrees(lean), foot_y, foot_z)
+    head = TORCH_LENGTH - 0.4
+    flame(m, 8, foot_y + head * math.cos(lean), foot_z - head * math.sin(lean))
+    m.box(6.8, 4.3, 12.9, 9.2, 5.3, 16, IRON)
+    return m
+
+
+def ivy_leaf(m, x, y, turn, size, light, dark):
+    """A leaf of ivy that hangs from a point of the wall behind the cell: its tip down — turned
+    aside by `turn` — and out of the wall; one half of it lighter than the other."""
+    ca, sa = math.cos(turn), math.sin(turn)
+
+    def at(across, down):
+        return (x + (across * ca + down * sa) * size, y - (down * ca - across * sa) * size, 15.5 - 0.55 * down * size)
+
+    base, tip = at(0, 0), at(0, 2.6)
+    m.sheet([base, at(1.0, 0.55), at(0.75, 1.7), tip], light)
+    m.sheet([base, tip, at(-0.75, 1.7), at(-1.0, 0.55)], dark)
+
+
+def vine():
+    """Ivy on the wall behind its cell: three stems from the top of the cell to its foot — they go
+    on into a vine over and under it — and leaves along them, by turns to the left and the right."""
+    m = Mesh()
+    greens = ((LEAF, LEAF_DARK), (LEAF_LIGHT, LEAF), (LEAF, LEAF_DARK), (LEAF_DARK, shade(LEAF_DARK, 0.8)), (LEAF_LIGHT, LEAF))
+    count = 0
+    for s, x0 in enumerate((3.6, 8.1, 12.5)):
+        # A stem wanders a little and ends where it began: the stem of the next cell is there.
+        points = [(x0 + (0.0 if k in (0, 4) else 0.9 * math.sin((k + s) * 2.1)), 16.0 - 4 * k) for k in range(5)]
+        for (xa, ya), (xb, yb) in zip(points, points[1:]):
+            m.face([(xa - 0.2, ya, 15.7), (xa + 0.2, ya, 15.7), (xb + 0.2, yb, 15.7), (xb - 0.2, yb, 15.7)], (0, 0, -1), STEM)
+        for k in range(8):
+            along = (k + 0.35) / 8 * 4
+            part = min(3, int(along))
+            x = points[part][0] + (points[part + 1][0] - points[part][0]) * (along - part)
+            side = 1 if (k + s) % 2 == 0 else -1
+            size = (1.25, 1.0, 1.4, 1.1)[(k + 3 * s) % 4]
+            turn = side * math.radians((38, 55, 24)[(k + s) % 3])
+            light, dark = greens[count % 5]
+            ivy_leaf(m, x + side * 0.15, 16.0 - 4 * along, turn, size, light, dark)
+            count += 1
+    return m
+
+
 # ------------------------------ parts of the house
 
 def window():
@@ -632,6 +789,89 @@ def door():
 
 
 # The order is the order of the game's list: add new models at the end.
+# ------------------------------ figures of stone: in a niche, on a pedestal, under a beam, on a wall
+
+def _folds(cx, cz, r, y, sides, depth, sx=1.0, sz=1.0):
+    """A ring of a dress: every other point lies deeper — a fold."""
+    return [(cx + r * (1 - depth * (i % 2)) * sx * math.cos(2 * math.pi * i / sides), y,
+             cz + r * (1 - depth * (i % 2)) * sz * math.sin(2 * math.pi * i / sides)) for i in range(sides)]
+
+
+def _figure(m, top, bowl):
+    """A standing figure in a long dress on a low plinth, the top of its head at `top`: a dress in
+    folds to the waist, a body, a head with its hair. `bowl` — its right arm is bent and holds a
+    bowl out; else both arms hang. All of it takes the paint of its cell: marble as it is, bronze
+    when painted."""
+    foot = 1.5
+    h = top - foot
+    waist, chest, shoulders, neck = foot + h * 0.50, foot + h * 0.66, foot + h * 0.775, foot + h * 0.80
+    head = foot + h * 0.915
+    stone, dress, hair, base = MARBLE, shade(MARBLE, 0.94), shade(MARBLE, 0.84), shade(MARBLE, 0.88)
+    m.box(3.6, 0, 4.2, 12.4, foot, 11.8, base, PAINT)
+    rings = []
+    for k in range(7):
+        t = k / 6
+        rings.append(_folds(8, 8, 3.5 - 1.2 * t, foot + (waist - foot) * t, 16, 0.14 * (1 - t), sz=0.82))
+    m.loft(rings, dress, PAINT, cap_start=True, cap_end=False)
+    m.lathe(8, 8, [(2.3, waist), (2.55, waist + 0.6), (2.9, chest), (3.2, shoulders - 0.7), (2.5, shoulders), (1.05, neck), (0.95, neck + 0.9)],
+            10, stone, PAINT, sz=0.64, caps=False)
+    m.box(5.9, waist - 0.25, 6.2, 10.1, waist + 0.45, 9.8, hair, PAINT)  # a belt
+    m.ball(8, head, 8, 1.95, stone, PAINT, sides=8, rings=4, sy=1.13)
+    m.ball(8, head + 0.3, 8.5, 2.05, hair, PAINT, sides=8, rings=4, sy=1.02)
+    m.ball(8, head + 0.2, 10.3, 1.0, hair, PAINT, sides=6, rings=2)
+    m.rod((4.7, shoulders - 0.5, 8), (4.3, waist - 0.6, 7.6), 0.72, stone, PAINT, sides=5)
+    if bowl:
+        m.rod((11.3, shoulders - 0.5, 8), (11.8, chest - 1.9, 7.7), 0.72, stone, PAINT, sides=5)
+        m.rod((11.8, chest - 1.9, 7.7), (10.6, chest - 1.1, 4.7), 0.66, stone, PAINT, sides=5)
+        m.lathe(10.5, 4.2, [(0, chest - 0.9), (1.25, chest - 0.55), (1.35, chest - 0.3), (0, chest - 0.3)], 8, hair, PAINT)
+    else:
+        m.rod((11.3, shoulders - 0.5, 8), (11.7, waist - 0.6, 7.6), 0.72, stone, PAINT, sides=5)
+    return m
+
+
+def statue():
+    """Two cells high: a figure that holds a bowl out, for a niche and a garden."""
+    return _figure(Mesh(), 27.6, True)
+
+
+def caryatid():
+    """Two cells high, to the very top of the second: a figure that carries a beam — a cushion and
+    a slab on its head, where a column has its capital."""
+    m = _figure(Mesh(), 27.0, False)
+    m.lathe(8, 8, [(1.6, 26.6), (2.5, 27.5), (3.6, 29.1), (3.95, 29.8)], 10, shade(MARBLE, 0.92), PAINT, caps=False)
+    m.box(3.3, 29.8, 3.3, 12.7, 32, 12.7, shade(MARBLE, 0.88), PAINT)
+    return m
+
+
+def bust():
+    """A head and shoulders on a turned foot: for a pedestal, a niche, a shelf."""
+    m = Mesh()
+    stone, hair, base = MARBLE, shade(MARBLE, 0.84), shade(MARBLE, 0.88)
+    m.lathe(8, 8, [(0, 0), (2.7, 0), (2.8, 0.6), (1.6, 1.5), (1.5, 3.2), (2.3, 4.2), (0, 4.2)], 10, base, PAINT)
+    m.lathe(8, 8, [(2.5, 4.2), (3.5, 5.2), (3.75, 7.0), (3.0, 8.0), (1.1, 8.7), (1.0, 9.8)], 10, stone, PAINT, sz=0.62, caps=False)
+    m.ball(8, 11.9, 8, 2.15, stone, PAINT, sides=8, rings=4, sy=1.13)
+    m.ball(8, 12.2, 8.55, 2.25, hair, PAINT, sides=8, rings=4, sy=1.02)
+    m.ball(8, 12.1, 10.5, 1.05, hair, PAINT, sides=6, rings=2)
+    return m
+
+
+def gargoyle():
+    """A beast that leans out of the wall behind its cell: a long neck, a head with an open
+    mouth, two ears, two wings laid back, paws that hold on to the wall."""
+    m = Mesh()
+    stone, dark = STONE, shade(STONE, 0.82)
+    m.rod((8, 9.2, 16), (8, 10.4, 6.6), 2.2, stone, PAINT, sides=6)
+    m.ball(8, 10.9, 5.4, 2.4, stone, PAINT, sides=7, rings=3)
+    m.box(6.9, 9.9, 1.6, 9.1, 11.2, 4.4, stone, PAINT)
+    m.box(7.1, 8.5, 2.2, 8.9, 9.2, 4.6, dark, PAINT)
+    for x in (6.5, 9.5):
+        m.prism(x, 6.0, 0.55, 12.6, 14.5, 4, dark, PAINT, r1=0.05)
+        m.box(x - 0.8, 6.0, 12.4, x + 0.8, 8.4, 16, dark, PAINT)
+    for side in (-1, 1):
+        m.sheet([(8 + side * 1.6, 10.8, 12.6), (8 + side * 6.8, 15.2, 14.6), (8 + side * 5.2, 8.6, 15.8)], dark, PAINT)
+    return m
+
+
 MODELS = [
     ("table", table), ("chair", chair), ("stool", stool), ("armchair", armchair), ("sofa", sofa), ("bed", bed),
     ("bookshelf", bookshelf), ("counter", counter), ("desk", desk), ("fireplace", fireplace), ("bench", bench), ("pouf", pouf),
@@ -641,6 +881,9 @@ MODELS = [
     ("big_plant", big_plant), ("vase", vase), ("painting", painting), ("wall_clock", wall_clock), ("curtains", curtains),
     ("rug", rug), ("wall_shelf", wall_shelf), ("teddy", teddy), ("cake", cake), ("mailbox", mailbox), ("birdhouse", birdhouse),
     ("swing", swing), ("picnic", picnic), ("rose_arch", rose_arch), ("window", window), ("door", door),
+    ("gate", gate), ("shutter", shutter), ("ladder", ladder), ("chain", chain), ("chain_across", chain_across),
+    ("candle", candle), ("torch", torch), ("torch_wall", torch_wall), ("vine", vine),
+    ("statue", statue), ("caryatid", caryatid), ("bust", bust), ("gargoyle", gargoyle),
 ]
 
 

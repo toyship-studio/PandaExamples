@@ -53,7 +53,20 @@ enum Id : int16_t {
     ROSE_ARCH = 40,
     WINDOW = 41,
     DOOR = 42,
-    COUNT = 43,
+    GATE = 43,
+    SHUTTER = 44,
+    LADDER = 45,
+    CHAIN = 46,
+    CHAIN_ACROSS = 47,
+    CANDLE = 48,
+    TORCH = 49,
+    TORCH_WALL = 50,
+    VINE = 51,
+    STATUE = 52,
+    CARYATID = 53,
+    BUST = 54,
+    GARGOYLE = 55,
+    COUNT = 56,
 };
 
 inline constexpr const char *NAMES[COUNT] = {
@@ -64,7 +77,9 @@ inline constexpr const char *NAMES[COUNT] = {
     "fairy_lights", "flower_pot", "potted_fern", "big_plant", "vase", "painting",
     "wall_clock", "curtains", "rug", "wall_shelf", "teddy", "cake",
     "mailbox", "birdhouse", "swing", "picnic", "rose_arch", "window",
-    "door",
+    "door", "gate", "shutter", "ladder", "chain", "chain_across",
+    "candle", "torch", "torch_wall", "vine", "statue", "caryatid",
+    "bust", "gargoyle",
 };
 
 // Whether a model has faces that take the paint of its cell.
@@ -73,13 +88,14 @@ inline constexpr bool PAINTED[COUNT] = {
     false, true, true, false, true, false, true, true, true, true,
     false, true, false, false, false, false, false, true, true, false,
     false, true, false, false, true, true, true, true, false, false,
-    false, true, true,
+    false, true, true, true, true, true, false, false, true, false,
+    false, false, true, true, true, true,
 };
 
 // The tiles of the atlas the faces of the models show: a face names its tile by its number here —
 // the whole part of the u of its vertices —, 0 is a face of a flat color.
 inline constexpr uint8_t PICTURES[] = {
-    Atlas::WHITE, Atlas::DOOR, Atlas::BOOKS, Atlas::PAINTING, Atlas::FIRE, Atlas::RUG, Atlas::QUILT,
+    Atlas::WHITE, Atlas::DOOR, Atlas::WHITE, Atlas::PAINTING, Atlas::FIRE, Atlas::RUG, Atlas::QUILT,
 };
 inline constexpr int PICTURE_COUNT = 7;
 

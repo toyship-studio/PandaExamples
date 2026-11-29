@@ -1,9 +1,11 @@
 #include "World/Mesher.hpp"
 
 #include "World/Models.hpp"
+#include "World/ShapeFaces.hpp"
 #include "World/Shapes.hpp"
 
 #include <glm/glm.hpp>
+#include <glm/gtx/component_wise.hpp>
 
 #include <algorithm>
 #include <cmath>
@@ -49,28 +51,6 @@ namespace {
         return h;
     }
 
-    // One face of the canonical geometry of a shape (facing north, not flipped).
-    struct Face {
-        int count; // 3 — a triangle, 4 — a quad
-        vec3 p[4];
-        vec2 st[4];
-        vec3 normal;
-        uint8_t tile;
-        bool paint;
-        Pass pass;
-        int half;
-    };
-
-    // Points turned around the middle of the cell: 90° clockwise seen from above, `turns` times.
-    vec3 turn(vec3 p, int turns) {
-        for (int i = 0; i < turns; i++) { p = vec3(1.f - p.z, p.y, p.x); }
-        return p;
-    }
-    vec3 turnNormal(vec3 n, int turns) {
-        for (int i = 0; i < turns; i++) { n = vec3(-n.z, n.y, n.x); }
-        return n;
-    }
-
     // The light levels of a cell as a thing in it gets them. A cell that does not let the light
     // through (a bookshelf, a stair) holds none of its own: it is lit like the brightest cell next
     // to it.
@@ -102,10 +82,6 @@ namespace {
             if (m_world == nullptr) { return Cell(); }
             return m_world->get(m_cell.x + offset.x, m_cell.y + offset.y, m_cell.z + offset.z);
         }
-        // false — one cell by itself: the picture of a block on a button.
-        bool hasWorld() const {
-            return m_world != nullptr;
-        }
 
         // The face is emitted when it is not hidden: a face that lies on a side of the cell is
         // hidden by a full opaque cube there, or by the same see-through cube (glass to glass,
@@ -124,8 +100,9 @@ namespace {
             // the light and dark of the material without its colors — times the paint.
             uint8_t tile = f.tile;
             vec3 color(1.f);
-            if (f.paint && self.paint != 0 && Blocks::info(self.kind).paintable) {
-                color = linear(Palette::color(self.paint));
+            const uint8_t paint = f.paintIndex >= 0 ? static_cast<uint8_t>(f.paintIndex) : Blocks::info(self.kind).paintable ? self.paint : 0;
+            if (f.paint && paint != 0) {
+                color = linear(Palette::color(paint));
                 tile = Atlas::PAINT_TWIN[tile];
             }
             float u0, v0, u1, v1;
@@ -135,7 +112,7 @@ namespace {
                 const float k = 0.92f + static_cast<float>(hash3(m_cell.x, m_cell.y, m_cell.z) % 100) / 100.f * 0.14f;
                 color *= k;
             }
-            const ivec3 sample = dominant(f.normal);
+            const Front front = frontOf(dominant(f.normal));
             // Soft cells: the corners of a crown, a hedge and a cloud move a little, by the place of
             // the corner in the world. The cells next to each other share their corners, so the
             // mass stays closed and its outline turns round — a tree is not a pile of cubes.
@@ -150,8 +127,9 @@ namespace {
                 if (f.half == 1) { t = 0.5f + t * 0.5f; }
                 if (f.half == 2) { t = t * 0.5f; }
                 v.uv = Bamboo::Vec2(u0 + (u1 - u0) * std::clamp(f.st[i].x, 0.f, 1.f), v0 + (v1 - v0) * std::clamp(t, 0.f, 1.f));
-                v.normal = Bamboo::Vec3(f.normal.x, f.normal.y, f.normal.z);
-                const Lit lit = light(f, i, sample, onBoundary, self);
+                const vec3 normal = f.smooth ? f.n[i] : f.normal; // a round surface is lit smoothly around
+                v.normal = Bamboo::Vec3(normal.x, normal.y, normal.z);
+                const Lit lit = light(f, i, front, onBoundary, self);
                 // The vertex of a block: the tint with the shade of its corner, how much of the
                 // lamps reaches it (alpha) and how much of the sky (light). Assets/Shaders/blocks.
                 v.color = Bamboo::Vec4(color.x * lit.shade, color.y * lit.shade, color.z * lit.shade, lit.lamp);
@@ -181,7 +159,7 @@ namespace {
             const Models::Data &data = Models::get(info.model);
             if (data.vertices.empty()) { return; }
             const int turns = static_cast<int>(cell.facing());
-            const bool open = cell.kind == Kinds::DOOR_LOW && cell.toggled();
+            const ModelPose pose = modelPose(cell); // a door that is open, a lantern that hangs
             const bool lit = VoxelWorld::glowOf(cell) > 0;
             const bool painted = cell.paint != 0 && info.paintable;
             const vec3 paint = painted ? linear(Palette::color(cell.paint)) : vec3(1.f);
@@ -196,17 +174,13 @@ namespace {
             // A triangle goes to the mesh of its part: the pane of a window to the glass.
             for (size_t i = 0; i + 2 < data.indices.size(); i += 3) {
                 const Models::Part part = data.vertices[data.indices[i]].part;
+                if (part == Models::Part::Fire && !lit) { continue; } // a flame that was put out is gone
                 Bamboo::MeshData &mesh = m_out[static_cast<size_t>(part == Models::Part::Glass ? Pass::Glass : Pass::Models)];
                 const uint32_t base = static_cast<uint32_t>(mesh.vertices.size());
                 for (int k = 0; k < 3; k++) {
                     const Models::Vertex &source = data.vertices[data.indices[i + static_cast<size_t>(k)]];
-                    vec3 p = source.position, n = source.normal;
-                    if (open) {
-                        p = doorOpened(p);
-                        n = doorOpenedNormal(n);
-                    }
-                    p = turn(p, turns) + m_local;
-                    n = turnNormal(n, turns);
+                    const vec3 p = turn(pose.point(source.position), turns) + m_local;
+                    const vec3 n = turnNormal(pose.normal(source.normal), turns);
                     Bamboo::Vertex v;
                     v.pos = Bamboo::Vec3(p.x, p.y, p.z);
                     v.normal = Bamboo::Vec3(n.x, n.y, n.z);
@@ -240,6 +214,11 @@ namespace {
                                 color *= 0.8f;
                                 picture = Atlas::WHITE;
                             }
+                            break;
+                        case Models::Part::Fire:
+                            // A flame shines by itself, in its own color.
+                            lampShare = 1.f;
+                            v.uv = glow;
                             break;
                         case Models::Part::Fixed: break;
                     }
@@ -312,60 +291,157 @@ namespace {
             lamp = lampCurve(static_cast<float>(l));
         }
 
-        Lit light(const Face &f, int i, ivec3 sampleDir, bool onBoundary, const Cell &self) const {
+        // The cells of the layer before a face — the one its cell looks into along the axis its
+        // normal leans to — around its cell: what lights the face and shades its corners.
+        struct Front {
+            int a1 = 1, a2 = 2;   // the two axes of the layer
+            Cell cells[3][3];     // by the offsets along them, −1..1
+            bool clear[3][3] = {}; // lets the light of the sky through: its light is light for the face
+            float shade[2][2] = {{1.f, 1.f}, {1.f, 1.f}}; // of the corners of the side of the cell: the low and the high one along each axis
+        };
+
+        Front frontOf(ivec3 sampleDir) const {
+            Front front;
+            if (m_world == nullptr) { return front; }
+            const int axis = sampleDir.x != 0 ? 0 : sampleDir.y != 0 ? 1 : 2;
+            front.a1 = (axis + 1) % 3;
+            front.a2 = (axis + 2) % 3;
+            const ivec3 middle = m_cell + sampleDir;
+            bool bulk[3][3];
+            for (int i = 0; i < 3; i++) {
+                for (int j = 0; j < 3; j++) {
+                    ivec3 at = middle;
+                    at[front.a1] += i - 1;
+                    at[front.a2] += j - 1;
+                    const Cell cell = m_world->get(at.x, at.y, at.z);
+                    front.cells[i][j] = cell;
+                    front.clear[i][j] = VoxelWorld::isSkyClear(cell);
+                    bulk[i][j] = Blocks::isBulk(cell.kind, cell.shape());
+                }
+            }
+            // A corner between walls: one, two of the cells beside it are solid, or it sits deep
+            // in the corner of three.
+            for (int i = 0; i < 2; i++) {
+                for (int j = 0; j < 2; j++) {
+                    const bool side1 = bulk[i * 2][1], side2 = bulk[1][j * 2], corner = bulk[i * 2][j * 2];
+                    front.shade[i][j] = AO[side1 && side2 ? 3 : static_cast<int>(side1) + static_cast<int>(side2) + static_cast<int>(corner)];
+                }
+            }
+            return front;
+        }
+
+        // The light of the air at a point: of the clear cells around it, each by how near its
+        // middle is. false — none of them is clear.
+        bool airLight(vec3 point, float &sky, float &lamp) const {
+            const vec3 at = point - vec3(0.5f);
+            const ivec3 base(glm::floor(at));
+            const vec3 t = at - vec3(base);
+            float weight = 0.f;
+            sky = lamp = 0.f;
+            for (int k = 0; k < 8; k++) {
+                const ivec3 o(k & 1, (k >> 1) & 1, (k >> 2) & 1);
+                const Cell c = m_world->get(base.x + o.x, base.y + o.y, base.z + o.z);
+                if (!VoxelWorld::isSkyClear(c)) { continue; }
+                const float w = (o.x != 0 ? t.x : 1.f - t.x) * (o.y != 0 ? t.y : 1.f - t.y) * (o.z != 0 ? t.z : 1.f - t.z);
+                sky += w * static_cast<float>(c.sky);
+                lamp += w * static_cast<float>(c.lamp);
+                weight += w;
+            }
+            if (weight <= 1e-3f) { return false; }
+            sky /= weight;
+            lamp /= weight;
+            return true;
+        }
+
+        Lit light(const Face &f, int i, const Front &front, bool onBoundary, const Cell &self) const {
             Lit lit;
             if (m_world == nullptr) { return lit; }
             if (self.shape() == Shape::Cross) {
                 cellLight(lit.sky, lit.lamp);
                 return lit;
             }
-            // The cells of the layer in front of the face, around this corner.
-            const int axis = sampleDir.x != 0 ? 0 : sampleDir.y != 0 ? 1 : 2;
-            const int a1 = (axis + 1) % 3, a2 = (axis + 2) % 3;
-            vec3 center(0.f);
-            for (int k = 0; k < f.count; k++) { center += f.p[k]; }
-            center /= static_cast<float>(f.count);
-            ivec3 t1(0), t2(0);
-            t1[a1] = f.p[i][a1] >= center[a1] ? 1 : -1;
-            t2[a2] = f.p[i][a2] >= center[a2] ? 1 : -1;
-            const ivec3 s = m_cell + sampleDir;
-            const Cell c0 = m_world->get(s.x, s.y, s.z);
-            const Cell c1 = m_world->get(s.x + t1.x, s.y + t1.y, s.z + t1.z);
-            const Cell c2 = m_world->get(s.x + t2.x, s.y + t2.y, s.z + t2.z);
-            const Cell c3 = m_world->get(s.x + t1.x + t2.x, s.y + t1.y + t2.y, s.z + t1.z + t2.z);
-            // Smooth light: the light of the clear cells around the corner, averaged.
-            float sky = 0.f, lamp = 0.f;
-            int count = 0;
-            for (const Cell *c : {&c0, &c1, &c2, &c3}) {
-                if (VoxelWorld::isSkyClear(*c)) {
-                    sky += static_cast<float>(c->sky);
-                    lamp += static_cast<float>(c->lamp);
-                    count++;
+            // The skin of a round body — a dome, a round wall, the underside of a vault — where it
+            // is not a side of its cell: lit by the air its corner looks into, a little way out
+            // along its normal. (The cells around such a cell are pieces of the same skin and the
+            // room behind it: the light of the room must not come through.)
+            const FigureKind figure = Blocks::shape(self.shape()).figure;
+            const vec3 looks = f.smooth ? f.n[i] : f.normal;
+            if ((figure == FigureKind::Ring || figure == FigureKind::Dome || figure == FigureKind::Vault) && glm::compMax(glm::abs(f.normal)) < 0.99f) {
+                // Where the cells there hold pieces of the body and no light of their own — the
+                // riser of a round step looks into the cell of the step under it —, the air a
+                // step farther lights the corner.
+                float sky = 0.f, lamp = 0.f;
+                bool found = false;
+                for (int step = 1; step <= 3 && !found; step++) { found = airLight(vec3(m_cell) + f.p[i] + looks * (0.75f * static_cast<float>(step)), sky, lamp); }
+                if (!found) {
+                    int s = 0, l = 0;
+                    cellLevels(*m_world, m_cell, s, l);
+                    sky = static_cast<float>(s);
+                    lamp = static_cast<float>(l);
+                }
+                lit.sky = skyCurve(sky);
+                lit.lamp = lampCurve(std::max(lamp, static_cast<float>(VoxelWorld::glowOf(self))));
+                return lit;
+            }
+            // Smooth light: the light of the clear cells of the layer before the face, each by
+            // how near its middle is to the corner — at a corner of the cell the four cells around
+            // that corner alike, as the corner of a block is lit; anywhere else what lies between
+            // them. So a piece of a face that ends in the middle of its cell — a step of a round
+            // stair, the top of a round block — is lit as a whole face would be there, and two
+            // pieces that meet are lit alike where they meet.
+            const float u = std::clamp(f.p[i][front.a1], 0.f, 1.f), v = std::clamp(f.p[i][front.a2], 0.f, 1.f);
+            const int iu = u < 0.5f ? 0 : 1, iv = v < 0.5f ? 0 : 1;
+            const float tu = u + 0.5f - static_cast<float>(iu), tv = v + 0.5f - static_cast<float>(iv);
+            float sky = 0.f, lamp = 0.f, weight = 0.f;
+            for (int du = 0; du < 2; du++) {
+                for (int dv = 0; dv < 2; dv++) {
+                    if (!front.clear[iu + du][iv + dv]) { continue; }
+                    const float w = (du != 0 ? tu : 1.f - tu) * (dv != 0 ? tv : 1.f - tv);
+                    sky += w * static_cast<float>(front.cells[iu + du][iv + dv].sky);
+                    lamp += w * static_cast<float>(front.cells[iu + du][iv + dv].lamp);
+                    weight += w;
                 }
             }
-            if (count > 0) {
-                sky /= static_cast<float>(count);
-                lamp /= static_cast<float>(count);
-            } else if (!onBoundary) {
-                // A face inside its cell with a wall right before it (the riser of a stair that
-                // looks into a wall): it has the light of its own cell, like a thing standing there.
-                int s = 0, l = 0;
-                cellLevels(*m_world, m_cell, s, l);
-                sky = static_cast<float>(s);
-                lamp = static_cast<float>(l);
+            if (weight > 1e-4f) {
+                sky /= weight;
+                lamp /= weight;
             } else {
-                sky = static_cast<float>(c0.sky);
-                lamp = static_cast<float>(c0.lamp);
+                // None of them lets the light through: the clear cells a little farther light it.
+                int count = 0;
+                for (int k = 0; k < 9; k++) {
+                    if (!front.clear[k / 3][k % 3]) { continue; }
+                    sky += static_cast<float>(front.cells[k / 3][k % 3].sky);
+                    lamp += static_cast<float>(front.cells[k / 3][k % 3].lamp);
+                    count++;
+                }
+                // Or the air over the middle of the face, a cell farther: what stands right before
+                // it is a piece of something that holds no light of its own.
+                vec3 farther = vec3(m_cell) + vec3(0.5f);
+                farther[3 - front.a1 - front.a2] += f.normal[3 - front.a1 - front.a2] > 0.f ? 2.f : -2.f;
+                farther[front.a1] += u - 0.5f;
+                farther[front.a2] += v - 0.5f;
+                if (count > 0) {
+                    sky /= static_cast<float>(count);
+                    lamp /= static_cast<float>(count);
+                } else if (airLight(farther, sky, lamp)) {
+                } else if (!onBoundary) {
+                    // A face inside its cell with a wall right before it (the riser of a stair that
+                    // looks into a wall): it has the light of its own cell, like a thing standing there.
+                    int s = 0, l = 0;
+                    cellLevels(*m_world, m_cell, s, l);
+                    sky = static_cast<float>(s);
+                    lamp = static_cast<float>(l);
+                } else {
+                    sky = static_cast<float>(front.cells[1][1].sky);
+                    lamp = static_cast<float>(front.cells[1][1].lamp);
+                }
             }
             // A block that glows is as bright as its own light, whatever stands around it.
             lamp = std::max(lamp, static_cast<float>(VoxelWorld::glowOf(self)));
             lit.sky = skyCurve(sky);
             lit.lamp = lampCurve(lamp);
-            const bool side1 = Blocks::isFullOpaque(c1.kind, c1.shape());
-            const bool side2 = Blocks::isFullOpaque(c2.kind, c2.shape());
-            const bool corner = Blocks::isFullOpaque(c3.kind, c3.shape());
-            const int occluders = side1 && side2 ? 3 : static_cast<int>(side1) + static_cast<int>(side2) + static_cast<int>(corner);
-            lit.shade = AO[occluders];
+            // The shade of the corners of the side, by where the corner of the face lies between them.
+            lit.shade = (front.shade[0][0] * (1.f - u) + front.shade[1][0] * u) * (1.f - v) + (front.shade[0][1] * (1.f - u) + front.shade[1][1] * u) * v;
             return lit;
         }
 
@@ -374,202 +450,6 @@ namespace {
         ivec3 m_cell{0};
         vec3 m_local{0.f};
     };
-
-    // ---- canonical geometry
-
-    // The six faces of a box (cell units, 0..1). tiles: +X, −X, +Y, −Y, +Z, −Z.
-    void boxFaces(vec3 mn, vec3 mx, const uint8_t tiles[6], bool paint, Pass pass, int half, std::vector<Face> &faces) {
-        const float x0 = mn.x, y0 = mn.y, z0 = mn.z, x1 = mx.x, y1 = mx.y, z1 = mx.z;
-        // +X
-        faces.push_back({4, {vec3(x1, y0, z1), vec3(x1, y0, z0), vec3(x1, y1, z0), vec3(x1, y1, z1)},
-                         {vec2(1 - z1, 1 - y0), vec2(1 - z0, 1 - y0), vec2(1 - z0, 1 - y1), vec2(1 - z1, 1 - y1)},
-                         vec3(1, 0, 0), tiles[0], paint, pass, half});
-        // −X
-        faces.push_back({4, {vec3(x0, y0, z0), vec3(x0, y0, z1), vec3(x0, y1, z1), vec3(x0, y1, z0)},
-                         {vec2(z0, 1 - y0), vec2(z1, 1 - y0), vec2(z1, 1 - y1), vec2(z0, 1 - y1)}, vec3(-1, 0, 0), tiles[1], paint,
-                         pass, half});
-        // +Y
-        faces.push_back({4, {vec3(x0, y1, z0), vec3(x0, y1, z1), vec3(x1, y1, z1), vec3(x1, y1, z0)},
-                         {vec2(x0, z0), vec2(x0, z1), vec2(x1, z1), vec2(x1, z0)}, vec3(0, 1, 0), tiles[2], paint, pass, 0});
-        // −Y
-        faces.push_back({4, {vec3(x0, y0, z1), vec3(x0, y0, z0), vec3(x1, y0, z0), vec3(x1, y0, z1)},
-                         {vec2(x0, 1 - z1), vec2(x0, 1 - z0), vec2(x1, 1 - z0), vec2(x1, 1 - z1)}, vec3(0, -1, 0), tiles[3], paint,
-                         pass, 0});
-        // +Z
-        faces.push_back({4, {vec3(x0, y0, z1), vec3(x1, y0, z1), vec3(x1, y1, z1), vec3(x0, y1, z1)},
-                         {vec2(x0, 1 - y0), vec2(x1, 1 - y0), vec2(x1, 1 - y1), vec2(x0, 1 - y1)}, vec3(0, 0, 1), tiles[4], paint, pass,
-                         half});
-        // −Z
-        faces.push_back({4, {vec3(x1, y0, z0), vec3(x0, y0, z0), vec3(x0, y1, z0), vec3(x1, y1, z0)},
-                         {vec2(1 - x1, 1 - y0), vec2(1 - x0, 1 - y0), vec2(1 - x0, 1 - y1), vec2(1 - x1, 1 - y1)}, vec3(0, 0, -1),
-                         tiles[5], paint, pass, half});
-    }
-
-    void materialTiles(const BlockInfo &b, uint8_t tiles[6]) {
-        tiles[0] = tiles[1] = tiles[4] = tiles[5] = b.side;
-        tiles[2] = b.top;
-        tiles[3] = b.bottom;
-    }
-
-    // A face mirrored across the middle of the cell (x → 1 − x): the right-hand corner from the
-    // left-hand one.
-    Face mirrored(Face f) {
-        for (int i = 0; i < f.count; i++) { f.p[i].x = 1.f - f.p[i].x; }
-        f.normal.x = -f.normal.x;
-        if (f.count == 4) {
-            std::swap(f.p[1], f.p[3]);
-            std::swap(f.st[1], f.st[3]);
-        } else {
-            std::swap(f.p[1], f.p[2]);
-            std::swap(f.st[1], f.st[2]);
-        }
-        return f;
-    }
-
-    // A roof in the cell facing north: low at its front (z = 0), high at its back. In a corner two
-    // slopes meet: an outer corner is high at one point only (a hip), an inner one is low at one
-    // point only (a valley). The left-hand corners are written out; the right-hand ones mirror them.
-    void slopeFaces(const BlockInfo &b, StairForm form, std::vector<Face> &faces) {
-        const vec3 a(0, 0, 0), bb(1, 0, 0), c(1, 0, 1), d(0, 0, 1), e(0, 1, 1), f(1, 1, 1), g(1, 1, 0);
-        const float r = 0.70710678f;
-        const Pass pass = b.pass;
-        std::vector<Face> out;
-        out.push_back({4, {d, a, bb, c}, {vec2(0, 0), vec2(0, 1), vec2(1, 1), vec2(1, 0)}, vec3(0, -1, 0), b.bottom, true, pass, 0});
-        switch (form) {
-            case StairForm::Straight:
-                out.push_back({4, {d, c, f, e}, {vec2(0, 1), vec2(1, 1), vec2(1, 0), vec2(0, 0)}, vec3(0, 0, 1), b.side, true, pass, 0});
-                out.push_back({4, {a, e, f, bb}, {vec2(0, 1), vec2(0, 0), vec2(1, 0), vec2(1, 1)}, vec3(0, r, -r), b.top, true, pass, 0});
-                out.push_back({3, {a, d, e, e}, {vec2(0, 1), vec2(1, 1), vec2(1, 0), vec2(1, 0)}, vec3(-1, 0, 0), b.side, true, pass, 0});
-                out.push_back({3, {c, bb, f, f}, {vec2(0, 1), vec2(1, 1), vec2(0, 0), vec2(0, 0)}, vec3(1, 0, 0), b.side, true, pass, 0});
-                break;
-            case StairForm::OuterLeft:
-            case StairForm::OuterRight:
-                // High at the corner (1, 1): one slope falls to the north, the other to the west.
-                out.push_back({3, {a, f, bb, bb}, {vec2(0, 1), vec2(1, 0), vec2(1, 1), vec2(1, 1)}, vec3(0, r, -r), b.top, true, pass, 0});
-                out.push_back({3, {a, d, f, f}, {vec2(0, 1), vec2(1, 1), vec2(1, 0), vec2(1, 0)}, vec3(-r, r, 0), b.top, true, pass, 0});
-                out.push_back({3, {c, bb, f, f}, {vec2(0, 1), vec2(1, 1), vec2(0, 0), vec2(0, 0)}, vec3(1, 0, 0), b.side, true, pass, 0});
-                out.push_back({3, {d, c, f, f}, {vec2(0, 1), vec2(1, 1), vec2(1, 0), vec2(1, 0)}, vec3(0, 0, 1), b.side, true, pass, 0});
-                break;
-            case StairForm::InnerLeft:
-            case StairForm::InnerRight:
-                // Low at the corner (0, 0) only: the two slopes make a valley from there.
-                out.push_back({3, {a, e, f, f}, {vec2(0, 1), vec2(0, 0), vec2(1, 0), vec2(1, 0)}, vec3(0, r, -r), b.top, true, pass, 0});
-                out.push_back({3, {a, f, g, g}, {vec2(0, 1), vec2(1, 0), vec2(0, 0), vec2(0, 0)}, vec3(-r, r, 0), b.top, true, pass, 0});
-                out.push_back({4, {d, c, f, e}, {vec2(0, 1), vec2(1, 1), vec2(1, 0), vec2(0, 0)}, vec3(0, 0, 1), b.side, true, pass, 0});
-                out.push_back({4, {c, bb, g, f}, {vec2(0, 1), vec2(1, 1), vec2(1, 0), vec2(0, 0)}, vec3(1, 0, 0), b.side, true, pass, 0});
-                out.push_back({3, {bb, a, g, g}, {vec2(0, 1), vec2(1, 1), vec2(0, 0), vec2(0, 0)}, vec3(0, 0, -1), b.side, true, pass, 0});
-                out.push_back({3, {a, d, e, e}, {vec2(0, 1), vec2(1, 1), vec2(1, 0), vec2(1, 0)}, vec3(-1, 0, 0), b.side, true, pass, 0});
-                break;
-        }
-        const bool right = form == StairForm::OuterRight || form == StairForm::InnerRight;
-        for (const Face &face : out) { faces.push_back(right ? mirrored(face) : face); }
-    }
-
-    void plantFaces(const BlockInfo &b, uint32_t jitter, std::vector<Face> &faces) {
-        const float ox = (static_cast<float>(jitter % 7) / 6.f - 0.5f) * 0.25f;
-        const float oz = (static_cast<float>((jitter / 7) % 7) / 6.f - 0.5f) * 0.25f;
-        const float h = 0.85f + static_cast<float>((jitter / 49) % 5) / 4.f * 0.3f;
-        const float lo = 0.12f, hi = 0.88f;
-        const vec3 up(0, 1, 0);
-        faces.push_back({4, {vec3(lo + ox, 0, lo + oz), vec3(hi + ox, 0, hi + oz), vec3(hi + ox, h, hi + oz), vec3(lo + ox, h, lo + oz)},
-                         {vec2(0, 1), vec2(1, 1), vec2(1, 0), vec2(0, 0)}, up, b.side, false, Pass::Cutout, 0});
-        faces.push_back({4, {vec3(lo + ox, 0, hi + oz), vec3(hi + ox, 0, lo + oz), vec3(hi + ox, h, lo + oz), vec3(lo + ox, h, hi + oz)},
-                         {vec2(0, 1), vec2(1, 1), vec2(1, 0), vec2(0, 0)}, up, b.side, false, Pass::Cutout, 0});
-    }
-
-    bool connectsFence(const Cell &n) {
-        if (n.isAir()) { return false; }
-        const Shape s = n.shape();
-        return s == Shape::Fence || s == Shape::Post || s == Shape::Panel || Blocks::isFullOpaque(n.kind, s);
-    }
-
-    // The faces of a cell in its own space (0..1), turned and flipped already.
-    void cellFaces(const Builder &builder, const Cell &cell, std::vector<Face> &faces, uint32_t jitter) {
-        const BlockInfo &b = Blocks::info(cell.kind);
-        const Shape shape = cell.shape();
-        const int turns = static_cast<int>(cell.facing());
-        uint8_t tiles[6];
-        materialTiles(b, tiles);
-        const Pass pass = b.pass;
-        // A stair and a roof take the form their neighbours give them.
-        const StairForm form = stairFormOf(cell, [&](ivec3 offset) { return builder.neighbour(offset); });
-        std::vector<Face> canonical;
-        switch (shape) {
-            case Shape::Cube: boxFaces(vec3(0), vec3(1), tiles, true, pass, 0, canonical); break;
-            case Shape::Slab: boxFaces(vec3(0), vec3(1, 0.5f, 1), tiles, true, pass, 0, canonical); break;
-            case Shape::Stair:
-                // The low half, and what of the upper half the form leaves high (World/Shapes.hpp).
-                boxFaces(vec3(0), vec3(1, 0.5f, 1), tiles, true, pass, 0, canonical);
-                switch (form) {
-                    case StairForm::Straight: boxFaces(vec3(0, 0.5f, 0.5f), vec3(1, 1, 1), tiles, true, pass, 0, canonical); break;
-                    case StairForm::OuterLeft: boxFaces(vec3(0.5f, 0.5f, 0.5f), vec3(1, 1, 1), tiles, true, pass, 0, canonical); break;
-                    case StairForm::OuterRight: boxFaces(vec3(0, 0.5f, 0.5f), vec3(0.5f, 1, 1), tiles, true, pass, 0, canonical); break;
-                    case StairForm::InnerLeft:
-                        boxFaces(vec3(0, 0.5f, 0.5f), vec3(1, 1, 1), tiles, true, pass, 0, canonical);
-                        boxFaces(vec3(0.5f, 0.5f, 0), vec3(1, 1, 0.5f), tiles, true, pass, 0, canonical);
-                        break;
-                    case StairForm::InnerRight:
-                        boxFaces(vec3(0, 0.5f, 0.5f), vec3(1, 1, 1), tiles, true, pass, 0, canonical);
-                        boxFaces(vec3(0, 0.5f, 0), vec3(0.5f, 1, 0.5f), tiles, true, pass, 0, canonical);
-                        break;
-                }
-                break;
-            case Shape::Slope: slopeFaces(b, form, canonical); break;
-            case Shape::Corner: slopeFaces(b, StairForm::OuterRight, canonical); break;
-            case Shape::Panel: {
-                // A thin wall joins its neighbours like a fence, at its full height, in the
-                // directions of the world (World/Shapes.hpp). With no world around it — the
-                // picture of the shape on a button — it is a piece of a row.
-                std::vector<Box> boxes;
-                wallBoxes(builder.hasWorld() ? wallJoinsOf([&](ivec3 offset) { return builder.neighbour(offset); }) : WallJoin::ROW, boxes);
-                for (const Box &box : boxes) { boxFaces(box.min, box.max, tiles, true, pass, 0, faces); }
-                break;
-            }
-            case Shape::Post: boxFaces(vec3(0.3125f, 0, 0.3125f), vec3(0.6875f, 1, 0.6875f), tiles, true, pass, 0, canonical); break;
-            case Shape::Beam: boxFaces(vec3(0.3125f, 0.3125f, 0), vec3(0.6875f, 0.6875f, 1), tiles, true, pass, 0, canonical); break;
-            case Shape::Carpet: boxFaces(vec3(0), vec3(1, 0.0625f, 1), tiles, true, pass, 0, canonical); break;
-            case Shape::Fence: {
-                boxFaces(vec3(0.375f, 0, 0.375f), vec3(0.625f, 1, 0.625f), tiles, true, pass, 0, canonical);
-                // Rails to the neighbours, in world directions: the fence does not turn.
-                const ivec3 dirs[4] = {ivec3(0, 0, -1), ivec3(1, 0, 0), ivec3(0, 0, 1), ivec3(-1, 0, 0)};
-                for (int d = 0; d < 4; d++) {
-                    if (!connectsFence(builder.neighbour(dirs[d]))) { continue; }
-                    for (float y : {0.3f, 0.7f}) {
-                        vec3 mn(0.4375f, y, 0.f), mx(0.5625f, y + 0.15f, 0.375f);
-                        if (d == 1) { mn = vec3(0.625f, y, 0.4375f), mx = vec3(1.f, y + 0.15f, 0.5625f); }
-                        if (d == 2) { mn = vec3(0.4375f, y, 0.625f), mx = vec3(0.5625f, y + 0.15f, 1.f); }
-                        if (d == 3) { mn = vec3(0.f, y, 0.4375f), mx = vec3(0.375f, y + 0.15f, 0.5625f); }
-                        boxFaces(mn, mx, tiles, true, pass, 0, faces);
-                    }
-                }
-                break;
-            }
-            case Shape::Cross: plantFaces(b, jitter, faces); return;
-            case Shape::Model: return; // a model is not faces of the atlas: Builder::model
-            case Shape::Count: break;
-        }
-        // Flip (upside down) mirrors the height and the winding; the facing turns the rest.
-        const bool flip = cell.flipped() && (shape == Shape::Slab || shape == Shape::Stair || shape == Shape::Slope || shape == Shape::Corner);
-        for (Face f : canonical) {
-            if (flip) {
-                for (int i = 0; i < f.count; i++) { f.p[i].y = 1.f - f.p[i].y; }
-                f.normal.y = -f.normal.y;
-                if (f.count == 4) {
-                    std::swap(f.p[1], f.p[3]);
-                    std::swap(f.st[1], f.st[3]);
-                } else {
-                    std::swap(f.p[1], f.p[2]);
-                    std::swap(f.st[1], f.st[2]);
-                }
-            }
-            if (shape != Shape::Fence) {
-                for (int i = 0; i < f.count; i++) { f.p[i] = turn(f.p[i], turns); }
-                f.normal = turnNormal(f.normal, turns);
-            }
-            if (f.count == 3) { f.p[3] = f.p[2]; }
-            faces.push_back(f);
-        }
-    }
 
 } // namespace
 
@@ -608,7 +488,7 @@ void Mesher::meshChunk(const VoxelWorld &world, int cx, int cy, int cz, Meshes &
                     builder.model(cell);
                     continue;
                 }
-                cellFaces(builder, cell, faces, hash3(x, y, z));
+                cellFaces(Around(world, ivec3(x, y, z)), cell, faces, hash3(x, y, z));
                 for (const Face &f : faces) { builder.face(f, cell); }
             }
         }
@@ -628,8 +508,36 @@ void Mesher::meshCell(const Cell &cell, Meshes &out) {
         builder.model(cell);
         return;
     }
-    cellFaces(builder, cell, faces, 0);
+    cellFaces(Around(), cell, faces, 0);
     for (const Face &f : faces) { builder.face(f, cell); }
+}
+
+void Mesher::meshScene(const std::vector<CellEdit> &cells, Meshes &out) {
+    for (auto &mesh : out) {
+        mesh.vertices.clear();
+        mesh.indices.clear();
+    }
+    Builder builder(nullptr, out);
+    std::vector<Face> faces;
+    // Many cells — the buildings of an island — are found by their place, not by a walk through all of them.
+    constexpr size_t FEW = 48;
+    CellMap map;
+    if (cells.size() > FEW) {
+        map.reserve(cells.size());
+        for (const CellEdit &edit : cells) { map[cellKey(ivec3(edit.x, edit.y, edit.z))] = edit.cell; }
+    }
+    for (const CellEdit &edit : cells) {
+        if (edit.cell.isAir()) { continue; }
+        const ivec3 at(edit.x, edit.y, edit.z);
+        builder.setCell(at, vec3(at));
+        if (edit.cell.shape() == Shape::Model) {
+            builder.model(edit.cell);
+            continue;
+        }
+        faces.clear();
+        cellFaces(cells.size() > FEW ? Around(map, at) : Around(cells, at), edit.cell, faces, 0);
+        for (const Face &f : faces) { builder.face(f, edit.cell); }
+    }
 }
 
 void Mesher::meshOutline(float x0, float y0, float z0, float x1, float y1, float z1, float thickness, Bamboo::MeshData &out) {

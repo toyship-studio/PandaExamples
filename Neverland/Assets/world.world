@@ -229,6 +229,26 @@
                                 "value": 3739400337
                             },
                             {
+                                "name": "packAlbedo",
+                                "fieldId": 264961364,
+                                "type": 3,
+                                "value": [
+                                    3739400337,
+                                    1447910305,
+                                    168353386
+                                ]
+                            },
+                            {
+                                "name": "packGlow",
+                                "fieldId": 2338801336,
+                                "type": 3,
+                                "value": [
+                                    2013482543,
+                                    3372396581,
+                                    1610412097
+                                ]
+                            },
+                            {
                                 "name": "icons",
                                 "fieldId": 2671232758,
                                 "type": 3,
@@ -305,7 +325,20 @@
                                     388370750,
                                     8483654,
                                     1227610826,
-                                    2096770793
+                                    2096770793,
+                                    998388447,
+                                    4187189807,
+                                    4166901728,
+                                    1117108713,
+                                    3429264200,
+                                    179448610,
+                                    1912841341,
+                                    421147495,
+                                    3413311457,
+                                    3012525015,
+                                    187876283,
+                                    2523735521,
+                                    1532046105
                                 ]
                             },
                             {
@@ -555,6 +588,130 @@
                 },
                 "maxParticles": 480,
                 "texture": 3739400337,
+                "worldSpace": true
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 1006,
+            "tagComponent": {
+                "tag": "Chips 1"
+            },
+            "relationshipComponent": {
+                "parent": 0,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                }
+            },
+            "particleEmitterComponent": {
+                "playing": false,
+                "rate": 0.0,
+                "lifetime": 0.65,
+                "lifetimeVariation": 0.3,
+                "speed": 2.3,
+                "speedVariation": 0.6,
+                "spreadDegrees": 80.0,
+                "gravity": [
+                    0.0,
+                    -12.0,
+                    0.0
+                ],
+                "startSize": 0.18,
+                "endSize": 0.05,
+                "startColor": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0,
+                    "w": 1.0
+                },
+                "endColor": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0,
+                    "w": 1.0
+                },
+                "maxParticles": 480,
+                "texture": 1447910305,
+                "worldSpace": true
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 1007,
+            "tagComponent": {
+                "tag": "Chips 2"
+            },
+            "relationshipComponent": {
+                "parent": 0,
+                "children": []
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                }
+            },
+            "particleEmitterComponent": {
+                "playing": false,
+                "rate": 0.0,
+                "lifetime": 0.65,
+                "lifetimeVariation": 0.3,
+                "speed": 2.3,
+                "speedVariation": 0.6,
+                "spreadDegrees": 80.0,
+                "gravity": [
+                    0.0,
+                    -12.0,
+                    0.0
+                ],
+                "startSize": 0.18,
+                "endSize": 0.05,
+                "startColor": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0,
+                    "w": 1.0
+                },
+                "endColor": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0,
+                    "w": 1.0
+                },
+                "maxParticles": 480,
+                "texture": 168353386,
                 "worldSpace": true
             },
             "scriptListComponent": {

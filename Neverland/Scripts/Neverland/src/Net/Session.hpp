@@ -52,9 +52,9 @@ struct LocalPlayerState {
 class SessionListener {
 public:
     virtual ~SessionListener() = default;
-    // A guest got the island of the host: its seed and shape (IslandGenerator), the time of its
-    // day (Sky::Time) and everything built on it.
-    virtual void sessionJoined(uint32_t seed, uint8_t shape, uint8_t time, const std::vector<CellEdit> &edits) = 0;
+    // A guest got the island of the host: its seed (IslandGenerator), the time of its day
+    // (Sky::Time) and everything built on it.
+    virtual void sessionJoined(uint32_t seed, uint8_t time, const std::vector<CellEdit> &edits) = 0;
     // Edits made on another device, in the order of the host: they are applied as they are.
     virtual void sessionEdits(const std::vector<CellEdit> &edits) = 0;
     virtual void sessionEmote(uint8_t player, uint8_t emote) = 0;
@@ -62,8 +62,8 @@ public:
     // A guest is no longer on the island of the host (it left, or the host went away).
     virtual void sessionEnded(const std::string &why) = 0;
     virtual void sessionPeer(const RemotePlayer &player, bool joined) = 0;
-    // The host is asked for its island when a guest comes.
-    virtual void sessionIsland(uint32_t &seed, uint8_t &shape) = 0;
+    // The host is asked for the seed of its island when a guest comes.
+    virtual uint32_t sessionIsland() = 0;
     virtual uint8_t sessionTimeOfDay() = 0;
     virtual std::vector<CellEdit> sessionSnapshot() = 0;
 };

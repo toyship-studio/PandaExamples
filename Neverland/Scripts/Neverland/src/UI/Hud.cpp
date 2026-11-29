@@ -51,11 +51,30 @@ namespace {
         {Category::Decor, Icon::DECOR, "Decor", Color(0.83f, 0.76f, 0.99f, 1.f)},
     };
 
+    // The sets of the shapes that are not in the tray, in the order of their tabs.
+    struct ShapeKindred {
+        ShapeSet set;
+        Icon::Id sign;
+        const char *name;
+        Color tint;
+    };
+    const ShapeKindred SHAPE_SETS[] = {
+        {ShapeSet::Fences, Icon::FENCE, "Walls & Fences", Color(0.98f, 0.86f, 0.70f, 1.f)},
+        {ShapeSet::Columns, Icon::COLUMN, "Columns", Color(0.93f, 0.93f, 0.90f, 1.f)},
+        {ShapeSet::Moldings, Icon::MOLDING, "Moldings", Color(0.74f, 0.87f, 0.98f, 1.f)},
+        {ShapeSet::Arches, Icon::ARCH, "Arches & Vaults", Color(0.98f, 0.66f, 0.55f, 1.f)},
+        {ShapeSet::Roofs, Icon::DOME, "Gables & Domes", Color(0.98f, 0.76f, 0.60f, 1.f)},
+        {ShapeSet::Round, Icon::ROUND, "Round", Color(0.66f, 0.89f, 0.55f, 1.f)},
+        {ShapeSet::Ornaments, Icon::ORNAMENT, "Ornaments", Color(1.f, 0.88f, 0.45f, 1.f)},
+    };
+
     Cell cellOf(const Brush &brush) {
         Cell cell;
         cell.kind = brush.kind;
         cell.paint = brush.paint;
-        cell.form = Cell::makeForm(brush.shape, Facing::South);
+        // A cornice is shown the way it is under a roof, its shelf up: as it stands it is the foot
+        // of a wall, and looks like a stair. A shutter is shown standing: lying, it is a board.
+        cell.set(brush.shape, Facing::South, brush.shape == Shape::Cornice, Blocks::info(brush.kind).opening == Opening::Shutter);
         return cell;
     }
 } // namespace
@@ -75,6 +94,7 @@ void Hud::shutdown() {
     m_slotMarks.clear();
     m_tools.clear();
     m_categoryTabs.clear();
+    m_setTabs.clear();
     m_tags.clear();
     m_floating.clear();
 }
@@ -203,6 +223,7 @@ void Hud::build() {
 
     buildChoices();
     buildCatalog();
+    buildShapes();
     PandaUI::Window::main().setRootView(m_root);
 }
 
@@ -464,6 +485,72 @@ void Hud::buildCatalog() {
     m_root->addSubview(m_catalog);
 }
 
+void Hud::buildShapes() {
+    // A card like the one of all the blocks: on top what the shapes are of and their sets — signs,
+    // the one that is open with its name —, below them the shapes of that set, each with its
+    // picture and its name.
+    auto veil = std::make_shared<Veil>(VEIL, [this] { showShapes(false); });
+    veil->layout().setJustifyContent(Justify::Center);
+    veil->layout().setAlignItems(Align::Center);
+    veil->setAccessibilityId("shapesView");
+    auto card = std::make_shared<Surface>(22.f);
+    card->layout().setWidth(Length::percent(88.f));
+    // Two rows of shapes under the row of the sets: no set has more on a phone.
+    card->layout().setHeight(Length::points(278.f));
+    card->layout().setMaxHeight(Length::percent(84.f));
+    card->layout().setFlexDirection(FlexDirection::Column);
+    card->layout().setPadding(14.f);
+    card->layout().setGap(8.f);
+    auto top = stack(FlexDirection::Row, 8.f);
+    top->layout().setAlignItems(Align::Start);
+    m_shapesBlock = picture(PandaUI::TextureHandle(), 36.f);
+    m_shapesBlock->layout().setMargin(Edge::Top, 2.f);
+    top->addSubview(m_shapesBlock);
+    auto tabs = stack(FlexDirection::Row, 3.f);
+    tabs->layout().setFlexWrap(Wrap::Wrap);
+    tabs->layout().setFlexGrow(1.f);
+    tabs->layout().setFlexShrink(1.f);
+    tabs->layout().setFlexBasis(0.f);
+    for (const ShapeKindred &kindred : SHAPE_SETS) {
+        auto tab = std::make_shared<Pill>(0.f, 40.f, [this, set = kindred.set] { fillShapes(set); });
+        tab->setBare(true);
+        tab->setGround(Ground::Card);
+        tab->setAccessibilityId(std::string("shapeSet.") + kindred.name);
+        tab->layout().setFlexDirection(FlexDirection::Row);
+        tab->layout().setGap(7.f);
+        tab->layout().setPadding(Edge::Horizontal, 9.f);
+        auto sign = picture(m_icons->sign(kindred.sign, 26.f), 26.f);
+        sign->setTintColor(kindred.tint);
+        tab->addSubview(sign);
+        auto name = label(kindred.name, 14.f, INK, FontWeight::Bold);
+        name->setCollapsed(true);
+        tab->addSubview(name);
+        tabs->addSubview(tab);
+        m_setTabs.push_back({kindred.set, tab, name});
+    }
+    top->addSubview(tabs);
+    auto close = std::make_shared<Sign>(m_icons->sign(Icon::CLOSE, 20.f), 40.f, 20.f, [this] { showShapes(false); });
+    close->setGround(Ground::Card);
+    close->setTint(INK_SOFT);
+    close->setAccessibilityId("closeShapes");
+    top->addSubview(close);
+    card->addSubview(top);
+    auto scroll = std::make_shared<ScrollView>();
+    scroll->layout().setFlexGrow(1.f);
+    scroll->setBackgroundColor(CLEAR);
+    m_shapesGrid = stack(FlexDirection::Row, 4.f);
+    m_shapesGrid->layout().setFlexWrap(Wrap::Wrap);
+    m_shapesGrid->layout().setWidth(Length::percent(100.f));
+    m_shapesGrid->setAccessibilityId("shapeItems");
+    scroll->getContentView()->addSubview(m_shapesGrid);
+    scroll->setAutomaticallyAdjustsContentSize(true);
+    card->addSubview(scroll);
+    veil->addSubview(card);
+    veil->setHidden(true);
+    m_shapes = veil;
+    m_root->addSubview(m_shapes);
+}
+
 bool Hud::hasChoices(const Brush &brush) {
     return Builder::shapesOf(brush.kind).size() > 1 || Blocks::info(brush.kind).paintable;
 }
@@ -490,11 +577,16 @@ void Hud::tapTool(Tool tool) {
 
 void Hud::toggleCatalog() {
     showChoices(Choices::None);
+    showShapes(false);
     showCatalog(!m_catalogShown);
 }
 
 void Hud::toggleChoices() {
     showCatalog(false);
+    if (m_shapesShown) {
+        showShapes(false);
+        return;
+    }
     if (m_choices != Choices::None) {
         showChoices(Choices::None);
         return;
@@ -509,7 +601,32 @@ void Hud::toggleChoices() {
 
 void Hud::closeOverlays() {
     showCatalog(false);
+    showShapes(false);
     showChoices(Choices::None);
+}
+
+void Hud::blocksChanged() {
+    if (!m_root) { return; }
+    for (size_t i = 0; i < m_slotIcons.size(); i++) {
+        m_slotIcons[i]->setTexture(i < m_shown.hotbar.size() ? m_icons->icon(cellOf(m_shown.hotbar[i])) : PandaUI::TextureHandle());
+    }
+    // What is closed is filled as it opens: until then it keeps no picture that is gone.
+    if (m_catalogShown) {
+        fillCatalog(m_category);
+    } else {
+        m_catalogGrid->removeAllSubviews();
+    }
+    if (m_choices != Choices::None) {
+        fillChoices();
+    } else {
+        m_shapesRow->removeAllSubviews();
+    }
+    if (m_shapesShown) {
+        fillShapes(m_shapeSet);
+    } else {
+        m_shapesGrid->removeAllSubviews();
+        m_shapesBlock->setTexture(PandaUI::TextureHandle());
+    }
 }
 
 void Hud::showCatalog(bool shown) {
@@ -517,6 +634,67 @@ void Hud::showCatalog(bool shown) {
     m_catalogShown = shown;
     m_catalog->setHidden(!shown);
     if (shown) { fillCatalog(m_category); }
+}
+
+void Hud::showShapes(bool shown) {
+    if (m_shapesShown == shown) { return; }
+    m_shapesShown = shown;
+    m_shapes->setHidden(!shown);
+    if (shown) { fillShapes(m_shapeSet); }
+}
+
+void Hud::fillShapes(ShapeSet set) {
+    const Brush &brush = m_shown.brush;
+    const std::vector<Shape> shapes = Builder::shapesOf(brush.kind);
+    const auto has = [&](ShapeSet of) {
+        return std::any_of(shapes.begin(), shapes.end(), [&](Shape shape) { return Blocks::shape(shape).set == of; });
+    };
+    // The set of the shape in hand opens first; a set the block does not take gives way to one it does.
+    const ShapeSet inHand = Blocks::shape(brush.shape).set;
+    if (!m_shapesFilled && has(inHand) && inHand != ShapeSet::Basic) { set = inHand; }
+    if (!has(set)) {
+        for (const SetTab &tab : m_setTabs) {
+            if (has(tab.set)) {
+                set = tab.set;
+                break;
+            }
+        }
+    }
+    m_shapeSet = set;
+    m_shapesFilled = true;
+    Brush plain = brush;
+    plain.shape = Builder::defaultShape(brush.kind);
+    m_shapesBlock->setTexture(m_icons->icon(cellOf(plain)));
+    for (const SetTab &tab : m_setTabs) {
+        const bool open = tab.set == set;
+        tab.pill->setCollapsed(!has(tab.set));
+        tab.pill->setChosen(open);
+        tab.name->setCollapsed(!open);
+    }
+    m_shapesGrid->removeAllSubviews();
+    for (Shape shape : shapes) {
+        if (Blocks::shape(shape).set != set) { continue; }
+        auto item = std::make_shared<Pill>(88.f, 94.f, [this, shape] {
+            if (m_actions.selectShape) { m_actions.selectShape(shape); }
+            showShapes(false);
+        });
+        item->setBare(true);
+        item->setGround(Ground::Card);
+        item->setAccessibilityId(std::string("shape.") + Blocks::shapeName(shape));
+        item->layout().setFlexDirection(FlexDirection::Column);
+        item->layout().setGap(2.f);
+        Brush shaped = brush;
+        shaped.shape = shape;
+        item->addSubview(picture(m_icons->icon(cellOf(shaped)), 58.f));
+        auto name = label(Blocks::shapeName(shape), 11.f, INK_SOFT);
+        name->setTextAlignment(TextAlignment::Center);
+        name->setNumberOfLines(2);
+        name->layout().setWidth(Length::points(84.f));
+        item->addSubview(name);
+        item->setChosen(shape == brush.shape);
+        m_shapesGrid->addSubview(item);
+    }
+    m_shapes->setNeedsLayout();
 }
 
 void Hud::showChoices(Choices choices) {
@@ -563,15 +741,38 @@ void Hud::fillCatalog(Category category) {
 void Hud::fillChoices() {
     const bool block = m_choices == Choices::Block;
     const Brush &brush = m_shown.brush;
-    const std::vector<Shape> shapes = block ? Builder::shapesOf(brush.kind) : std::vector<Shape>();
-    const bool showShapes = shapes.size() > 1;
+    // The row: the plain shapes, the shape in hand when it is another, and the door to the rest.
+    std::vector<Shape> shapes;
+    bool more = false;
+    if (block) {
+        const std::vector<Shape> all = Builder::shapesOf(brush.kind);
+        for (Shape shape : all) {
+            if (Blocks::shape(shape).set == ShapeSet::Basic || all.size() == 1) {
+                shapes.push_back(shape);
+            } else {
+                more = true;
+            }
+        }
+        if (more && std::find(shapes.begin(), shapes.end(), brush.shape) == shapes.end() &&
+            std::find(all.begin(), all.end(), brush.shape) != all.end()) {
+            shapes.push_back(brush.shape);
+        }
+    }
+    const bool showShapes = shapes.size() > 1 || more;
     const bool showPaints = !block || Blocks::info(brush.kind).paintable;
+
+    // The shapes stand in one row, as wide as the screen lets them: on a narrow phone they are
+    // smaller, as the slots of the hands are.
+    const float count = static_cast<float>(shapes.size() + (more ? 1 : 0));
+    const float left = std::max(0.f, m_safeArea.left) + EDGE, right = m_width - std::max(0.f, m_safeArea.right) - EDGE;
+    const float fits = count > 0.f ? std::floor((right - left - 2.f * CHOICES_PAD - (count - 1.f) * SLOT_GAP) / count) : SHAPE;
+    const float side = m_width > 0.f ? std::clamp(fits, 24.f, SHAPE) : SHAPE;
 
     m_shapesRow->removeAllSubviews();
     m_shapesRow->setCollapsed(!showShapes);
     if (showShapes) {
         for (Shape shape : shapes) {
-            auto pill = std::make_shared<Pill>(SHAPE, SHAPE, [this, shape] {
+            auto pill = std::make_shared<Pill>(side, side, [this, shape] {
                 if (m_actions.selectShape) { m_actions.selectShape(shape); }
                 showChoices(Choices::None);
             });
@@ -580,9 +781,20 @@ void Hud::fillChoices() {
             pill->setAccessibilityId(std::string("shape.") + Blocks::shapeName(shape));
             Brush shaped = brush;
             shaped.shape = shape;
-            pill->addSubview(picture(m_icons->icon(cellOf(shaped)), SHAPE - 8.f));
+            pill->addSubview(picture(m_icons->icon(cellOf(shaped)), side - 8.f));
             pill->setChosen(shape == brush.shape);
             m_shapesRow->addSubview(pill);
+        }
+        if (more) {
+            auto door = std::make_shared<Sign>(m_icons->sign(Icon::SHAPES, side - 18.f), side, side - 18.f, [this] {
+                showChoices(Choices::None);
+                m_shapesFilled = false; // it opens on the set of the shape in hand
+                this->showShapes(true);
+            });
+            door->setGround(Ground::Tray);
+            door->setTint(ACCENT);
+            door->setAccessibilityId("moreShapes");
+            m_shapesRow->addSubview(door);
         }
     }
 
@@ -618,12 +830,10 @@ void Hud::fillChoices() {
 
     // The tray stands next to what it is of — over the slot in hand, under the brush — and stays
     // on the screen.
-    const float count = static_cast<float>(shapes.size());
-    const float shapesWidth = showShapes ? count * SHAPE + (count - 1.f) * SLOT_GAP : 0.f;
+    const float shapesWidth = showShapes ? count * side + (count - 1.f) * SLOT_GAP : 0.f;
     const float width = std::max(shapesWidth, showPaints ? PAINTS_WIDTH : 0.f) + 2.f * CHOICES_PAD;
-    const float height = 2.f * CHOICES_PAD + (showShapes ? SHAPE : 0.f) + (showShapes && showPaints ? CHOICES_PAD : 0.f) +
+    const float height = 2.f * CHOICES_PAD + (showShapes ? side : 0.f) + (showShapes && showPaints ? CHOICES_PAD : 0.f) +
                          (showPaints ? 2.f * SWATCH + SWATCH_GAP : 0.f);
-    const float left = std::max(0.f, m_safeArea.left) + EDGE, right = m_width - std::max(0.f, m_safeArea.right) - EDGE;
     float x = left - 4.f, y = std::max(0.f, m_safeArea.top) + EDGE + SIGN + 2.f;
     if (block) {
         const float slot = (m_width - m_trayWidth) * 0.5f + TRAY_PAD + (static_cast<float>(m_shown.slot) + 0.5f) * m_slotSize +
@@ -788,6 +998,15 @@ void Hud::update(const HudState &state, HudButtons &buttons) {
             m_slotIcons[i]->setTexture(held ? m_icons->icon(cellOf(state.hotbar[i])) : PandaUI::TextureHandle());
             // The slot in hand, tapped again, opens the choices of its block: a mark says so.
             m_slotMarks[i]->setHidden(!(inHand && build && held && hasChoices(state.hotbar[i])));
+        }
+    }
+    // The window of the shapes is of the block in hand: it closes with another tool and follows another block.
+    if (m_shapesShown) {
+        if (state.tool != Tool::Build) {
+            showShapes(false);
+        } else if (!(state.brush == m_shown.brush)) {
+            m_shown.brush = state.brush;
+            fillShapes(m_shapeSet);
         }
     }
     // The choices follow what is in hand, and close when it is another tool.

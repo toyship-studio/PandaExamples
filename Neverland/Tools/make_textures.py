@@ -4,8 +4,8 @@ glow (sRGB), and the C++ header that names the tiles.
 
     python3 Tools/make_textures.py
 
-Every tile is painted by code from noise and simple shapes, in one soft style: warm light,
-gentle variation, no pixel art. A material that tiles (planks, plaster, roof, grass) is seamless
+The default painters use noise and simple shapes in a soft style with gentle variation.
+A material that tiles (planks, plaster, roof, grass) is seamless
 inside its tile, so a wall of many blocks reads as one wall, not as a grid of cubes. Paintable
 materials are light: the paint of a block is multiplied over them.
 
@@ -26,6 +26,18 @@ color of the material is, and an unpainted one is the picture as it is.
 
 The atlas is COLUMNS x ROWS cells of CELL pixels; a tile is INNER pixels in the middle of its cell
 and the gutter around it repeats the tile (the mip levels do not bleed the neighbours in).
+
+The game has several looks to choose from in its menu — packs (PACKS, below the painters). A pack
+is the same atlas with some of its tiles in another way: painted here in the way of the pack, or
+brought as pictures in its own folder, Tools/packs/<pack>/<tile>.png, exactly as Tools/tiles
+brings them for the first one. A pixel-art pack takes the exact PNG colors and alpha with nearest
+sampling. What a pack does not change it has as the first pack has it. The
+first pack is Assets/Textures/blocks_albedo.png and blocks_glow.png; another is
+Assets/Textures/Packs/<pack>_albedo.png — and <pack>_glow.png only when something of it glows
+another way: a pack that glows as the first one does shows the glow atlas of the first, and the
+game does not carry the same picture twice. Generated/Packs.hpp names the packs for the menu. A
+new pack is opened in the editor once and given to the game by Tools/make_world.py, like every
+new texture.
 """
 import math
 import os
@@ -35,10 +47,14 @@ import subprocess
 import tempfile
 import zlib
 
+from oldtown import PAINTERS as OLD_TOWN_DETAILS
+
 PROJECT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEXTURES = os.path.join(PROJECT, "Assets", "Textures")
 PICTURES = os.path.join(PROJECT, "Tools", "tiles")  # tiles painted outside of this file
+PACK_PICTURES = os.path.join(PROJECT, "Tools", "packs")  # the same for the other packs, a folder each
 HEADER = os.path.join(PROJECT, "Scripts", "Neverland", "src", "Generated", "AtlasTiles.hpp")
+PACKS_HEADER = os.path.join(PROJECT, "Scripts", "Neverland", "src", "Generated", "Packs.hpp")
 
 COLUMNS, ROWS = 16, 8
 CELL = 128
@@ -880,38 +896,6 @@ def _(t):
     t.bump = 0.0
 
 
-@tile("books", False)
-def _(t):
-    rnd = random.Random(371)
-    spines = []
-    for shelf in range(2):
-        x = 6
-        while x < W - 6:
-            w = rnd.randrange(5, 11)
-            h = rnd.randrange(30, 46)
-            col = rnd.choice([hexc("#c95b5b"), hexc("#5b7fc9"), hexc("#6aa36f"), hexc("#e0b65a"), hexc("#a77fc9"), hexc("#e48f6a"), hexc("#f1e6d2")])
-            spines.append((shelf, x, w, h, col))
-            x += w + rnd.choice([0, 0, 1])
-    wood = hexc("#8b5e3c")
-
-    def f(x, y, k):
-        shelf = 0 if y < W // 2 else 1
-        base = (shelf + 1) * (W // 2) - 4
-        if y >= base or x < 4 or x >= W - 4 or y < 4:
-            return wood, 0.9
-        for s, sx, sw, sh, col in spines:
-            if s == shelf and sx <= x < sx + sw and base - sh <= y < base:
-                band = (y - (base - sh)) in (5, 6) or (y - (base - sh)) in (sh - 7, sh - 6)
-                c = scale(col, 0.8 if x in (sx, sx + sw - 1) else 1.0)
-                if band:
-                    c = mix(c, hexc("#f5e6b8"), 0.6)
-                return c, 0.7
-        return scale(wood, 0.45), 0.1
-
-    t.fill(f)
-    t.bump = 2.0
-
-
 @tile("door", False)
 def _(t):
     g = Field.value(381, 28)
@@ -1056,6 +1040,169 @@ def _(t):
     t.bump = 3.0
 
 
+# ------------------------------------------------------------------ packs
+
+# Meadow's gouache. The color of the shadow, the base wash and the extra pigment in the
+# darker brushstrokes. Whitewashed wood has cool grain, lime plaster is warm and pale,
+# linen takes an ochre shadow. A nearly white wash quiets the broad veins on a marble wall.
+MEADOW_WASHES = {
+    "planks_white":    ("#416a74", 0.075, 3.8),
+    "panel_vertical":  ("#875328", 0.11,  2.6),
+    "plaster":         ("#a78351", 0.035, 1.8),
+    "brick_white":     ("#775c75", 0.055, 2.6),
+    "fabric":          ("#806241", 0.09,  2.9),
+    "knit":            ("#9d6b68", 0.045, 1.6),
+    "marble":          ("#f9f7f3", 0.87,  0.0),
+    "smooth_stone":    ("#405761", 0.11,  2.2),
+    "metal":           ("#304a58", 0.09,  2.1),
+    "stone":           ("#514e50", 0.10,  2.1),
+    "island_rock":     ("#5e4759", 0.06,  1.7),
+    "path":            ("#80674e", 0.05,  1.4),
+    "cobble":          ("#655952", 0.05,  1.5),
+    "stone_brick":     ("#61544b", 0.03,  0.7),
+    "floor_tiles":     ("#926748", 0.05,  1.1),
+    "roof_light":      ("#ae7652", 0.045, 1.3),
+    "planks_light":    ("#946232", 0.045, 1.2),
+    "log_side":        ("#5a321d", 0.025, 0.75),
+    "sand":            ("#ae824c", 0.025, 0.9),
+    "grass_top":       ("#426737", 0.025, 0.85),
+    "grass_side":      ("#68472e", 0.015, 0.45),
+    "dirt":            ("#633c2a", 0.015, 0.45),
+}
+
+
+def meadow_wash(t):
+    recipe = MEADOW_WASHES.get(t.name)
+    if recipe is None:
+        return
+    pigment, wash, strength = recipe
+    pigment = hexc(pigment)
+    # Mix in perceptual color space. Anchor the wash to the highlight of each material
+    # so a brush mark keeps its shape when the tile is reduced to a few pixels on screen.
+    colors = [tuple(to_srgb(v) for v in c) for c in t.rgb]
+    light = [0.2126 * r + 0.7152 * g + 0.0722 * b for r, g, b in colors]
+    highlight = sorted(light)[int(0.95 * len(light))]
+    for k, value in enumerate(light):
+        depth = strength * max(0.0, highlight - value)
+        amount = (wash + depth) / (1.0 + depth)
+        t.rgb[k] = tuple(to_linear(v) for v in mix(colors[k], pigment, amount))
+
+
+def timber_frame(seed, plaster, beam):
+    """A field of plaster in a frame of dark beams: a wall of such blocks is a house of timber and
+    clay. Half of a beam lies at every edge of the tile, so two blocks share one."""
+    def paint(t):
+        n = Field.fbm(seed, (4, 8, 16, 32))
+        m = Field.fbm(seed + 1, (2, 4, 8))
+        g = Field.value(seed + 2, 28)
+        half = 0.085
+
+        def f(x, y, k):
+            u, v = (x + 0.5) / W, (y + 0.5) / W
+            ex, ey = min(u, 1 - u), min(v, 1 - v)
+            e = min(ex, ey)
+            if e < half:
+                # The grain runs along the beam: a post stands, a rail lies.
+                along = v if ex < ey else u
+                grain = 0.5 + 0.5 * math.sin((along * 5.0 + g[k] * 1.6 + n[k]) * math.pi * 6.0)
+                c = scale(beam, 0.78 + grain * 0.26 + (n[k] - 0.5) * 0.3)
+                return c, 0.75 + grain * 0.1
+            # The clay is a little darker along the beams, where the rain runs.
+            near = 1.0 - smooth(clamp((e - half) * 14.0))
+            c = scale(plaster, 0.93 + (n[k] - 0.5) * 0.1 + (m[k] - 0.5) * 0.08 - near * 0.12)
+            return c, 0.45 + n[k] * 0.2
+
+        t.fill(f)
+        t.bump = 2.0
+
+    return paint
+
+
+def clay(seed, color, blotch=0.08):
+    """Plaster of a color, laid by hand: its tone wanders."""
+    def paint(t):
+        n = Field.fbm(seed, (4, 8, 16, 32))
+        m = Field.fbm(seed + 1, (2, 4, 8))
+
+        def f(x, y, k):
+            return scale(color, 0.95 + (n[k] - 0.5) * 0.09 + (m[k] - 0.5) * blotch * 2.0), n[k] * 0.5 + m[k] * 0.3
+
+        t.fill(f)
+        t.bump = 0.8
+
+    return paint
+
+
+def veined(seed, base, vein, strength=0.5):
+    """A stone with veins: marble."""
+    def paint(t):
+        n = Field.fbm(seed, (4, 8, 16, 32))
+        m = Field.fbm(seed + 1, (2, 4, 8))
+
+        def f(x, y, k):
+            wave = abs(math.sin((x / W * 2.0 + y / W * 3.0 + n[k] * 2.9 + m[k] * 1.3) * math.pi * 2.0))
+            line = 1.0 - smooth(clamp(wave * 7.0))
+            c = mix(scale(base, 0.96 + m[k] * 0.07), vein, line * strength)
+            return c, 0.3 - line * 0.1
+
+        t.fill(f)
+        t.bump = 0.5
+
+    return paint
+
+
+def checker(seed, light, dark, vein):
+    """A floor of two marbles, a square of each to a block."""
+    def paint(t):
+        a, b = Tile("a"), Tile("b")
+        veined(seed, light, vein, 0.35)(a)
+        veined(seed + 5, dark, scale(light, 0.75), 0.3)(b)
+
+        def f(x, y, k):
+            fx, fy = x * 2.0 / W, y * 2.0 / W
+            ix, iy = int(fx), int(fy)
+            e = min(fx - ix, 1 - fx + ix, fy - iy, 1 - fy + iy)
+            joint = 1.0 - smooth(clamp((e - 0.012) * 40.0))
+            c = (a if (ix + iy) % 2 == 0 else b).rgb[k]
+            return mix(c, scale(dark, 0.6), joint * 0.7), (1 - joint) * 0.8
+
+        t.fill(f)
+        t.bump = 1.0
+
+    return paint
+
+
+# Old Town: the materials of a house in an old European town — clay between dark beams, lime and
+# ochre, brick burnt dark, slate on the roofs, worn stone. The garden and furnishings are in oldtown.py.
+OLD_TOWN = {
+    **OLD_TOWN_DETAILS,
+    "planks_light": planks(1201, hexc("#c9a568"), hexc("#916c3d")),
+    "planks_warm": planks(1202, hexc("#a56c3c"), hexc("#693f20")),
+    "planks_dark": planks(1203, hexc("#523726"), hexc("#2d1d13"), boards=3),
+    "planks_white": planks(1204, hexc("#e6dcc6"), hexc("#bdb091")),
+    "panel_vertical": timber_frame(1205, hexc("#ead9b4"), hexc("#4f3524")),
+    "plaster": clay(1211, hexc("#e9d3a2")),
+    "brick": bricks(1221, hexc("#97463a"), hexc("#d9ccb6"), rows=7, columns=3, variation=0.17, mortar_width=0.06),
+    "brick_white": bricks(1222, hexc("#d8c59c"), hexc("#a8976f"), rows=5, columns=2, variation=0.09),
+    "stone_brick": bricks(1223, hexc("#8f897d"), hexc("#55514a"), rows=3, columns=2, variation=0.13, mortar_width=0.05),
+    "roof_tiles": roof(1241, hexc("#56606c"), rows=6, columns=5),
+    "roof_light": roof(1242, hexc("#b4533a")),
+    "floor_tiles": grid_tiles(1271, hexc("#b9694a"), hexc("#6f3f2c"), 4, 0.08),
+    "checker_tiles": checker(1272, hexc("#ece7dc"), hexc("#3b3a3f"), hexc("#8c8c98")),
+    "marble": veined(1281, hexc("#eeeae2"), hexc("#7d7f8c"), 0.55),
+    "smooth_stone": clay(1291, hexc("#c6b998"), 0.05),
+}
+
+# The looks of the game, in the order of the menu: (the name of the files, the name a player
+# reads, the painters of its own tiles, whether its pictures are pixel art). The number
+# of a pack is kept in a save: a new pack goes to the end.
+PACKS = (
+    ("meadow", "Meadow", {}, False),
+    ("oldtown", "Old Town", OLD_TOWN, False),
+    ("minecraft", "Minecraft", {}, True),
+)
+
+
 # ------------------------------------------------------------------ the atlas
 
 def write_png(path, width, height, channels, rows):
@@ -1136,10 +1283,10 @@ def read_png(path):
 PICTURE_KINDS = ("png", "jpg", "jpeg", "webp")
 
 
-def picture_of(name):
+def picture_of(name, folder=PICTURES):
     """The picture that takes the place of a tile, or None."""
     for extension in PICTURE_KINDS:
-        path = os.path.join(PICTURES, name + "." + extension)
+        path = os.path.join(folder, name + "." + extension)
         if os.path.isfile(path):
             return path
     return None
@@ -1245,8 +1392,7 @@ def bleed(t):
         t.rgb[k] = mean
 
 
-def take_picture(t, path):
-    """The tile from a picture: scaled to the tile, its glow following what the tile glowed with."""
+def scaled_picture(path):
     with tempfile.TemporaryDirectory() as folder:
         scaled = os.path.join(folder, "tile.png")
         done = subprocess.run(["sips", "-s", "format", "png", "-z", str(W), str(W), path, "--out", scaled],
@@ -1255,6 +1401,20 @@ def take_picture(t, path):
             raise SystemExit("sips could not read %s: %s" % (path, done.stderr.decode(errors="replace").strip()))
         rows = read_png(scaled)
     assert len(rows) == W and len(rows[0]) == W
+    return rows
+
+
+def pixel_picture(path):
+    """Nearest-neighbour sampling at texel centres. A two-block door has a 16 by 32 source."""
+    rows = read_png(path)
+    height, width = len(rows), len(rows[0])
+    return [[rows[(2 * y + 1) * height // (2 * W)][(2 * x + 1) * width // (2 * W)]
+             for x in range(W)] for y in range(W)]
+
+
+def take_picture(t, path, pixel_art=False):
+    """The tile from a picture, with its own colors and the emission strength of the material."""
+    rows = pixel_picture(path) if pixel_art else scaled_picture(path)
     # How much of its own color the painted tile glowed with (a crystal does, planks do not).
     lum = lambda c: 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
     color = sum(lum(c) for c in t.rgb) or 1.0
@@ -1263,14 +1423,14 @@ def take_picture(t, path):
     # there or is not: leaves, flowers), or as glass.
     opaque = min(t.alpha) >= 0.999
     cutout = not opaque and all(a <= 0.001 or a >= 0.999 for a in t.alpha)
-    colors = close_seam(rows, *wraps(t)) if opaque else rows
+    colors = close_seam(rows, *wraps(t)) if opaque and not pixel_art else rows
     for y in range(W):
         for x in range(W):
             k = y * W + x
             r, g, b = (clamp(v) for v in colors[y][x][:3])
             t.rgb[k] = (to_linear(r), to_linear(g), to_linear(b))
-            t.alpha[k] = 1.0 if opaque else rows[y][x][3]
-    if cutout:
+            t.alpha[k] = 1.0 if opaque and not pixel_art else rows[y][x][3]
+    if cutout and not pixel_art:
         bleed(t)
     t.glow = [scale(c, share) for c in t.rgb]
 
@@ -1294,28 +1454,20 @@ def paint_twin(t):
     return twin
 
 
-def main():
+def atlas_slots(values):
+    # The old bookshelf picture was cell 46. Keep the UVs of every other material in Meadow.
+    return values[:46] + [None] + values[46:]
+
+
+def write_atlas(tiles, albedo_path, glow_path, first_glow=None):
+    """Writes the two atlases of a pack and answers the rows of its glow. With the glow of the first
+    pack given, a pack that glows the same gets no glow atlas of its own."""
     width, height = COLUMNS * CELL, ROWS * CELL
     albedo = [bytearray(width * 4) for _ in range(height)]
     glow = [bytearray(width * 3) for _ in range(height)]
-    names = []
-    taken = []
-    tiles = []
-    for name, tiling, paint in TILES:
-        t = Tile(name, tiling)
-        paint(t)
-        picture = picture_of(name)
-        if picture:
-            take_picture(t, picture)
-            taken.append(name)
-        tiles.append((t, picture))
-    by_name = {t.name: t for t, _ in tiles}
-    assert all(name in by_name for name in PAINTED), "a tile of PAINTED is not painted here"
-    tiles += [(paint_twin(by_name[name]), None) for name in PAINTED]
-    assert len(tiles) <= COLUMNS * ROWS, "the atlas is full"
-    for index, (t, picture) in enumerate(tiles):
-        name = t.name
-        names.append(name)
+    for index, t in enumerate(atlas_slots(tiles)):
+        if t is None:
+            continue
         wrap_x, wrap_y = wraps(t)
         cx, cy = (index % COLUMNS) * CELL, (index // COLUMNS) * CELL
         for py in range(CELL):
@@ -1337,14 +1489,88 @@ def main():
                 glow[ay][o3] = int(to_srgb(gr) * 255 + 0.5)
                 glow[ay][o3 + 1] = int(to_srgb(gg) * 255 + 0.5)
                 glow[ay][o3 + 2] = int(to_srgb(gb) * 255 + 0.5)
-        print("%3d %s%s" % (index, name, "  <- " + os.path.relpath(picture, PROJECT) if picture else ""))
-    write_png(os.path.join(TEXTURES, "blocks_albedo.png"), width, height, 4, albedo)
-    write_png(os.path.join(TEXTURES, "blocks_glow.png"), width, height, 3, glow)
-    unknown = [f for f in (os.listdir(PICTURES) if os.path.isdir(PICTURES) else [])
-               if os.path.splitext(f)[1][1:].lower() in PICTURE_KINDS and os.path.splitext(f)[0] not in by_name]
-    if unknown:
-        print("no tile is named like these pictures of Tools/tiles:", ", ".join(sorted(unknown)))
-    print("tiles from pictures: %d of %d, twins for the paint: %d" % (len(taken), len(TILES), len(PAINTED)))
+    os.makedirs(os.path.dirname(albedo_path), exist_ok=True)
+    write_png(albedo_path, width, height, 4, albedo)
+    if first_glow is not None and glow == first_glow:
+        # What a run before left, when the pack did glow in its own way.
+        for stale in (glow_path, glow_path + ".pmeta"):
+            if os.path.isfile(stale):
+                os.remove(stale)
+    else:
+        write_png(glow_path, width, height, 3, glow)
+    return glow
+
+
+def unknown_pictures(folder, names):
+    return sorted(f for f in (os.listdir(folder) if os.path.isdir(folder) else [])
+                  if os.path.splitext(f)[1][1:].lower() in PICTURE_KINDS and os.path.splitext(f)[0] not in names)
+
+
+def write_if_changed(path, text):
+    before = open(path).read() if os.path.isfile(path) else None
+    if text != before:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w") as f:
+            f.write(text)
+    return text != before
+
+
+def main():
+    # The first pack: every tile painted here, with the pictures of Tools/tiles over them.
+    taken = []
+    first = []
+    for name, tiling, paint in TILES:
+        t = Tile(name, tiling)
+        paint(t)
+        picture = picture_of(name)
+        if picture:
+            take_picture(t, picture)
+            taken.append(name)
+        meadow_wash(t)
+        first.append(t)
+        print("%s%s" % (name, "  <- " + os.path.relpath(picture, PROJECT) if picture else ""))
+    by_name = {t.name: t for t in first}
+    assert all(name in by_name for name in PAINTED), "a tile of PAINTED is not painted here"
+    names = atlas_slots([t.name for t in first] + [name + "_paint" for name in PAINTED])
+    assert len(names) <= COLUMNS * ROWS, "the atlas is full"
+
+    first_glow = None
+    for number, (pack, title, painters, pixel_art) in enumerate(PACKS):
+        if number == 0:
+            tiles, folder = first, PICTURES
+            albedo, glow = os.path.join(TEXTURES, "blocks_albedo.png"), os.path.join(TEXTURES, "blocks_glow.png")
+        else:
+            # Another pack: its own pictures, then its own painters, and the first pack for the rest.
+            folder = os.path.join(PACK_PICTURES, pack)
+            tiles, own = [], []
+            for (name, tiling, _), base in zip(TILES, first):
+                picture = picture_of(name, folder)
+                if picture or name in painters:
+                    t = Tile(name, tiling)
+                    # A picture is seen through as the tile of the first pack is, and glows as it does.
+                    t.alpha, t.glow, t.rgb = list(base.alpha), list(base.glow), list(base.rgb)
+                    if picture:
+                        take_picture(t, picture, pixel_art=pixel_art)
+                    else:
+                        painters[name](t)
+                    own.append(name)
+                else:
+                    t = base
+                tiles.append(t)
+            assert all(name in by_name for name in painters), "a painter of the pack %s paints no tile" % pack
+            albedo = os.path.join(TEXTURES, "Packs", pack + "_albedo.png")
+            glow = os.path.join(TEXTURES, "Packs", pack + "_glow.png")
+            print("%s: %d tiles of its own (%s)" % (title, len(own), ", ".join(own)))
+        named = {t.name: t for t in tiles}
+        rows = write_atlas(tiles + [paint_twin(named[name]) for name in PAINTED], albedo, glow, first_glow)
+        if number == 0:
+            first_glow = rows
+        elif rows == first_glow:
+            print("%s glows as the first pack does: no glow atlas of its own" % title)
+        unknown = unknown_pictures(folder, by_name)
+        if unknown:
+            print("no tile is named like these pictures of %s: %s" % (os.path.relpath(folder, PROJECT), ", ".join(unknown)))
+    print("tiles from pictures: %d of %d, twins for the paint: %d, packs: %d" % (len(taken), len(TILES), len(PAINTED), len(PACKS)))
 
     header = "// Generated by Tools/make_textures.py: the tiles of the block atlases. Do not edit.\n"
     header += "#pragma once\n\n#include <cstdint>\n\nnamespace nl::Atlas {\n\n"
@@ -1352,7 +1578,8 @@ def main():
     header += "inline constexpr int CELL = %d;\ninline constexpr int GUTTER = %d;\n\n" % (CELL, GUTTER)
     header += "enum Tile : uint8_t {\n"
     for index, name in enumerate(names):
-        header += "    %s = %d,\n" % (name.upper(), index)
+        if name is not None:
+            header += "    %s = %d,\n" % (name.upper(), index)
     header += "    TILE_COUNT = %d,\n};\n\n" % len(names)
     header += "// The tile a painted block of a tile is drawn with — its twin for the paint — or the tile itself:\n"
     header += "// it does not take paint.\ninline constexpr uint8_t PAINT_TWIN[TILE_COUNT] = {\n"
@@ -1361,12 +1588,17 @@ def main():
         header += "    " + ", ".join(str(v) for v in twins[start:start + 16]) + ",\n"
     header += "};\n\n} // namespace nl::Atlas\n"
     # New pictures change the atlas, not the names of its tiles: the scripts are not built again.
-    before = open(HEADER).read() if os.path.isfile(HEADER) else None
-    if header != before:
-        os.makedirs(os.path.dirname(HEADER), exist_ok=True)
-        with open(HEADER, "w") as f:
-            f.write(header)
-    print("written:", TEXTURES, HEADER if header != before else "(the names of the tiles did not change)")
+    changed = write_if_changed(HEADER, header)
+
+    packs = "// Generated by Tools/make_textures.py: the looks of the blocks a player chooses from. Do not edit.\n"
+    packs += "#pragma once\n\nnamespace nl::Packs {\n\n"
+    packs += "// The atlases of a pack are the textures of that number in the `packAlbedo` and `packGlow` fields of\n"
+    packs += "// the game script (Tools/make_world.py: a pack that glows as the first one does has the glow\n"
+    packs += "// atlas of the first); the number is what a save keeps.\n"
+    packs += "inline constexpr int COUNT = %d;\n" % len(PACKS)
+    packs += "inline constexpr const char *NAMES[COUNT] = {%s};\n\n} // namespace nl::Packs\n" % ", ".join('"%s"' % title for _, title, _, _ in PACKS)
+    changed = write_if_changed(PACKS_HEADER, packs) or changed
+    print("written:", TEXTURES, "and the headers" if changed else "(the names of the tiles and of the packs did not change)")
 
 
 if __name__ == "__main__":

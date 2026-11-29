@@ -1,5 +1,7 @@
 #include "Game/Chips.hpp"
 
+#include "Generated/Packs.hpp"
+
 #include "World/Mesher.hpp"
 #include "World/Models.hpp"
 
@@ -8,6 +10,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <string>
 
 namespace nl {
 
@@ -23,8 +26,19 @@ namespace {
 } // namespace
 
 void Chips::initialize() {
-    m_emitter = Bamboo::WorldAPI::findByTag("Chips");
+    m_emitters.clear();
+    for (int pack = 0; pack < Packs::COUNT; pack++) {
+        const std::string tag = pack == 0 ? std::string("Chips") : "Chips " + std::to_string(pack);
+        m_emitters.push_back(Bamboo::WorldAPI::findByTag(tag.c_str()));
+    }
+    m_emitter = m_emitters.front();
     m_left = PER_FRAME;
+}
+
+void Chips::setPack(int pack) {
+    // A world written before the look came (no emitter of its own): the chips of the first one.
+    const bool there = pack >= 0 && pack < static_cast<int>(m_emitters.size()) && m_emitters[static_cast<size_t>(pack)].isValid();
+    m_emitter = there ? m_emitters[static_cast<size_t>(pack)] : m_emitters.front();
 }
 
 void Chips::update() {

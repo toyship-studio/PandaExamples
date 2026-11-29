@@ -99,6 +99,10 @@ namespace Style {
 
 } // namespace Style
 
+Tappable::Tappable() {
+    setFocusable(false);
+}
+
 Pill::Pill(float width, float height, std::function<void()> onTap)
     : m_onTap(std::move(onTap)) {
     layout().setFlexShrink(0.f);

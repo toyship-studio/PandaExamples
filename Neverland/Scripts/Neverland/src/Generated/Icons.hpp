@@ -52,7 +52,17 @@ enum Id : uint8_t {
     CAT = 39,
     OWL = 40,
     DEER = 41,
-    COUNT = 42,
+    SHAPES = 42,
+    FENCE = 43,
+    COLUMN = 44,
+    MOLDING = 45,
+    ARCH = 46,
+    ORNAMENT = 47,
+    DOME = 48,
+    ROUND = 49,
+    TRASH = 50,
+    CHECK = 51,
+    COUNT = 52,
 };
 
 } // namespace nl::Icon

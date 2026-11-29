@@ -23,8 +23,10 @@ namespace nl {
 // With fingers the left thumb walks with a stick that appears where it touches — the farther it
 // is pushed, the faster: most of the way out is a walk, the rim is a run —, a drag anywhere else
 // looks around, a tap uses the tool in hand on what it touches and a finger held still breaks
-// it — and while it stays, breaks what comes under it next, a block about every third of a
-// second. The buttons of the screen are the HUD's and come as `buttons`.
+// it — and from then on, until it is lifted, breaks what comes under it, a block about every
+// third of a second: it may stay, and digs in, or move — it looks around then, as a drag does —
+// and the breaking goes on where it is. The buttons of the screen are the HUD's and come as
+// `buttons`.
 struct ControlFrame {
     MoveIntent intent;
     glm::vec2 look{0.f}; // radians: yaw, pitch
@@ -38,7 +40,10 @@ struct ControlFrame {
     struct Tap {
         glm::vec2 position;
         TapKind kind;
-        bool again = false; // a hold that goes on: the next block under the same finger
+        // The hand did not let go since its last tap: a finger that stays on the screen, a
+        // button that is held. Block after block goes or comes; what is done once — a paint
+        // taken, a corner of the area named — is not done again.
+        bool again = false;
     };
     std::vector<Tap> taps;
     // Where the hand points: the middle of the screen while the cursor is locked, the mouse while
@@ -91,7 +96,7 @@ private:
         bool moved = false;
         bool stick = false;
         bool seen = false;
-        bool held = false; // held still long enough: it acted, the finger lifting does nothing more
+        bool held = false; // held still long enough: it breaks until it is lifted, and lifting does nothing more
         float holdWait = 0.f; // until a held finger breaks the next block
     };
     // A button of the mouse that acts when pressed and again and again while held.

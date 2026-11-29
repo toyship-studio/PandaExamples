@@ -1,0 +1,9 @@
+{
+    "name": "Game2048",
+    "startWorld": "Assets/world.world",
+    "shaderFeatures": ["lights", "lamps", "shadows", "environment"],
+    "mcp": {
+        "enabled": true,
+        "port": 7717
+    }
+}

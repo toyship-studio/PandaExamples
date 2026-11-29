@@ -12,38 +12,51 @@ namespace nl {
 // The facings of a cell: where its front looks.
 enum class Facing : uint8_t { North = 0, East = 1, South = 2, West = 3 };
 
-// One cell of the world. `form` packs the shape (bits 0..3), the facing (4..5), the flip — upside
-// down (6) and the toggle — a door open, a lamp off (7).
+// One cell of the world: what it is made of, its shape, how it stands and its paint.
 struct Cell {
     Kind kind = Kinds::AIR;
-    uint8_t form = 0;
+    uint8_t shapeId = 0; // its shape (Shape)
+    // How it stands: the facing (bits 0..1), the flip — upside down (2), the toggle — a door
+    // open, a lamp off (3) — and whether it lies on the wall behind it (4).
+    uint8_t stance = 0;
     uint8_t paint = 0;
     // The light of the cell, computed and never saved or sent: how much of the sky reaches it
     // and how much of the lamps around, 0..15 each.
     uint8_t sky : 4 = 0;
     uint8_t lamp : 4 = 0;
 
+    static constexpr uint8_t FLIPPED = 4, TOGGLED = 8, ENGAGED = 16;
+
     Shape shape() const {
-        return static_cast<Shape>(form & 15);
+        return static_cast<Shape>(shapeId);
     }
     Facing facing() const {
-        return static_cast<Facing>((form >> 4) & 3);
+        return static_cast<Facing>(stance & 3);
     }
     bool flipped() const {
-        return (form >> 6) & 1;
+        return (stance & FLIPPED) != 0;
     }
     bool toggled() const {
-        return (form >> 7) & 1;
+        return (stance & TOGGLED) != 0;
+    }
+    bool engaged() const {
+        return (stance & ENGAGED) != 0;
     }
     bool isAir() const {
         return kind == Kinds::AIR;
     }
-    static uint8_t makeForm(Shape shape, Facing facing, bool flipped = false, bool toggled = false) {
-        return static_cast<uint8_t>(static_cast<uint8_t>(shape) | (static_cast<uint8_t>(facing) << 4) |
-                                    (flipped ? 64 : 0) | (toggled ? 128 : 0));
+    void set(Shape shape, Facing facing, bool flipped = false, bool toggled = false) {
+        shapeId = static_cast<uint8_t>(shape);
+        stance = static_cast<uint8_t>(static_cast<uint8_t>(facing) | (flipped ? FLIPPED : 0) | (toggled ? TOGGLED : 0));
+    }
+    void toggle() {
+        stance ^= TOGGLED;
+    }
+    void engage(bool on) {
+        stance = static_cast<uint8_t>(on ? stance | ENGAGED : stance & ~ENGAGED);
     }
     bool sameContent(const Cell &other) const {
-        return kind == other.kind && form == other.form && paint == other.paint;
+        return kind == other.kind && shapeId == other.shapeId && stance == other.stance && paint == other.paint;
     }
 };
 
@@ -63,9 +76,9 @@ struct CellEdit {
 // chunks whose light did change are meshed again.
 class VoxelWorld final {
 public:
-    static constexpr int SIZE_X = 224;
+    static constexpr int SIZE_X = 352;
     static constexpr int SIZE_Y = 80;
-    static constexpr int SIZE_Z = 224;
+    static constexpr int SIZE_Z = 352;
     static constexpr int CHUNK = 16;
     static constexpr int CHUNKS_X = SIZE_X / CHUNK;
     static constexpr int CHUNKS_Y = (SIZE_Y + CHUNK - 1) / CHUNK;
@@ -74,6 +87,15 @@ public:
     static constexpr uint8_t SKY_FULL = LIGHT_FULL;
 
     VoxelWorld();
+
+    // Which world this is and how many times its cells changed: what was worked out from the
+    // cells of a world (World/Figures.hpp) holds while both stay the same.
+    uint32_t id() const {
+        return m_id;
+    }
+    uint32_t revision() const {
+        return m_revision;
+    }
 
     static bool inside(int x, int y, int z) {
         return x >= 0 && y >= 0 && z >= 0 && x < SIZE_X && y < SIZE_Y && z < SIZE_Z;
@@ -93,7 +115,10 @@ public:
 
     // Generation writes cells without edits or light: lightAll follows it.
     void setGenerated(int x, int y, int z, const Cell &cell) {
-        if (inside(x, y, z)) { m_cells[index(x, y, z)] = cell; }
+        if (inside(x, y, z)) {
+            m_cells[index(x, y, z)] = cell;
+            m_revision++;
+        }
     }
     // An edit of a player (or of the network): kept for the save; the chunks around are meshed
     // again at once and the light around follows with updateLight. false — nothing changed.
@@ -151,10 +176,14 @@ private:
         return (static_cast<int64_t>(y) << 32) | (static_cast<int64_t>(z) << 16) | static_cast<int64_t>(x);
     }
     void markDirtyAround(int x, int y, int z, bool urgent);
+    void markDirtyFigure(int x, int y, int z); // the pile through a cell
+    void markUrgentBox(int x0, int y0, int z0, int x1, int y1, int z1);
     void markDirtyBox(int x0, int y0, int z0, int x1, int y1, int z1);
     void skyRegion(int x0, int y0, int z0, int x1, int y1, int z1);
     void lampRegion(int x0, int y0, int z0, int x1, int y1, int z1);
 
+    uint32_t m_id = 0;
+    uint32_t m_revision = 0;
     std::vector<Cell> m_cells;
     std::vector<uint8_t> m_dirty; // per chunk: 0 — meshed, 1 — to mesh, 2 — to mesh at once
     std::vector<int> m_urgent;

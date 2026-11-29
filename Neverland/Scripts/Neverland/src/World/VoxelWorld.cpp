@@ -1,11 +1,14 @@
 #include "World/VoxelWorld.hpp"
 
+#include "World/Figures.hpp"
+
 #include <algorithm>
 #include <deque>
 
 namespace nl {
 
 namespace {
+    uint32_t worlds = 0; // the worlds made so far: each has its number
     // How far an edit can change the light: a level a cell from the brightest.
     constexpr int REACH = VoxelWorld::LIGHT_FULL;
 
@@ -22,29 +25,16 @@ namespace {
 } // namespace
 
 VoxelWorld::VoxelWorld()
-    : m_cells(static_cast<size_t>(SIZE_X) * SIZE_Y * SIZE_Z)
+    : m_id(++worlds)
+    , m_cells(static_cast<size_t>(SIZE_X) * SIZE_Y * SIZE_Z)
     , m_dirty(static_cast<size_t>(CHUNKS_X) * CHUNKS_Y * CHUNKS_Z, 1) {}
 
 bool VoxelWorld::isSkyClear(const Cell &cell) {
     if (cell.isAir()) { return true; }
     const BlockInfo &info = Blocks::info(cell.kind);
-    switch (cell.shape()) {
-        case Shape::Cube: return info.pass == Pass::Glass;
-        // A roof, a floor and a wall keep the sky out of a house; thin things do not.
-        case Shape::Slab:
-        case Shape::Stair:
-        case Shape::Slope:
-        case Shape::Corner:
-        case Shape::Panel: return info.pass == Pass::Glass;
-        case Shape::Post:
-        case Shape::Fence:
-        case Shape::Carpet:
-        case Shape::Beam:
-        case Shape::Cross: return true;
-        case Shape::Model: return info.clear;
-        case Shape::Count: break;
-    }
-    return true;
+    if (cell.shape() == Shape::Model) { return info.clear; }
+    // A roof, a floor and a wall keep the sky out of a house; thin things do not (ShapeInfo::clear).
+    return Blocks::shape(cell.shape()).clear || info.pass == Pass::Glass;
 }
 
 bool VoxelWorld::isSolid(const Cell &cell) {
@@ -54,9 +44,7 @@ bool VoxelWorld::isSolid(const Cell &cell) {
     switch (cell.shape()) {
         case Shape::Cross:
         case Shape::Carpet: return false;
-        case Shape::Model:
-            if ((cell.kind == Kinds::DOOR_LOW || cell.kind == Kinds::DOOR_HIGH) && cell.toggled()) { return false; }
-            return true;
+        case Shape::Model: return !(info.opening != Opening::None && cell.toggled()); // an open door lets one through
         default: return true;
     }
 }
@@ -73,11 +61,26 @@ bool VoxelWorld::edit(int x, int y, int z, const Cell &cell) {
     Cell &target = m_cells[index(x, y, z)];
     if (target.sameContent(cell)) { return false; }
     const Cell before = target;
+    // A piece of a figure of many cells: a cell more or less changes every piece of its group —
+    // of the group it leaves and of the one it joins (World/Figures.hpp). Their boxes are meshed
+    // again at once, with the cells around them that look at them: the rings over and under a
+    // ring of round stairs.
+    glm::ivec3 lo(0), hi(0);
+    const auto markGroup = [&] {
+        if (figureBoxAt(*this, x, y, z, lo, hi)) { markUrgentBox(lo.x - 2, lo.y - 1, lo.z - 2, hi.x + 2, hi.y + 1, hi.z + 2); }
+    };
+    markGroup();
     target.kind = cell.kind;
-    target.form = cell.form;
+    target.shapeId = cell.shapeId;
+    target.stance = cell.stance;
     target.paint = cell.paint;
+    m_revision++;
     m_edits[key(x, y, z)] = {m_editOrder++, target};
     markDirtyAround(x, y, z, true);
+    markGroup();
+    // What tapers over its pile — an obelisk — changes up and down the pile.
+    const auto piled = [](const Cell &c) { return !c.isAir() && Blocks::shape(c.shape()).spans && Blocks::shape(c.shape()).figure == FigureKind::None; };
+    if (piled(before) || piled(target)) { markDirtyFigure(x, y, z); }
     // The light follows only an edit that changes what the light meets: a cell painted, a chair
     // put on the floor or a door opened leave it as it is.
     const bool sky = opacityOf(before) != opacityOf(target);
@@ -125,10 +128,12 @@ void VoxelWorld::restore(const std::vector<CellEdit> &edits) {
         if (!inside(e.x, e.y, e.z)) { continue; }
         Cell &target = m_cells[index(e.x, e.y, e.z)];
         target.kind = e.cell.kind;
-        target.form = e.cell.form;
+        target.shapeId = e.cell.shapeId;
+        target.stance = e.cell.stance;
         target.paint = e.cell.paint;
         m_edits[key(e.x, e.y, e.z)] = {m_editOrder++, target};
     }
+    m_revision++;
     markAllDirty();
 }
 
@@ -146,6 +151,24 @@ void VoxelWorld::markDirtyAround(int x, int y, int z, bool urgent) {
                     m_urgent.push_back(chunk);
                 } else if (m_dirty[chunk] == 0) {
                     m_dirty[chunk] = 1;
+                }
+            }
+        }
+    }
+}
+
+void VoxelWorld::markDirtyFigure(int x, int y, int z) {
+    markUrgentBox(x, y - FIGURE_ROWS, z, x, y + FIGURE_ROWS, z);
+}
+
+void VoxelWorld::markUrgentBox(int x0, int y0, int z0, int x1, int y1, int z1) {
+    for (int cy = std::max(0, y0) / CHUNK; cy <= std::min(SIZE_Y - 1, y1) / CHUNK; cy++) {
+        for (int cz = std::max(0, z0) / CHUNK; cz <= std::min(SIZE_Z - 1, z1) / CHUNK; cz++) {
+            for (int cx = std::max(0, x0) / CHUNK; cx <= std::min(SIZE_X - 1, x1) / CHUNK; cx++) {
+                const int chunk = chunkIndex(cx, cy, cz);
+                if (m_dirty[static_cast<size_t>(chunk)] != 2) {
+                    m_dirty[static_cast<size_t>(chunk)] = 2;
+                    m_urgent.push_back(chunk);
                 }
             }
         }

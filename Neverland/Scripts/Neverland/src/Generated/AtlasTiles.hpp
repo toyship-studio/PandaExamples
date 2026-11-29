@@ -57,7 +57,6 @@ enum Tile : uint8_t {
     BRASS = 43,
     LAMP_GLOW = 44,
     FIRE = 45,
-    BOOKS = 46,
     DOOR = 47,
     PAINTING = 48,
     CLOUD = 49,

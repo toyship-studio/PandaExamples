@@ -1,0 +1,2679 @@
+{
+    "entities": [
+        {
+            "id": 1784544781,
+            "relationshipComponent": {
+                "parent": 0,
+                "children": [
+                    3621418794
+                ]
+            },
+            "tagComponent": {
+                "tag": "Camera"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.0,
+                    "y": 4.6,
+                    "z": 10.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                }
+            },
+            "cameraComponent": {
+                "isMain": true,
+                "camera": {
+                    "projectionType": 1,
+                    "fieldOfView": 70.0,
+                    "orthoSize": 15.0,
+                    "zNear": 0.1,
+                    "zFar": 1000.0
+                }
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "MainMenu",
+                        "scriptFields": [
+                            {
+                                "name": "level1",
+                                "fieldId": 731254554,
+                                "type": 5,
+                                "value": 350255550
+                            },
+                            {
+                                "name": "level2",
+                                "fieldId": 714476935,
+                                "type": 5,
+                                "value": 621306659
+                            },
+                            {
+                                "name": "level3",
+                                "fieldId": 697699316,
+                                "type": 5,
+                                "value": 2206165143
+                            },
+                            {
+                                "name": "titleFont",
+                                "fieldId": 2889781454,
+                                "type": 6,
+                                "value": 3579168911
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 3621418794,
+            "relationshipComponent": {
+                "parent": 1784544781,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Sky"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.0,
+                    "y": 5.0,
+                    "z": -60.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 56.0,
+                    "y": 22.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 0.44,
+                    "y": 0.46,
+                    "z": 0.68,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 318139221
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 811776866,
+            "relationshipComponent": {
+                "parent": 0,
+                "children": [
+                    89336913,
+                    2604120562,
+                    3962603876,
+                    1966725342,
+                    37677128,
+                    2457990617,
+                    3850814799,
+                    3666120685,
+                    2911092603,
+                    881520321,
+                    1133370967,
+                    3723054068,
+                    2867755874,
+                    870787800,
+                    1155537486,
+                    3562997727,
+                    2740467529,
+                    4054441006,
+                    2259610808,
+                    531086594,
+                    1755352468,
+                    4140046391,
+                    2177050785,
+                    415922459,
+                    1595830646,
+                    3483462887
+                ]
+            },
+            "tagComponent": {
+                "tag": "Background"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 89336913,
+            "relationshipComponent": {
+                "parent": 811776866,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Wood"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -55.0,
+                    "y": 9.1,
+                    "z": -10.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 40.0,
+                    "y": 22.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 0.6,
+                    "y": 0.63,
+                    "z": 0.84,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 1105917943
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Parallax",
+                        "scriptFields": [
+                            {
+                                "name": "target",
+                                "fieldId": 371244833,
+                                "type": 2,
+                                "value": 1784544781
+                            },
+                            {
+                                "name": "speed",
+                                "fieldId": 103398867,
+                                "type": 1,
+                                "value": 0.2
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 2604120562,
+            "relationshipComponent": {
+                "parent": 811776866,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Wood"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -15.200000000000003,
+                    "y": 9.1,
+                    "z": -10.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 40.0,
+                    "y": 22.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 0.6,
+                    "y": 0.63,
+                    "z": 0.84,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 1105917943
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Parallax",
+                        "scriptFields": [
+                            {
+                                "name": "target",
+                                "fieldId": 371244833,
+                                "type": 2,
+                                "value": 1784544781
+                            },
+                            {
+                                "name": "speed",
+                                "fieldId": 103398867,
+                                "type": 1,
+                                "value": 0.2
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 3962603876,
+            "relationshipComponent": {
+                "parent": 811776866,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Wood"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 24.599999999999994,
+                    "y": 9.1,
+                    "z": -10.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 40.0,
+                    "y": 22.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 0.6,
+                    "y": 0.63,
+                    "z": 0.84,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 1105917943
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Parallax",
+                        "scriptFields": [
+                            {
+                                "name": "target",
+                                "fieldId": 371244833,
+                                "type": 2,
+                                "value": 1784544781
+                            },
+                            {
+                                "name": "speed",
+                                "fieldId": 103398867,
+                                "type": 1,
+                                "value": 0.2
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 1966725342,
+            "relationshipComponent": {
+                "parent": 811776866,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Wood"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 64.39999999999999,
+                    "y": 9.1,
+                    "z": -10.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 40.0,
+                    "y": 22.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 0.6,
+                    "y": 0.63,
+                    "z": 0.84,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 1105917943
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Parallax",
+                        "scriptFields": [
+                            {
+                                "name": "target",
+                                "fieldId": 371244833,
+                                "type": 2,
+                                "value": 1784544781
+                            },
+                            {
+                                "name": "speed",
+                                "fieldId": 103398867,
+                                "type": 1,
+                                "value": 0.2
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 37677128,
+            "relationshipComponent": {
+                "parent": 811776866,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Wood"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -55.0,
+                    "y": 8.6,
+                    "z": -15.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 40.0,
+                    "y": 22.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 0.6,
+                    "y": 0.63,
+                    "z": 0.84,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 3212275408
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Parallax",
+                        "scriptFields": [
+                            {
+                                "name": "target",
+                                "fieldId": 371244833,
+                                "type": 2,
+                                "value": 1784544781
+                            },
+                            {
+                                "name": "speed",
+                                "fieldId": 103398867,
+                                "type": 1,
+                                "value": 0.5
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 2457990617,
+            "relationshipComponent": {
+                "parent": 811776866,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Wood"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -15.200000000000003,
+                    "y": 8.6,
+                    "z": -15.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 40.0,
+                    "y": 22.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 0.6,
+                    "y": 0.63,
+                    "z": 0.84,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 3212275408
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Parallax",
+                        "scriptFields": [
+                            {
+                                "name": "target",
+                                "fieldId": 371244833,
+                                "type": 2,
+                                "value": 1784544781
+                            },
+                            {
+                                "name": "speed",
+                                "fieldId": 103398867,
+                                "type": 1,
+                                "value": 0.5
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 3850814799,
+            "relationshipComponent": {
+                "parent": 811776866,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Wood"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 24.599999999999994,
+                    "y": 8.6,
+                    "z": -15.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 40.0,
+                    "y": 22.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 0.6,
+                    "y": 0.63,
+                    "z": 0.84,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 3212275408
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Parallax",
+                        "scriptFields": [
+                            {
+                                "name": "target",
+                                "fieldId": 371244833,
+                                "type": 2,
+                                "value": 1784544781
+                            },
+                            {
+                                "name": "speed",
+                                "fieldId": 103398867,
+                                "type": 1,
+                                "value": 0.5
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 3666120685,
+            "relationshipComponent": {
+                "parent": 811776866,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Wood"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 64.39999999999999,
+                    "y": 8.6,
+                    "z": -15.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 40.0,
+                    "y": 22.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 0.6,
+                    "y": 0.63,
+                    "z": 0.84,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 3212275408
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Parallax",
+                        "scriptFields": [
+                            {
+                                "name": "target",
+                                "fieldId": 371244833,
+                                "type": 2,
+                                "value": 1784544781
+                            },
+                            {
+                                "name": "speed",
+                                "fieldId": 103398867,
+                                "type": 1,
+                                "value": 0.5
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 2911092603,
+            "relationshipComponent": {
+                "parent": 811776866,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Wood"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -55.0,
+                    "y": 7.3,
+                    "z": -17.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 40.0,
+                    "y": 22.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 0.6,
+                    "y": 0.63,
+                    "z": 0.84,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 2291613865
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Parallax",
+                        "scriptFields": [
+                            {
+                                "name": "target",
+                                "fieldId": 371244833,
+                                "type": 2,
+                                "value": 1784544781
+                            },
+                            {
+                                "name": "speed",
+                                "fieldId": 103398867,
+                                "type": 1,
+                                "value": 0.6
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 881520321,
+            "relationshipComponent": {
+                "parent": 811776866,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Wood"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -15.200000000000003,
+                    "y": 7.3,
+                    "z": -17.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 40.0,
+                    "y": 22.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 0.6,
+                    "y": 0.63,
+                    "z": 0.84,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 2291613865
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Parallax",
+                        "scriptFields": [
+                            {
+                                "name": "target",
+                                "fieldId": 371244833,
+                                "type": 2,
+                                "value": 1784544781
+                            },
+                            {
+                                "name": "speed",
+                                "fieldId": 103398867,
+                                "type": 1,
+                                "value": 0.6
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 1133370967,
+            "relationshipComponent": {
+                "parent": 811776866,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Wood"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 24.599999999999994,
+                    "y": 7.3,
+                    "z": -17.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 40.0,
+                    "y": 22.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 0.6,
+                    "y": 0.63,
+                    "z": 0.84,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 2291613865
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Parallax",
+                        "scriptFields": [
+                            {
+                                "name": "target",
+                                "fieldId": 371244833,
+                                "type": 2,
+                                "value": 1784544781
+                            },
+                            {
+                                "name": "speed",
+                                "fieldId": 103398867,
+                                "type": 1,
+                                "value": 0.6
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 3723054068,
+            "relationshipComponent": {
+                "parent": 811776866,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Wood"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 64.39999999999999,
+                    "y": 7.3,
+                    "z": -17.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 40.0,
+                    "y": 22.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 0.6,
+                    "y": 0.63,
+                    "z": 0.84,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 2291613865
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Parallax",
+                        "scriptFields": [
+                            {
+                                "name": "target",
+                                "fieldId": 371244833,
+                                "type": 2,
+                                "value": 1784544781
+                            },
+                            {
+                                "name": "speed",
+                                "fieldId": 103398867,
+                                "type": 1,
+                                "value": 0.6
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 2867755874,
+            "relationshipComponent": {
+                "parent": 811776866,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Wood"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -55.0,
+                    "y": 6.2,
+                    "z": -20.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 40.0,
+                    "y": 22.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 0.6,
+                    "y": 0.63,
+                    "z": 0.84,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 3187942518
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Parallax",
+                        "scriptFields": [
+                            {
+                                "name": "target",
+                                "fieldId": 371244833,
+                                "type": 2,
+                                "value": 1784544781
+                            },
+                            {
+                                "name": "speed",
+                                "fieldId": 103398867,
+                                "type": 1,
+                                "value": 0.7
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 870787800,
+            "relationshipComponent": {
+                "parent": 811776866,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Wood"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -15.200000000000003,
+                    "y": 6.2,
+                    "z": -20.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 40.0,
+                    "y": 22.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 0.6,
+                    "y": 0.63,
+                    "z": 0.84,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 3187942518
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Parallax",
+                        "scriptFields": [
+                            {
+                                "name": "target",
+                                "fieldId": 371244833,
+                                "type": 2,
+                                "value": 1784544781
+                            },
+                            {
+                                "name": "speed",
+                                "fieldId": 103398867,
+                                "type": 1,
+                                "value": 0.7
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 1155537486,
+            "relationshipComponent": {
+                "parent": 811776866,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Wood"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 24.599999999999994,
+                    "y": 6.2,
+                    "z": -20.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 40.0,
+                    "y": 22.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 0.6,
+                    "y": 0.63,
+                    "z": 0.84,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 3187942518
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Parallax",
+                        "scriptFields": [
+                            {
+                                "name": "target",
+                                "fieldId": 371244833,
+                                "type": 2,
+                                "value": 1784544781
+                            },
+                            {
+                                "name": "speed",
+                                "fieldId": 103398867,
+                                "type": 1,
+                                "value": 0.7
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 3562997727,
+            "relationshipComponent": {
+                "parent": 811776866,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Wood"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 64.39999999999999,
+                    "y": 6.2,
+                    "z": -20.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 40.0,
+                    "y": 22.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 0.6,
+                    "y": 0.63,
+                    "z": 0.84,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 3187942518
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Parallax",
+                        "scriptFields": [
+                            {
+                                "name": "target",
+                                "fieldId": 371244833,
+                                "type": 2,
+                                "value": 1784544781
+                            },
+                            {
+                                "name": "speed",
+                                "fieldId": 103398867,
+                                "type": 1,
+                                "value": 0.7
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 2740467529,
+            "relationshipComponent": {
+                "parent": 811776866,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Wood"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -55.0,
+                    "y": 3.0,
+                    "z": -30.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 40.0,
+                    "y": 12.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 0.6,
+                    "y": 0.63,
+                    "z": 0.84,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 2189796142
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Parallax",
+                        "scriptFields": [
+                            {
+                                "name": "target",
+                                "fieldId": 371244833,
+                                "type": 2,
+                                "value": 1784544781
+                            },
+                            {
+                                "name": "speed",
+                                "fieldId": 103398867,
+                                "type": 1,
+                                "value": 0.8
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 4054441006,
+            "relationshipComponent": {
+                "parent": 811776866,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Wood"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -15.200000000000003,
+                    "y": 3.0,
+                    "z": -30.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 40.0,
+                    "y": 12.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 0.6,
+                    "y": 0.63,
+                    "z": 0.84,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 2189796142
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Parallax",
+                        "scriptFields": [
+                            {
+                                "name": "target",
+                                "fieldId": 371244833,
+                                "type": 2,
+                                "value": 1784544781
+                            },
+                            {
+                                "name": "speed",
+                                "fieldId": 103398867,
+                                "type": 1,
+                                "value": 0.8
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 2259610808,
+            "relationshipComponent": {
+                "parent": 811776866,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Wood"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 24.599999999999994,
+                    "y": 3.0,
+                    "z": -30.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 40.0,
+                    "y": 12.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 0.6,
+                    "y": 0.63,
+                    "z": 0.84,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 2189796142
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Parallax",
+                        "scriptFields": [
+                            {
+                                "name": "target",
+                                "fieldId": 371244833,
+                                "type": 2,
+                                "value": 1784544781
+                            },
+                            {
+                                "name": "speed",
+                                "fieldId": 103398867,
+                                "type": 1,
+                                "value": 0.8
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 531086594,
+            "relationshipComponent": {
+                "parent": 811776866,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Wood"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 64.39999999999999,
+                    "y": 3.0,
+                    "z": -30.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 40.0,
+                    "y": 12.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 0.6,
+                    "y": 0.63,
+                    "z": 0.84,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 2189796142
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Parallax",
+                        "scriptFields": [
+                            {
+                                "name": "target",
+                                "fieldId": 371244833,
+                                "type": 2,
+                                "value": 1784544781
+                            },
+                            {
+                                "name": "speed",
+                                "fieldId": 103398867,
+                                "type": 1,
+                                "value": 0.8
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 1755352468,
+            "relationshipComponent": {
+                "parent": 811776866,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Wood"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -55.0,
+                    "y": 3.0,
+                    "z": -40.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 40.0,
+                    "y": 19.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 0.6,
+                    "y": 0.63,
+                    "z": 0.84,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 2986125734
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Parallax",
+                        "scriptFields": [
+                            {
+                                "name": "target",
+                                "fieldId": 371244833,
+                                "type": 2,
+                                "value": 1784544781
+                            },
+                            {
+                                "name": "speed",
+                                "fieldId": 103398867,
+                                "type": 1,
+                                "value": 0.9
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 4140046391,
+            "relationshipComponent": {
+                "parent": 811776866,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Wood"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -15.200000000000003,
+                    "y": 3.0,
+                    "z": -40.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 40.0,
+                    "y": 19.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 0.6,
+                    "y": 0.63,
+                    "z": 0.84,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 2986125734
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Parallax",
+                        "scriptFields": [
+                            {
+                                "name": "target",
+                                "fieldId": 371244833,
+                                "type": 2,
+                                "value": 1784544781
+                            },
+                            {
+                                "name": "speed",
+                                "fieldId": 103398867,
+                                "type": 1,
+                                "value": 0.9
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 2177050785,
+            "relationshipComponent": {
+                "parent": 811776866,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Wood"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 24.599999999999994,
+                    "y": 3.0,
+                    "z": -40.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 40.0,
+                    "y": 19.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 0.6,
+                    "y": 0.63,
+                    "z": 0.84,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 2986125734
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Parallax",
+                        "scriptFields": [
+                            {
+                                "name": "target",
+                                "fieldId": 371244833,
+                                "type": 2,
+                                "value": 1784544781
+                            },
+                            {
+                                "name": "speed",
+                                "fieldId": 103398867,
+                                "type": 1,
+                                "value": 0.9
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 415922459,
+            "relationshipComponent": {
+                "parent": 811776866,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Wood"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 64.39999999999999,
+                    "y": 3.0,
+                    "z": -40.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 40.0,
+                    "y": 19.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 0.6,
+                    "y": 0.63,
+                    "z": 0.84,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 2986125734
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Parallax",
+                        "scriptFields": [
+                            {
+                                "name": "target",
+                                "fieldId": 371244833,
+                                "type": 2,
+                                "value": 1784544781
+                            },
+                            {
+                                "name": "speed",
+                                "fieldId": 103398867,
+                                "type": 1,
+                                "value": 0.9
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 1595830646,
+            "relationshipComponent": {
+                "parent": 811776866,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Floor"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.0,
+                    "y": -7.2,
+                    "z": -15.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 280.0,
+                    "y": 10.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 0.07,
+                    "y": 0.15,
+                    "z": 0.1,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 0
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Parallax",
+                        "scriptFields": [
+                            {
+                                "name": "target",
+                                "fieldId": 371244833,
+                                "type": 2,
+                                "value": 1784544781
+                            },
+                            {
+                                "name": "speed",
+                                "fieldId": 103398867,
+                                "type": 1,
+                                "value": 0.5
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 3483462887,
+            "relationshipComponent": {
+                "parent": 811776866,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Floor"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.0,
+                    "y": -6.1,
+                    "z": -9.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 280.0,
+                    "y": 10.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 0.09,
+                    "y": 0.22,
+                    "z": 0.13,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 0
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Parallax",
+                        "scriptFields": [
+                            {
+                                "name": "target",
+                                "fieldId": 371244833,
+                                "type": 2,
+                                "value": 1784544781
+                            },
+                            {
+                                "name": "speed",
+                                "fieldId": 103398867,
+                                "type": 1,
+                                "value": 0.2
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 4280332538,
+            "relationshipComponent": {
+                "parent": 0,
+                "children": [
+                    141710182
+                ]
+            },
+            "tagComponent": {
+                "tag": "Platforms"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 141710182,
+            "relationshipComponent": {
+                "parent": 4280332538,
+                "children": [
+                    1047100705,
+                    2808097947,
+                    3496418317,
+                    1308854702,
+                    956610872,
+                    2685266050,
+                    3607812116,
+                    1203094917,
+                    817034515,
+                    103799664,
+                    1898507238,
+                    3894524508,
+                    2670103242
+                ]
+            },
+            "tagComponent": {
+                "tag": "Ground"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.0,
+                    "y": -0.8,
+                    "z": 0.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 60.0,
+                    "y": 1.6,
+                    "z": 1.0
+                }
+            },
+            "rigidbody2dComponent": {
+                "type": 0,
+                "fixedRotation": true
+            },
+            "boxCollider2dComponent": {
+                "isSensor": false,
+                "offset": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "size": {
+                    "x": 0.5,
+                    "y": 0.5
+                },
+                "density": 1.0,
+                "friction": 0.5,
+                "restitution": 0.0
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 1047100705,
+            "relationshipComponent": {
+                "parent": 141710182,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Turf"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -0.46153846153846156,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 0.08076923076923077,
+                    "y": 1.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 940174903
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 2808097947,
+            "relationshipComponent": {
+                "parent": 141710182,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Turf"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -0.3846153846153846,
+                    "y": 0.0,
+                    "z": 0.01
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 0.08076923076923077,
+                    "y": 1.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 940174903
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 3496418317,
+            "relationshipComponent": {
+                "parent": 141710182,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Turf"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -0.3076923076923077,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 0.08076923076923077,
+                    "y": 1.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 940174903
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 1308854702,
+            "relationshipComponent": {
+                "parent": 141710182,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Turf"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -0.23076923076923078,
+                    "y": 0.0,
+                    "z": 0.01
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 0.08076923076923077,
+                    "y": 1.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 940174903
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 956610872,
+            "relationshipComponent": {
+                "parent": 141710182,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Turf"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -0.15384615384615385,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 0.08076923076923077,
+                    "y": 1.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 940174903
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 2685266050,
+            "relationshipComponent": {
+                "parent": 141710182,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Turf"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": -0.07692307692307693,
+                    "y": 0.0,
+                    "z": 0.01
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 0.08076923076923077,
+                    "y": 1.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 940174903
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 3607812116,
+            "relationshipComponent": {
+                "parent": 141710182,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Turf"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 0.08076923076923077,
+                    "y": 1.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 940174903
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 1203094917,
+            "relationshipComponent": {
+                "parent": 141710182,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Turf"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.07692307692307687,
+                    "y": 0.0,
+                    "z": 0.01
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 0.08076923076923077,
+                    "y": 1.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 940174903
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 817034515,
+            "relationshipComponent": {
+                "parent": 141710182,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Turf"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.15384615384615385,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 0.08076923076923077,
+                    "y": 1.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 940174903
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 103799664,
+            "relationshipComponent": {
+                "parent": 141710182,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Turf"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.23076923076923073,
+                    "y": 0.0,
+                    "z": 0.01
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 0.08076923076923077,
+                    "y": 1.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 940174903
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 1898507238,
+            "relationshipComponent": {
+                "parent": 141710182,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Turf"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.3076923076923077,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 0.08076923076923077,
+                    "y": 1.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 940174903
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 3894524508,
+            "relationshipComponent": {
+                "parent": 141710182,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Turf"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.3846153846153846,
+                    "y": 0.0,
+                    "z": 0.01
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 0.08076923076923077,
+                    "y": 1.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 940174903
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 2670103242,
+            "relationshipComponent": {
+                "parent": 141710182,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Turf"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.46153846153846156,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 0.08076923076923077,
+                    "y": 1.0,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0,
+                    "w": 1.0
+                },
+                "cols": 1,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 940174903
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 17379450,
+            "relationshipComponent": {
+                "parent": 0,
+                "children": [
+                    1688334982
+                ]
+            },
+            "tagComponent": {
+                "tag": "Bonfire"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 5.6,
+                    "y": 1.5,
+                    "z": 0.25
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                }
+            },
+            "rigidbody2dComponent": {
+                "type": 0,
+                "fixedRotation": true
+            },
+            "boxCollider2dComponent": {
+                "isSensor": true,
+                "offset": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "size": {
+                    "x": 0.8,
+                    "y": 1.5
+                },
+                "density": 1.0,
+                "friction": 0.5,
+                "restitution": 0.0
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "Bonfire",
+                        "scriptFields": [
+                            {
+                                "name": "sprite",
+                                "fieldId": 1208190795,
+                                "type": 2,
+                                "value": 1688334982
+                            },
+                            {
+                                "name": "flames",
+                                "fieldId": 642864258,
+                                "type": 3,
+                                "value": 1000000003
+                            },
+                            {
+                                "name": "lit",
+                                "fieldId": 1738880559,
+                                "type": 0,
+                                "value": 1
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 1688334982,
+            "relationshipComponent": {
+                "parent": 17379450,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Sprite"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1.6,
+                    "y": 3.2,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0,
+                    "w": 1.0
+                },
+                "cols": 6,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 1000000003
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 2447868785,
+            "relationshipComponent": {
+                "parent": 0,
+                "children": [
+                    2326762410
+                ]
+            },
+            "tagComponent": {
+                "tag": "Knight"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 3.2,
+                    "y": 1.25,
+                    "z": 0.4
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                }
+            },
+            "scriptListComponent": {
+                "scripts": []
+            }
+        },
+        {
+            "id": 2326762410,
+            "relationshipComponent": {
+                "parent": 2447868785,
+                "children": []
+            },
+            "tagComponent": {
+                "tag": "Sprite"
+            },
+            "transformComponent": {
+                "position": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "scale": {
+                    "x": 7.0,
+                    "y": 2.5,
+                    "z": 1.0
+                }
+            },
+            "spriteRendererComponent": {
+                "color": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0,
+                    "w": 1.0
+                },
+                "cols": 3,
+                "rows": 1,
+                "index": 0,
+                "material": 0,
+                "texture": 78489094
+            },
+            "scriptListComponent": {
+                "scripts": [
+                    {
+                        "name": "SpriteLoop",
+                        "scriptFields": [
+                            {
+                                "name": "sheet",
+                                "fieldId": 2614929195,
+                                "type": 3,
+                                "value": 78489094
+                            },
+                            {
+                                "name": "frames",
+                                "fieldId": 3136363218,
+                                "type": 0,
+                                "value": 3
+                            },
+                            {
+                                "name": "frameTime",
+                                "fieldId": 2303667828,
+                                "type": 1,
+                                "value": 0.55
+                            }
+                        ]
+                    }
+                ]
+            }
+        }
+    ]
+}

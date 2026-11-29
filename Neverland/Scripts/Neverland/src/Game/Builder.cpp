@@ -1,6 +1,7 @@
 #include "Game/Builder.hpp"
 
 #include "Game/Player.hpp"
+#include "World/Figures.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -19,7 +20,13 @@ std::vector<Shape> Builder::shapesOf(Kind kind) {
     if (info.shape == Shape::Cross) { return {Shape::Cross}; }
     if (info.shape == Shape::Model) { return {Shape::Model}; }
     if (!info.material) { return {Shape::Cube}; }
-    return {Shape::Cube, Shape::Slab, Shape::Stair, Shape::Slope, Shape::Panel, Shape::Post, Shape::Beam, Shape::Fence, Shape::Carpet};
+    // The plain and the thin shapes, the roofs and what is round for every material; the rest of
+    // architecture for one it suits.
+    std::vector<Shape> out;
+    for (Shape shape : Blocks::shapes()) {
+        if (Blocks::shape(shape).every || info.ornate) { out.push_back(shape); }
+    }
+    return out;
 }
 
 Shape Builder::defaultShape(Kind kind) {
@@ -27,8 +34,9 @@ Shape Builder::defaultShape(Kind kind) {
 }
 
 Shape Builder::fitShape(Kind kind, Shape shape) {
+    // A shape the kind does not take gives way to the one it has by itself: a roof for roof tiles.
     const std::vector<Shape> allowed = shapesOf(kind);
-    return std::find(allowed.begin(), allowed.end(), shape) == allowed.end() ? allowed.front() : shape;
+    return std::find(allowed.begin(), allowed.end(), shape) == allowed.end() ? defaultShape(kind) : shape;
 }
 
 int Builder::completeThings(VoxelWorld &world) {
@@ -58,8 +66,9 @@ int Builder::completeThings(VoxelWorld &world) {
 }
 
 bool Builder::usable(const Cell &cell) {
-    if (cell.kind == Kinds::DOOR_LOW || cell.kind == Kinds::DOOR_HIGH) { return true; }
-    return cell.shape() == Shape::Model && Blocks::info(cell.kind).glow > 0;
+    if (cell.shape() != Shape::Model) { return false; }
+    const BlockInfo &info = Blocks::info(cell.kind);
+    return info.opening != Opening::None || info.glow > 0; // what opens, and what is lit and put out
 }
 
 void Builder::partners(glm::ivec3 cell, const Cell &content, std::vector<glm::ivec3> &out) const {
@@ -80,7 +89,6 @@ void Builder::partners(glm::ivec3 cell, const Cell &content, std::vector<glm::iv
 
 bool Builder::placement(const RayHit &hit, const Player &player, const Brush &brush, glm::ivec3 &cell, Cell &content) const {
     const Cell hitCell = m_world.get(hit.cell.x, hit.cell.y, hit.cell.z);
-    const BlockInfo &info = Blocks::info(brush.kind);
     const Shape shape = fitShape(brush.kind, brush.shape);
 
     // A slab onto the open side of a slab of its kind: the two make the full block.
@@ -89,7 +97,7 @@ bool Builder::placement(const RayHit &hit, const Player &player, const Brush &br
         cell = hit.cell;
         content = Cell();
         content.kind = brush.kind;
-        content.form = Cell::makeForm(Shape::Cube, Facing::North);
+        content.set(Shape::Cube, Facing::North);
         content.paint = hitCell.paint;
         return !(VoxelWorld::isSolid(content) && player.overlapsCell(cell.x, cell.y, cell.z));
     }
@@ -97,37 +105,95 @@ bool Builder::placement(const RayHit &hit, const Player &player, const Brush &br
     const bool replace = !hitCell.isAir() && Blocks::info(hitCell.kind).replaceable;
     cell = replace ? hit.cell : hit.cell + hit.normal;
     if (!VoxelWorld::inside(cell.x, cell.y, cell.z)) { return false; }
-    const Cell there = m_world.at(cell.x, cell.y, cell.z);
-    if (!there.isAir() && !Blocks::info(there.kind).replaceable) { return false; }
+    if (!givesWay(cell)) { return false; }
 
-    // The front of the block looks at the player; what hangs on a wall looks out of the wall.
+    // On the side of a block a torch is the torch of a wall, a chain runs out of the wall: a kind
+    // of its own.
+    const bool onSide = hit.normal.y == 0 && !replace;
+    const Kind kind = onSide && Blocks::info(brush.kind).onSide != 0 ? Blocks::info(brush.kind).onSide : brush.kind;
+    const BlockInfo &info = Blocks::info(kind);
+    // The front of the block looks at the player; what hangs on a wall — a painting, a pilaster —
+    // looks out of the wall.
+    const ShapeInfo &form = Blocks::shape(shape);
+    const Facing outOfSide = hit.normal.x > 0 ? Facing::East : hit.normal.x < 0 ? Facing::West : hit.normal.z > 0 ? Facing::South : Facing::North;
     Facing facing = facingFromYaw(player.yaw());
-    if (info.wall && hit.normal.y == 0 && !replace) {
-        facing = hit.normal.x > 0 ? Facing::East : hit.normal.x < 0 ? Facing::West : hit.normal.z > 0 ? Facing::South : Facing::North;
+    if ((info.wall || (info.material && form.onWall)) && onSide) { facing = outOfSide; }
+    // How a piece of a figure and what may lie on a wall stand:
+    //   - put against a piece of its own shape it goes on as that one stands — the next cell of
+    //     a row, of a pile;
+    //   - a piece of an arch or of a gable put on the side of a block goes on from that side:
+    //     its row runs out of it — an arch springs from the pier one taps. Put on a floor or
+    //     under a ceiling, its row lies across the look of the player;
+    //   - a half arch rises away from the player, or from the side it was put on;
+    //   - a pediment, a blind arch and a column put on the side of a wall lie on that wall: the
+    //     pediment over a window, a half column. A pediment does so too when a wall stands
+    //     right behind where it is put.
+    bool engaged = false;
+    if (info.material) {
+        const bool arched = form.figure == FigureKind::Arch || form.figure == FigureKind::Gable;
+        const bool onWall = onSide && Blocks::isBulk(hitCell.kind, hitCell.shape());
+        const auto wallBehind = [&] {
+            const glm::ivec3 behind = cell - facingVector(facing);
+            const Cell back = m_world.get(behind.x, behind.y, behind.z);
+            return Blocks::isBulk(back.kind, back.shape());
+        };
+        if (!replace && hitCell.shape() == shape && Blocks::info(hitCell.kind).material && (arched || form.engages || shape == Shape::Niche)) {
+            facing = hitCell.facing();
+            engaged = hitCell.engaged();
+        } else if (shape == Shape::ArchHalf) {
+            if (onSide) { facing = static_cast<Facing>((static_cast<int>(outOfSide) + 2) & 3); }
+        } else if (shape == Shape::ArchBlind) {
+            engaged = true;
+            if (onSide) { facing = outOfSide; }
+        } else if (arched && form.engages && (onWall || (!onSide && wallBehind()))) {
+            engaged = true;
+            if (onSide) { facing = outOfSide; }
+        } else if (arched) {
+            if (onSide) { facing = hit.normal.x != 0 ? Facing::North : Facing::East; }
+        } else if (form.engages && onWall) {
+            engaged = true;
+            facing = outOfSide;
+        }
     }
     bool flip = false;
-    if (shape == Shape::Slab || shape == Shape::Stair || shape == Shape::Slope) {
+    if ((info.material && form.flips) || info.opening == Opening::Shutter) {
         // Against a ceiling, or on the upper half of a side: the shape hangs from above.
         const float fraction = hit.point.y - std::floor(hit.point.y);
         flip = hit.normal.y < 0 || (hit.normal.y == 0 && fraction > 0.5f);
+    } else if (info.hangs) {
+        flip = hit.normal.y < 0; // a lantern put against a ceiling hangs from it
     }
+    // A shutter put on the side of a wall begins open: it stands against that wall. On a floor
+    // or under a ceiling it lies shut — a hatch.
+    const bool open = info.opening == Opening::Shutter && onSide;
     content = Cell();
-    content.kind = brush.kind;
-    content.form = Cell::makeForm(shape, facing, flip);
+    content.kind = kind;
+    content.set(shape, facing, flip, open);
+    content.engage(engaged);
     content.paint = info.paintable ? brush.paint : 0;
 
     // A solid block is not placed into a player.
     if (VoxelWorld::isSolid(content) && player.overlapsCell(cell.x, cell.y, cell.z)) { return false; }
     // The other cells of a bed, a door or an arch must be free too.
-    for (Kind part : Blocks::parts(brush.kind)) {
-        if (part == brush.kind) { continue; }
+    for (Kind part : Blocks::parts(kind)) {
+        if (part == kind) { continue; }
         const glm::ivec3 other = cell + partOffset(part, facing);
         if (!VoxelWorld::inside(other.x, other.y, other.z)) { return false; }
-        const Cell there = m_world.at(other.x, other.y, other.z);
-        if (!there.isAir() && !Blocks::info(there.kind).replaceable) { return false; }
+        if (!givesWay(other)) { return false; }
         if (Blocks::info(part).solid && player.overlapsCell(other.x, other.y, other.z)) { return false; }
     }
     return true;
+}
+
+bool Builder::givesWay(glm::ivec3 cell) const {
+    const Cell there = m_world.get(cell.x, cell.y, cell.z);
+    if (there.isAir() || Blocks::info(there.kind).replaceable) { return true; }
+    // A piece of a figure so thin that nothing of it can be touched — the tip of a round wall in
+    // the corner of a cell: what is put there takes its place.
+    if (Blocks::shape(there.shape()).figure == FigureKind::None) { return false; }
+    std::vector<Box> boxes;
+    cellBoxesAt(m_world, cell.x, cell.y, cell.z, boxes);
+    return boxes.empty();
 }
 
 bool Builder::build(const RayHit &hit, const Player &player, const Brush &brush) {
@@ -136,8 +202,8 @@ bool Builder::build(const RayHit &hit, const Player &player, const Brush &brush)
     if (!placement(hit, player, brush, cell, content)) { return false; }
     Step step;
     step.push_back({cell, m_world.at(cell.x, cell.y, cell.z), content});
-    for (Kind part : Blocks::parts(brush.kind)) {
-        if (part == brush.kind) { continue; }
+    for (Kind part : Blocks::parts(content.kind)) {
+        if (part == content.kind) { continue; }
         const glm::ivec3 other = cell + partOffset(part, content.facing());
         Cell partCell = content;
         partCell.kind = part;
@@ -178,7 +244,7 @@ bool Builder::paint(const RayHit &hit, uint8_t paintIndex) {
 bool Builder::pick(const RayHit &hit, Brush &brush) const {
     const Cell target = m_world.get(hit.cell.x, hit.cell.y, hit.cell.z);
     if (target.isAir()) { return false; }
-    brush.kind = Blocks::parts(target.kind).front(); // any cell of a bed gives the bed
+    brush.kind = Blocks::held(target.kind); // any cell of a bed gives the bed, a torch on a wall the torch
     // A corner of the islands built before is a roof now: it turns by itself.
     brush.shape = target.shape() == Shape::Corner ? Shape::Slope : target.shape();
     brush.paint = target.paint;
@@ -195,7 +261,7 @@ bool Builder::use(const RayHit &hit) {
         if (!VoxelWorld::inside(c.x, c.y, c.z)) { continue; }
         Cell after = m_world.at(c.x, c.y, c.z);
         if (after.isAir()) { continue; }
-        after.form ^= 128;
+        after.toggle();
         step.push_back({c, m_world.at(c.x, c.y, c.z), after});
     }
     return apply(std::move(step));
@@ -239,16 +305,26 @@ bool Builder::buildArea(glm::ivec3 a, glm::ivec3 b, const Player &player, const 
     const Facing facing = facingFromYaw(player.yaw());
     Cell content;
     content.kind = brush.kind;
-    content.form = Cell::makeForm(shape, facing);
+    content.set(shape, facing);
     content.paint = info.paintable ? brush.paint : 0;
     const bool solid = VoxelWorld::isSolid(content);
     Step step;
-    eachCell(a, b, [&](glm::ivec3 c) {
-        const Cell there = m_world.at(c.x, c.y, c.z);
-        if (!there.isAir() && !Blocks::info(there.kind).replaceable) { return; }
-        if (solid && player.overlapsCell(c.x, c.y, c.z)) { return; }
-        step.push_back({c, there, content});
-    });
+    const auto put = [&](glm::ivec3 c, const Cell &piece) {
+        if (!givesWay(c) || (solid && player.overlapsCell(c.x, c.y, c.z))) { return; }
+        step.push_back({c, m_world.at(c.x, c.y, c.z), piece});
+    };
+    if (info.material && Blocks::shape(shape).figure != FigureKind::None) {
+        // A figure of many cells: the one that fits the box — an arch across it, a dome as wide
+        // and as high as it —, not a box of its pieces.
+        std::vector<CellEdit> cells;
+        figureCells(content, glm::min(a, b), glm::max(a, b), facing, cells);
+        for (const CellEdit &edit : cells) {
+            const glm::ivec3 c(edit.x, edit.y, edit.z);
+            if (VoxelWorld::inside(c.x, c.y, c.z)) { put(c, edit.cell); }
+        }
+        return apply(std::move(step));
+    }
+    eachCell(a, b, [&](glm::ivec3 c) { put(c, content); });
     return apply(std::move(step));
 }
 

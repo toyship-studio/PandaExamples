@@ -15,6 +15,7 @@ struct MoveIntent {
     bool jump = false;      // pressed this frame
     bool up = false;        // held: flying up
     bool down = false;      // held: flying down
+    bool hold = false;      // held: stays where it is on a ladder
     bool toggleFly = false; // pressed this frame
 };
 
@@ -22,6 +23,10 @@ struct MoveIntent {
 // cells, steps up half a cell by itself (a slab, a stair, a roof) — on a phone there is no
 // jumping up a staircase — and flies when asked; flying down onto the ground lands it. A player
 // who falls off the island is caught by a cloud and put back on the meadow.
+//
+// A ladder (BlockInfo::climb) is climbed the way players of block games know: with the feet in
+// its cell the body does not fall but slides down slowly; walked into what the ladder hangs on —
+// or with the jump held — it goes up; with `hold` it stays where it is.
 class Player final {
 public:
     static constexpr float WALK_SPEED = 4.2f; // meters a second at the pace of a walk
@@ -63,6 +68,10 @@ public:
     bool onGround() const {
         return m_onGround;
     }
+    // On a ladder, off the ground.
+    bool climbing() const {
+        return m_climbing;
+    }
     // Forward in the plane and the view direction.
     glm::vec3 forward() const;
     glm::vec3 viewDirection() const;
@@ -93,6 +102,7 @@ private:
     float m_pitch = 0.f; // radians, positive looks up
     bool m_flying = false;
     bool m_onGround = false;
+    bool m_climbing = false;
     bool m_fellOff = false;
     bool m_sitting = false;
     glm::vec3 m_standAt{0.f};

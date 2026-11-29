@@ -34,12 +34,14 @@ public:
     // The cell a placement at this hit would fill, and its content; false — nothing goes there.
     // How the block is turned is the rule every player of block games knows:
     //   - a stair and a roof rise away from the player: one walks up them the way one looks;
-    //   - a slab, a stair and a roof hang from above when put against a ceiling or on the upper
-    //     half of a side, and stand on the floor otherwise;
+    //   - a slab, a stair, a roof and a shutter hang from above when put against a ceiling or on
+    //     the upper half of a side, and stand on the floor otherwise; a lantern put against a
+    //     ceiling hangs from it;
     //   - a slab put onto a slab of its kind makes the full block;
     //   - furniture looks at the player; a door and a thin wall stand across the look;
-    //   - what hangs on a wall (a painting, a shelf, curtains) has its back on the side of the
-    //     block it was put on.
+    //   - what hangs on a wall (a painting, a shelf, a ladder, a vine) has its back on the side
+    //     of the block it was put on; a torch put there leans out of the wall, a chain runs out
+    //     of it, a shutter stands open against it.
     // Corners of stairs and roofs are not placed: they turn by themselves (World/Shapes.hpp).
     bool placement(const RayHit &hit, const Player &player, const Brush &brush, glm::ivec3 &cell, Cell &content) const;
     bool build(const RayHit &hit, const Player &player, const Brush &brush);
@@ -47,7 +49,8 @@ public:
     bool paint(const RayHit &hit, uint8_t paint);
     // Takes the kind, the shape and the paint of the cell into the brush.
     bool pick(const RayHit &hit, Brush &brush) const;
-    // Opens a door, switches a lamp; false — the cell has nothing to use.
+    // Opens a door, a gate or a shutter, switches a lamp, puts out a flame; false — the cell has
+    // nothing to use.
     bool use(const RayHit &hit);
     static bool usable(const Cell &cell);
 
@@ -69,9 +72,10 @@ public:
     // The shapes a kind may take, in the order of the shape picker.
     static std::vector<Shape> shapesOf(Kind kind);
     static Shape defaultShape(Kind kind);
-    // The shape a kind is placed in when this one is asked for: the shape itself, or the first of
-    // the kind when it does not take it (a corner kept in the hands of an island built before:
-    // corners turn by themselves now).
+    // The shape a kind is placed in when this one is asked for: the shape itself, or the kind's
+    // own when it does not take it (a corner kept in the hands of an island built before: corners
+    // turn by themselves now; a cornice of roof tiles: the shapes of architecture are for the
+    // materials they suit).
     static Shape fitShape(Kind kind, Shape shape);
     // A thing of several cells that stands with only its first one — an arch of roses of an
     // island built when it was one cell high — takes its other cells where they are free. The
@@ -86,6 +90,8 @@ private:
     };
     using Step = std::vector<Change>;
     bool apply(Step step); // false — no cell changed
+    // A block may be put into the cell: it is empty, or holds what gives way — grass, a flower.
+    bool givesWay(glm::ivec3 cell) const;
     // The cells of the thing a cell belongs to, the cell itself first.
     void partners(glm::ivec3 cell, const Cell &content, std::vector<glm::ivec3> &out) const;
 

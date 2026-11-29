@@ -1,5 +1,7 @@
 #include "World/Shapes.hpp"
 
+#include "World/Figures.hpp"
+
 #include <algorithm>
 #include <cmath>
 #include <limits>
@@ -48,18 +50,17 @@ StairForm stairForm(const VoxelWorld &world, int x, int y, int z, const Cell &ce
 
 bool joinsWall(const Cell &neighbour, int side) {
     if (neighbour.isAir()) { return false; }
-    switch (neighbour.shape()) {
-        case Shape::Cube:
-        case Shape::Panel:
-        case Shape::Fence:
-        case Shape::Post: return true;
-        case Shape::Model:
-            // A window and a door stand across their facing: a wall joins the one in its line,
-            // not the one it would meet face on.
-            return (neighbour.kind == Kinds::WINDOW || neighbour.kind == Kinds::DOOR_LOW || neighbour.kind == Kinds::DOOR_HIGH) &&
-                   (static_cast<int>(neighbour.facing()) & 1) != (side & 1);
-        default: return false;
+    if (neighbour.shape() == Shape::Model) {
+        // A window, a door and a gate stand across their facing: a wall joins the one in its
+        // line, not the one it would meet face on.
+        return Blocks::info(neighbour.kind).across && (static_cast<int>(neighbour.facing()) & 1) != (side & 1);
     }
+    return Blocks::shape(neighbour.shape()).joins;
+}
+
+bool gateInLine(const Cell &neighbour, int side) {
+    return !neighbour.isAir() && neighbour.shape() == Shape::Model && Blocks::info(neighbour.kind).opening == Opening::Gate &&
+           (static_cast<int>(neighbour.facing()) & 1) != (side & 1);
 }
 
 void wallBoxes(uint8_t joins, std::vector<Box> &out) {
@@ -77,36 +78,295 @@ void wallBoxes(uint8_t joins, std::vector<Box> &out) {
     if (south) { out.push_back({vec3(lo, 0, hi), vec3(hi, 1, 1)}); }
 }
 
+bool joinsRail(const Cell &neighbour, int side) {
+    if (neighbour.isAir()) { return false; }
+    switch (neighbour.shape()) {
+        case Shape::Model: return gateInLine(neighbour, side);
+        case Shape::Cube: return Blocks::isFullOpaque(neighbour.kind, neighbour.shape());
+        default: return Blocks::shape(neighbour.shape()).joins;
+    }
+}
+
+void bandBoxes(StairForm form, const CorniceBand &band, std::vector<Box> &out) {
+    const float d = band.depth, y0 = band.y0, y1 = band.y1;
+    switch (form) {
+        case StairForm::Straight: out.push_back({vec3(0, y0, 1.f - d), vec3(1, y1, 1)}); break;
+        case StairForm::OuterLeft: out.push_back({vec3(1.f - d, y0, 1.f - d), vec3(1, y1, 1)}); break;
+        case StairForm::OuterRight: out.push_back({vec3(0, y0, 1.f - d), vec3(d, y1, 1)}); break;
+        case StairForm::InnerLeft:
+            out.push_back({vec3(0, y0, 1.f - d), vec3(1, y1, 1)});
+            if (d < 1.f) { out.push_back({vec3(1.f - d, y0, 0), vec3(1, y1, 1.f - d)}); }
+            break;
+        case StairForm::InnerRight:
+            out.push_back({vec3(0, y0, 1.f - d), vec3(1, y1, 1)});
+            if (d < 1.f) { out.push_back({vec3(0, y0, 0), vec3(d, y1, 1.f - d)}); }
+            break;
+    }
+}
+
 namespace {
     // The slab of a door stands across the cell near its middle; open, it lies along the side
-    // where its hinge is.
+    // where its hinge is. A gate is thinner and lies closer to that side.
     constexpr float DOOR_SHIFT = 4.6f / 16.f;
+    constexpr float GATE_SHIFT = 6.4f / 16.f;
 } // namespace
 
-glm::vec3 doorOpened(glm::vec3 p) {
-    return glm::vec3(p.z - DOOR_SHIFT, p.y, 1.f - p.x);
+glm::vec3 ModelPose::point(glm::vec3 p) const {
+    switch (open) {
+        case Opening::Door: return glm::vec3(p.z - DOOR_SHIFT, p.y, 1.f - p.x);
+        case Opening::Gate: return glm::vec3(p.z - GATE_SHIFT, p.y, 1.f - p.x);
+        // A quarter turn around the back edge it lies at — the lower one of a shutter on the
+        // floor, the upper one of a shutter under the ceiling —, kept inside the cell.
+        case Opening::Shutter: return high ? glm::vec3(p.x, p.z, 1.f - p.y) : glm::vec3(p.x, 1.f - p.z, 1.f - SHUTTER_THICK + p.y);
+        case Opening::None: break;
+    }
+    return glm::vec3(p.x, p.y + lift, p.z);
 }
 
-glm::vec3 doorOpenedNormal(glm::vec3 n) {
-    return glm::vec3(n.z, n.y, -n.x);
+glm::vec3 ModelPose::normal(glm::vec3 n) const {
+    switch (open) {
+        case Opening::Door:
+        case Opening::Gate: return glm::vec3(n.z, n.y, -n.x);
+        case Opening::Shutter: return high ? glm::vec3(n.x, n.z, -n.y) : glm::vec3(n.x, -n.z, n.y);
+        case Opening::None: break;
+    }
+    return n;
 }
 
-void cellBoxes(const Cell &cell, std::vector<Box> &out, StairForm form, uint8_t joins) {
+ModelPose modelPose(const Cell &cell) {
+    ModelPose pose;
+    if (cell.shape() != Shape::Model) { return pose; }
+    const BlockInfo &info = Blocks::info(cell.kind);
+    pose.open = cell.toggled() ? info.opening : Opening::None;
+    pose.high = cell.flipped();
+    if (cell.flipped() && (info.hangs || info.opening == Opening::Shutter)) { pose.lift = 1.f - Models::get(info.model).bounds.max.y; }
+    return pose;
+}
+
+namespace {
+
+// The boxes of a piece of a figure in a plane: what of the cell is over its line (`over`) or under it.
+void lineBoxes(const std::vector<glm::vec2> &line, bool over, std::vector<Box> &out) {
+    if (line.size() < 2) { return; }
+    // The height of the line at x.
+    const auto at = [&](float x) {
+        for (size_t i = 0; i + 1 < line.size(); i++) {
+            if (x <= line[i + 1].x || i + 2 == line.size()) {
+                const float span = line[i + 1].x - line[i].x;
+                const float t = span > 1e-5f ? std::clamp((x - line[i].x) / span, 0.f, 1.f) : 0.f;
+                return line[i].y + (line[i + 1].y - line[i].y) * t;
+            }
+        }
+        return line.back().y;
+    };
+    constexpr int COLUMNS = 4;
+    const size_t before = out.size();
+    for (int c = 0; c < COLUMNS; c++) {
+        const float x0 = static_cast<float>(c) / COLUMNS, x1 = static_cast<float>(c + 1) / COLUMNS;
+        if (over) {
+            // Nothing of a box reaches into the opening: a player walks through an arch.
+            float top = std::max(at(x0), at(x1));
+            for (const glm::vec2 &p : line) {
+                if (p.x > x0 && p.x < x1) { top = std::max(top, p.y); }
+            }
+            if (top < 0.97f) { out.push_back({vec3(x0, top, 0), vec3(x1, 1, 1)}); }
+        } else {
+            // Steps a quarter of a cell wide: a player walks up a low roof.
+            const float top = (at(x0) + at(x1)) * 0.5f;
+            if (top > 0.03f) { out.push_back({vec3(x0, 0, 0), vec3(x1, top, 1)}); }
+        }
+    }
+    if (out.size() == before) {
+        // A sliver — the foot of a leg: still something a ray meets, so it can be taken away.
+        size_t best = 0;
+        for (size_t i = 1; i < line.size(); i++) {
+            if (over ? line[i].y < line[best].y : line[i].y > line[best].y) { best = i; }
+        }
+        const float x = std::clamp(line[best].x, 0.06f, 0.94f);
+        out.push_back(over ? Box{vec3(x - 0.06f, std::min(line[best].y, 0.9f), 0), vec3(x + 0.06f, 1, 1)}
+                           : Box{vec3(x - 0.06f, 0, 0), vec3(x + 0.06f, std::max(line[best].y, 0.1f), 1)});
+    }
+}
+
+// A cell of a figure that is not a piece of it stands as a plain block.
+const Box WHOLE{vec3(0.f), vec3(1.f)};
+
+// How finely a round piece is bumped into: columns across its cell each way.
+constexpr int COLUMNS = 4;
+
+// A piece so thin that no column of its cell lies in it — a sliver in a corner — still has
+// something a ray meets, so it can be taken away: a small box where the piece is, found on a
+// finer grid. `inside(point of the cell)` — the point lies in the piece.
+template<typename Inside>
+void sliverBox(Inside &&inside, std::vector<Box> &out) {
+    constexpr int FINE = 8;
+    const float step = 1.f / FINE;
+    for (int iy = 0; iy < FINE; iy++) {
+        for (int iz = 0; iz < FINE; iz++) {
+            for (int ix = 0; ix < FINE; ix++) {
+                // The corners of the cell first: a sliver sits in one of them.
+                const auto place = [&](int i) { return (i % 2 == 0 ? static_cast<float>(i / 2) : static_cast<float>(FINE - 1 - i / 2)) * step; };
+                const vec3 low(place(ix), place(iy), place(iz));
+                if (!inside(low + vec3(step * 0.5f))) { continue; }
+                out.push_back({low, low + vec3(step)});
+                return;
+            }
+        }
+    }
+}
+
+void vaultBoxes(const Around &around, const Cell &cell, std::vector<Box> &out) {
+    const Vault vault = vaultOf(around, cell);
+    if (!vault.part) {
+        out.push_back(WHOLE);
+        return;
+    }
+    // Over each column, the higher of the two tunnels at its corners: nothing of a box reaches
+    // into the bay, a player walks under the vault.
+    float overX[COLUMNS + 1], overZ[COLUMNS + 1];
+    for (int i = 0; i <= COLUMNS; i++) {
+        const float t = static_cast<float>(i) / COLUMNS;
+        overX[i] = figureHeight(vault.x, static_cast<float>(vault.x.index) + t) - static_cast<float>(vault.x.level);
+        overZ[i] = figureHeight(vault.z, static_cast<float>(vault.z.index) + t) - static_cast<float>(vault.z.level);
+    }
+    for (int iz = 0; iz < COLUMNS; iz++) {
+        for (int ix = 0; ix < COLUMNS; ix++) {
+            const float top = std::max(std::max(overX[ix], overX[ix + 1]), std::max(overZ[iz], overZ[iz + 1]));
+            if (top >= 0.97f) { continue; }
+            out.push_back({vec3(static_cast<float>(ix) / COLUMNS, std::max(0.f, top), static_cast<float>(iz) / COLUMNS),
+                           vec3(static_cast<float>(ix + 1) / COLUMNS, 1.f, static_cast<float>(iz + 1) / COLUMNS)});
+        }
+    }
+    if (out.empty()) {
+        sliverBox(
+            [&](vec3 p) {
+                const float over = std::max(figureHeight(vault.x, static_cast<float>(vault.x.index) + p.x) - static_cast<float>(vault.x.level),
+                                            figureHeight(vault.z, static_cast<float>(vault.z.index) + p.z) - static_cast<float>(vault.z.level));
+                return p.y > over;
+            },
+            out);
+    }
+}
+
+void roundBoxes(const Around &around, const Cell &cell, std::vector<Box> &out) {
+    const RoundFigure figure = roundOf(around, cell);
+    if (!figure.part) {
+        out.push_back(WHOLE);
+        return;
+    }
+    for (int iz = 0; iz < COLUMNS; iz++) {
+        for (int ix = 0; ix < COLUMNS; ix++) {
+            const glm::vec2 middle((static_cast<float>(ix) + 0.5f) / COLUMNS, (static_cast<float>(iz) + 0.5f) / COLUMNS);
+            float low = 0.f, high = 0.f;
+            if (!roundExtent(cell, figure, wheelDistance(figure.wheel, middle), low, high)) { continue; }
+            out.push_back({vec3(static_cast<float>(ix) / COLUMNS, low, static_cast<float>(iz) / COLUMNS),
+                           vec3(static_cast<float>(ix + 1) / COLUMNS, high, static_cast<float>(iz + 1) / COLUMNS)});
+        }
+    }
+    if (out.empty()) {
+        sliverBox(
+            [&](vec3 p) {
+                float low = 0.f, high = 0.f;
+                return roundExtent(cell, figure, wheelDistance(figure.wheel, glm::vec2(p.x, p.z)), low, high) && p.y >= low && p.y <= high;
+            },
+            out);
+    }
+}
+
+void domeBoxes(const Around &around, const Cell &cell, std::vector<Box> &out) {
+    const DomeFigure figure = domeOf(around, cell);
+    if (!figure.part) {
+        out.push_back(WHOLE);
+        return;
+    }
+    constexpr int LEVELS = 8;
+    const Shape shape = cell.shape();
+    for (int iz = 0; iz < COLUMNS; iz++) {
+        for (int ix = 0; ix < COLUMNS; ix++) {
+            const glm::vec2 middle((static_cast<float>(ix) + 0.5f) / COLUMNS, (static_cast<float>(iz) + 0.5f) / COLUMNS);
+            const float distance = wheelDistance(figure.wheel, middle);
+            // The heights of the column that lie in the figure.
+            float low = 2.f, high = -1.f;
+            for (int level = 0; level <= LEVELS; level++) {
+                const float y = static_cast<float>(level) / LEVELS, at = figure.floor + y;
+                if (at > figure.height || distance > domeOuter(shape, figure.radius, figure.height, at) || distance < domeInner(shape, figure.radius, figure.height, at)) {
+                    continue;
+                }
+                low = std::min(low, y);
+                high = std::max(high, y);
+            }
+            if (high < low) { continue; }
+            const float half = 0.5f / LEVELS;
+            out.push_back({vec3(static_cast<float>(ix) / COLUMNS, std::max(0.f, low - half), static_cast<float>(iz) / COLUMNS),
+                           vec3(static_cast<float>(ix + 1) / COLUMNS, std::min(1.f, high + half), static_cast<float>(iz + 1) / COLUMNS)});
+        }
+    }
+    if (out.empty()) {
+        sliverBox(
+            [&](vec3 p) {
+                const float distance = wheelDistance(figure.wheel, glm::vec2(p.x, p.z)), at = figure.floor + p.y;
+                return at <= figure.height && distance <= domeOuter(shape, figure.radius, figure.height, at) &&
+                       distance >= domeInner(shape, figure.radius, figure.height, at);
+            },
+            out);
+    }
+}
+
+} // namespace
+
+void cellBoxes(const Around &around, const Cell &cell, std::vector<Box> &out) {
     out.clear();
     if (cell.isAir()) { return; }
-    const int turns = static_cast<int>(cell.facing());
-    const bool flip = cell.flipped();
+    int turns = static_cast<int>(cell.facing());
+    bool flip = cell.flipped() && Blocks::shape(cell.shape()).flips;
     std::vector<Box> local;
+    // A piece of a figure of many cells (World/Figures.hpp).
+    switch (Blocks::shape(cell.shape()).figure) {
+        case FigureKind::Arch:
+        case FigureKind::Gable: {
+            const bool arch = Blocks::shape(cell.shape()).figure == FigureKind::Arch;
+            const Figure figure = arch ? archOf(around, cell) : gableOf(around, cell);
+            if (!figure.part) {
+                out.push_back(WHOLE);
+                return;
+            }
+            std::vector<glm::vec2> line;
+            figureLine(figure, line);
+            lineBoxes(line, arch, local);
+            // A piece that lies on a wall is thin, at the back of its cell.
+            const float front = cell.shape() == Shape::ArchBlind ? 0.8f : cell.engaged() ? 0.7f : 0.f;
+            for (Box &box : local) {
+                box.min.z = front;
+                out.push_back(turned(box, figureTurns(cell), figureHangs(cell)));
+            }
+            return;
+        }
+        case FigureKind::Vault: vaultBoxes(around, cell, out); return;
+        case FigureKind::Ring: roundBoxes(around, cell, out); return;
+        case FigureKind::Dome: domeBoxes(around, cell, out); return;
+        case FigureKind::None: break;
+    }
+    const StairForm form = stairFormOf(cell, around);
+    // A wall, a rail, a lattice with no cell around — the picture of the shape — is a piece of a row.
+    const auto joinsOr = [&](uint8_t joins) { return around.alone() ? WallJoin::ROW : joins; };
     switch (cell.shape()) {
-        case Shape::Cube: local.push_back({vec3(0), vec3(1)}); break;
+        case Shape::Cube:
+        case Shape::Architrave:
+        case Shape::Frieze:
+        case Shape::Rustic:
+        case Shape::Frame:
+        case Shape::Panelled:
+        case Shape::Medallion:
+        case Shape::Niche:
+        case Shape::Pedestal: local.push_back({vec3(0), vec3(1)}); break;
         case Shape::Slab: local.push_back({vec3(0), vec3(1, 0.5f, 1)}); break;
-        case Shape::Corner: form = StairForm::OuterRight; [[fallthrough]];
+        case Shape::Corner:
         case Shape::Stair:
-        case Shape::Slope:
+        case Shape::Slope: {
             // The low half, and what of the upper half the form leaves high (the cell facing
             // north: its high side at +Z, the left of a climber at +X).
             local.push_back({vec3(0), vec3(1, 0.5f, 1)});
-            switch (form) {
+            switch (cell.shape() == Shape::Corner ? StairForm::OuterRight : form) {
                 case StairForm::Straight: local.push_back({vec3(0, 0.5f, 0.5f), vec3(1)}); break;
                 case StairForm::OuterLeft: local.push_back({vec3(0.5f, 0.5f, 0.5f), vec3(1)}); break;
                 case StairForm::OuterRight: local.push_back({vec3(0, 0.5f, 0.5f), vec3(0.5f, 1, 1)}); break;
@@ -120,7 +380,66 @@ void cellBoxes(const Cell &cell, std::vector<Box> &out, StairForm form, uint8_t 
                     break;
             }
             break;
-        case Shape::Panel: wallBoxes(joins, out); return; // in the directions of the world: it does not turn
+        }
+        case Shape::Panel: wallBoxes(joinsOr(wallJoinsOf(around)), out); return; // in the directions of the world: it does not turn
+        case Shape::Lattice:
+        case Shape::Quatrefoil: wallBoxes(joinsOr(latticeJoinsOf(cell, around)), out); return;
+        case Shape::Battlement:
+        case Shape::Swallowtail: {
+            // The parapet, and the tooth on it: across the row the cell stands in.
+            const auto toothed = [&](glm::ivec3 offset) {
+                const Cell n = around(offset);
+                return !n.isAir() && (n.shape() == Shape::Battlement || n.shape() == Shape::Swallowtail);
+            };
+            const bool alongX = toothed(glm::ivec3(1, 0, 0)) || toothed(glm::ivec3(-1, 0, 0));
+            const bool alongZ = toothed(glm::ivec3(0, 0, 1)) || toothed(glm::ivec3(0, 0, -1));
+            const bool across = alongX ? false : alongZ ? true : (turns & 1) != 0;
+            out.push_back({vec3(0), vec3(1, 0.5f, 1)});
+            out.push_back(turned({vec3(0.25f, 0.5f, 0), vec3(0.75f, 1, 1)}, across ? 1 : 0, false));
+            return;
+        }
+        case Shape::Balustrade: {
+            // A rail is bumped into like a thin wall with its joins; one that joins nothing is a post.
+            const uint8_t joins = joinsOr(railJoinsOf(around));
+            if (joins == 0) {
+                out.push_back({vec3(0.3125f, 0, 0.3125f), vec3(0.6875f, 1, 0.6875f)});
+            } else {
+                wallBoxes(joins, out);
+            }
+            return;
+        }
+        case Shape::Cornice:
+            for (const CorniceBand &band : CORNICE_BANDS) { bandBoxes(form, band, local); }
+            break;
+        case Shape::Belt: bandBoxes(form, {0.f, BELT_HEIGHT, BELT_DEPTH}, local); break;
+        case Shape::Column:
+        case Shape::ColumnDoric:
+        case Shape::ColumnIonic:
+        case Shape::ColumnCorinthian:
+        case Shape::ColumnBulb:
+            // A half column is the half that stands out of the wall behind its cell.
+            if (cell.engaged()) {
+                local.push_back({vec3(0.2f, 0, 0.5f), vec3(0.8f, 1, 1)});
+                break;
+            }
+            out.push_back({vec3(0.2f, 0, 0.2f), vec3(0.8f, 1, 0.8f)});
+            return;
+        case Shape::Pinnacle: out.push_back({vec3(0.3f, 0, 0.3f), vec3(0.7f, 1, 0.7f)}); return;
+        case Shape::Finial: out.push_back({vec3(0.34f, 0, 0.34f), vec3(0.66f, 1, 0.66f)}); return;
+        case Shape::Acroterion: local.push_back({vec3(0.1f, 0, 0.4f), vec3(0.9f, 0.95f, 0.6f)}); break;
+        case Shape::CrossFinial: local.push_back({vec3(0.22f, 0, 0.42f), vec3(0.78f, 1, 0.58f)}); break;
+        case Shape::Pier: out.push_back({vec3(0.14f, 0, 0.14f), vec3(0.86f, 1, 0.86f)}); return;
+        case Shape::Pilaster: local.push_back({vec3(0.14f, 0, 0.74f), vec3(0.86f, 1, 1)}); break;
+        case Shape::Bracket: local.push_back({vec3(0.34f, 0.2f, 0.2f), vec3(0.66f, 1, 1)}); break;
+        case Shape::Urn:
+        case Shape::Ball: out.push_back({vec3(0.2f, 0, 0.2f), vec3(0.8f, 0.96f, 0.8f)}); return;
+        case Shape::Obelisk: {
+            int under = 0, whole = 1;
+            pileOf(cell, around, under, whole);
+            const float half = std::max(obeliskHalf(static_cast<float>(under), whole), 0.1f);
+            out.push_back({vec3(0.5f - half, 0, 0.5f - half), vec3(0.5f + half, 1, 0.5f + half)});
+            return;
+        }
         case Shape::Post: local.push_back({vec3(0.3125f, 0, 0.3125f), vec3(0.6875f, 1, 0.6875f)}); break;
         case Shape::Fence: out.push_back({vec3(0.375f, 0, 0.375f), vec3(0.625f, 1.f, 0.625f)}); return;
         case Shape::Beam: local.push_back({vec3(0.3125f, 0.3125f, 0), vec3(0.6875f, 0.6875f, 1)}); break;
@@ -138,26 +457,21 @@ void cellBoxes(const Cell &cell, std::vector<Box> &out, StairForm form, uint8_t 
                 }
                 break;
             }
-            // The bounds of the model in this cell: a chair is picked and bumped into as one thing.
-            Box box = Models::cellBounds(cell.kind);
-            if ((cell.kind == Kinds::DOOR_LOW || cell.kind == Kinds::DOOR_HIGH) && cell.toggled()) {
-                const vec3 a = doorOpened(box.min), b = doorOpened(box.max);
-                box = {glm::clamp(glm::min(a, b), vec3(0.f), vec3(1.f)), glm::clamp(glm::max(a, b), vec3(0.f), vec3(1.f))};
-            }
-            local.push_back(box);
+            // The bounds of the model in this cell, as it stands there — open, or hung under the
+            // ceiling: a chair is picked and bumped into as one thing.
+            const Box bounds = Models::cellBounds(cell.kind);
+            const ModelPose pose = modelPose(cell);
+            const vec3 a = pose.point(bounds.min), b = pose.point(bounds.max);
+            local.push_back({glm::clamp(glm::min(a, b), vec3(0.f), vec3(1.f)), glm::clamp(glm::max(a, b), vec3(0.f), vec3(1.f))});
             break;
         }
-        case Shape::Count: return;
+        default: return;
     }
-    const bool canFlip = cell.shape() == Shape::Slab || cell.shape() == Shape::Stair || cell.shape() == Shape::Slope ||
-                         cell.shape() == Shape::Corner;
-    for (const Box &b : local) { out.push_back(turned(b, turns, flip && canFlip)); }
+    for (const Box &b : local) { out.push_back(turned(b, turns, flip)); }
 }
 
 void cellBoxesAt(const VoxelWorld &world, int x, int y, int z, std::vector<Box> &out) {
-    const Cell cell = world.get(x, y, z);
-    const auto around = [&](glm::ivec3 o) { return world.get(x + o.x, y + o.y, z + o.z); };
-    cellBoxes(cell, out, stairFormOf(cell, around), cell.shape() == Shape::Panel ? wallJoinsOf(around) : WallJoin::ROW);
+    cellBoxes(Around(world, glm::ivec3(x, y, z)), world.get(x, y, z), out);
 }
 
 namespace {

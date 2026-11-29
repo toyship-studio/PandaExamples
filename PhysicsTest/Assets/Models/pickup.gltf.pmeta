@@ -1,0 +1,185 @@
+{
+    "id": 2729597695,
+    "type": 6,
+    "meta": {
+        "materials": [
+            {
+                "name": "glass",
+                "baseColorTexturePath": "",
+                "baseColorFactor": {
+                    "x": 0.03999999910593033,
+                    "y": 0.07000000029802322,
+                    "z": 0.10000000149011612,
+                    "w": 1.0
+                },
+                "metallicRoughnessTexturePath": "",
+                "metallicFactor": 0.0,
+                "roughnessFactor": 0.05999999865889549,
+                "normalTexturePath": "",
+                "normalScale": 0.0,
+                "occlusionTexturePath": "",
+                "occlusionStrength": 0.0,
+                "emissiveTexturePath": "",
+                "emissiveFactor": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "alphaMode": 0,
+                "alphaCutoff": 0.5,
+                "doubleSided": false,
+                "emissiveStrength": 1.0,
+                "transmissionFactor": 0.0,
+                "materialAssetId": 3374391076
+            },
+            {
+                "name": "headlight",
+                "baseColorTexturePath": "",
+                "baseColorFactor": {
+                    "x": 1.0,
+                    "y": 0.9599999785423279,
+                    "z": 0.8399999737739563,
+                    "w": 1.0
+                },
+                "metallicRoughnessTexturePath": "",
+                "metallicFactor": 0.0,
+                "roughnessFactor": 0.20000000298023224,
+                "normalTexturePath": "",
+                "normalScale": 0.0,
+                "occlusionTexturePath": "",
+                "occlusionStrength": 0.0,
+                "emissiveTexturePath": "",
+                "emissiveFactor": {
+                    "x": 1.0,
+                    "y": 0.9300000071525574,
+                    "z": 0.7599999904632568,
+                    "w": 1.0
+                },
+                "alphaMode": 0,
+                "alphaCutoff": 0.5,
+                "doubleSided": false,
+                "emissiveStrength": 3.0,
+                "transmissionFactor": 0.0,
+                "materialAssetId": 426585039
+            },
+            {
+                "name": "paint_blue",
+                "baseColorTexturePath": "",
+                "baseColorFactor": {
+                    "x": 0.05999999865889549,
+                    "y": 0.2199999988079071,
+                    "z": 0.6600000262260437,
+                    "w": 1.0
+                },
+                "metallicRoughnessTexturePath": "",
+                "metallicFactor": 0.3499999940395355,
+                "roughnessFactor": 0.3400000035762787,
+                "normalTexturePath": "",
+                "normalScale": 0.0,
+                "occlusionTexturePath": "",
+                "occlusionStrength": 0.0,
+                "emissiveTexturePath": "",
+                "emissiveFactor": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "alphaMode": 0,
+                "alphaCutoff": 0.5,
+                "doubleSided": false,
+                "emissiveStrength": 1.0,
+                "transmissionFactor": 0.0,
+                "materialAssetId": 1011274728
+            },
+            {
+                "name": "taillight",
+                "baseColorTexturePath": "",
+                "baseColorFactor": {
+                    "x": 0.550000011920929,
+                    "y": 0.019999999552965164,
+                    "z": 0.019999999552965164,
+                    "w": 1.0
+                },
+                "metallicRoughnessTexturePath": "",
+                "metallicFactor": 0.0,
+                "roughnessFactor": 0.30000001192092896,
+                "normalTexturePath": "",
+                "normalScale": 0.0,
+                "occlusionTexturePath": "",
+                "occlusionStrength": 0.0,
+                "emissiveTexturePath": "",
+                "emissiveFactor": {
+                    "x": 1.0,
+                    "y": 0.05999999865889549,
+                    "z": 0.03999999910593033,
+                    "w": 1.0
+                },
+                "alphaMode": 0,
+                "alphaCutoff": 0.5,
+                "doubleSided": false,
+                "emissiveStrength": 2.5,
+                "transmissionFactor": 0.0,
+                "materialAssetId": 1822019296
+            },
+            {
+                "name": "trim",
+                "baseColorTexturePath": "",
+                "baseColorFactor": {
+                    "x": 0.03500000014901161,
+                    "y": 0.03500000014901161,
+                    "z": 0.03999999910593033,
+                    "w": 1.0
+                },
+                "metallicRoughnessTexturePath": "",
+                "metallicFactor": 0.0,
+                "roughnessFactor": 0.7200000286102295,
+                "normalTexturePath": "",
+                "normalScale": 0.0,
+                "occlusionTexturePath": "",
+                "occlusionStrength": 0.0,
+                "emissiveTexturePath": "",
+                "emissiveFactor": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                },
+                "alphaMode": 0,
+                "alphaCutoff": 0.5,
+                "doubleSided": false,
+                "emissiveStrength": 1.0,
+                "transmissionFactor": 0.0,
+                "materialAssetId": 777097248
+            }
+        ],
+        "primitiveMaterials": [
+            {
+                "submeshIndex": 0,
+                "primitiveIndex": 0,
+                "materialIndex": 0
+            },
+            {
+                "submeshIndex": 0,
+                "primitiveIndex": 1,
+                "materialIndex": 1
+            },
+            {
+                "submeshIndex": 0,
+                "primitiveIndex": 2,
+                "materialIndex": 2
+            },
+            {
+                "submeshIndex": 0,
+                "primitiveIndex": 3,
+                "materialIndex": 3
+            },
+            {
+                "submeshIndex": 0,
+                "primitiveIndex": 4,
+                "materialIndex": 4
+            }
+        ]
+    }
+}

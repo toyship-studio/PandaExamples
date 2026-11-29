@@ -13,9 +13,10 @@ namespace nl {
 // What a cell of the world holds. A cell is a KIND — a material (grass, planks, roof tiles, …), a
 // plant or a model (a chair, a lamp) — in a SHAPE, turned to a FACING and painted.
 //
-// A material may take any shape: a plaster wall, a plaster slab, plaster stairs, a plaster roof.
-// That is what makes a house look like a house: walls are panels, roofs are slopes, a porch is
-// slabs. A plant is always a cross; a model is its own geometry and only turns.
+// A material takes many shapes: a plaster wall, a plaster slab, plaster stairs, a plaster roof, a
+// column and an arch of marble. That is what makes a house look like a house: walls are panels,
+// roofs are slopes, a porch is slabs. A plant is always a cross; a model is its own geometry and
+// only turns.
 //
 // The numbers are written into save files and sent over the network: they never change.
 enum class Shape : uint8_t {
@@ -31,8 +32,147 @@ enum class Shape : uint8_t {
     Corner = 9, // not placed any more: stairs and roofs turn their corners themselves (World/Shapes.hpp)
     Cross = 10, // two crossed sprites: plants
     Model = 11, // a model of Assets/Models: furniture
+    // A molding in steps with a row of teeth. As it stands it is the foot of a wall, wide below;
+    // upside down — put on the upper half of a wall, like a stair — it is the cornice under a
+    // roof. It turns its corners itself, the way stairs do.
+    Cornice = 12,
+    Column = 13,     // a round column: a base where it stands on something else, a capital where it ends
+    Balustrade = 14, // a rail on little pillars: joins its neighbours like a fence, with a post where a row ends or turns
+    // A thin grid of slats that joins its neighbours like a thin wall: of wood it is the trellis
+    // of a garden, of metal the grille of a window.
+    Lattice = 15,
+
+    // ---- the shapes of architecture. Many of them are figures of several cells: a column grows
+    // by the cells it is stacked of, an arch, a gable, a dome by the group of their cells — none
+    // is squeezed into one cell (World/Shapes.hpp, World/Figures.hpp).
+
+    // A piece of an arch. The cells of its group make one arch: its span is their width, and
+    // legs — the cells under its two ends — let it rise to a half circle. What is solid is over
+    // the curve; ArchInverted is the same upside down: the lower half of a round window.
+    Arch = 16,
+    ArchInverted = 17,
+    // A piece of a gable: the cells of its group make one triangle, as high as they are built.
+    // Gable is the plain one — a roof of tiles, the gable wall of a house —, Pediment has the
+    // frame and the sunk field of the front of a temple.
+    Gable = 18,
+    Pediment = 19,
+    // The orders. Like Column — the plain, Tuscan one — each has its capital where the column
+    // ends and its foot where it begins: the Doric one has the plainest foot — a plinth and a
+    // roll — and a fluted shaft; the Ionic has scrolls, the Corinthian a bell of leaves.
+    ColumnDoric = 20,
+    ColumnIonic = 21,
+    ColumnCorinthian = 22,
+    Pilaster = 23, // a flat column on a wall: its back goes to the wall, a base below and a capital above
+    Pier = 24,     // a square pillar with a base and an impost: what the arches of an arcade spring from
+    Pedestal = 25, // a block with a plinth below and a cap above: under a column, a vase, the post of a balustrade
+    // The beam on the columns: three bands, each a little out over the one below, on the sides
+    // where nothing carries it on.
+    Architrave = 26,
+    Frieze = 27, // the band over the architrave: a triglyph — three bars — in the middle of each free side
+    // A small molding along the foot of a wall; upside down — put high, like a slab — a belt
+    // between two floors. It turns its corners itself, the way a cornice does.
+    Belt = 28,
+    Rustic = 29, // a block of rusticated masonry: its faces stand out, deep joints run around them
+    // The ornaments. A bracket comes out of the wall behind it and carries what lies on it: a
+    // balcony, a shelf, a cornice. An urn and a ball stand on a pedestal, a gate post, the corner
+    // of a balustrade. An obelisk tapers over all the cells it is stacked of, to a point.
+    Bracket = 30,
+    Urn = 31,
+    Ball = 32,
+    Obelisk = 33,
+
+    // ---- more arches. Each is the curve of its group of cells, like Arch: a pointed one (two
+    // arcs that meet in a point), a keel (a half circle drawn up into a point), a half arch (a
+    // quarter of a circle: low at its front, high at its back — a buttress, the brace under a
+    // balcony), an arch with a raised band along its curve and a keystone, and a thin one that
+    // lies on a wall.
+    ArchPointed = 34,
+    ArchKeel = 35,
+    ArchHalf = 36,
+    ArchMolded = 37,
+    ArchBlind = 38,
+    // More gables: what is under a round line (the end of a barrel roof, a round pediment) and
+    // under a keel.
+    GableRound = 39,
+    PedimentRound = 40,
+    GableKeel = 41,
+    // A vault over a bay: two tunnels that cross — what is solid is over them, up to the flat top
+    // of its group of cells. It stands on its four corners. The ribbed one is pointed.
+    VaultCross = 42,
+    VaultRib = 43,
+    // What is round in plan: the cells of a group in one layer are cut by the circle that fits
+    // into the box of the group (World/Figures.hpp). A block is the whole disc, a wall its rim a
+    // cell thick; the stairs are a ring of two steps.
+    RoundBlock = 44,
+    RoundWall = 45,
+    RoundSlab = 46,
+    RoundStair = 47,
+    RoundCornice = 48,
+    RoundBelt = 49,
+    // What is turned around an upright and fills the box of its group: a dome (as high as the
+    // box: flat, half a ball or drawn up), an onion, a round spire and one of eight sides.
+    Dome = 50,
+    DomeOnion = 51,
+    Spire = 52,
+    Tent = 53,
+    // The dress of a wall. A frame shows, on its free sides, bands that step back toward the
+    // opening next to it: the surround of a window, of a door. A panelled block has a sunk field
+    // on each free side — the coffer of a ceiling —, a medallion a round one. A niche is hollowed
+    // out of its front, round, with a shell over the highest of its pile.
+    Frame = 54,
+    Panelled = 55,
+    Medallion = 56,
+    Niche = 57,
+    // The top of a wall: teeth with gaps between them, and the kind whose teeth end in two points.
+    Battlement = 58,
+    Swallowtail = 59,
+    Quatrefoil = 60, // a thin slab with a hole of four leaves: the rail of a balcony
+    ColumnBulb = 61, // a short column with a belly: the porch of a wooden palace
+    Pinnacle = 62,   // a thin square spire that tapers over its pile
+    Acroterion = 63, // a fan of leaves on the corner or the top of a pediment
+    Finial = 64,     // a ball and a spike: what a spire and a dome end in
+    CrossFinial = 65,
     Count
 };
+
+// The sets the shapes are offered in (UI/Hud.hpp): the plain ones, next to the block in hand; the
+// thin ones — walls and fences —; and the shapes of architecture. Every material takes the plain
+// and the thin ones, the roofs and what is round (ShapeInfo::every); the rest only when it suits
+// it (BlockInfo::ornate): a column of marble or of oak, not of roof tiles or of grass.
+enum class ShapeSet : uint8_t { Basic, Fences, Columns, Moldings, Arches, Roofs, Round, Ornaments, None };
+
+// A figure of many cells and how its cells find each other (World/Figures.hpp): in the upright
+// plane of a row (an arch, a gable), in a layer (what is round in plan), in space (a vault, a dome).
+enum class FigureKind : uint8_t { None, Arch, Gable, Vault, Ring, Dome };
+
+// What a shape is, whatever it is made of.
+struct ShapeInfo {
+    const char *name = "";
+    ShapeSet set = ShapeSet::None; // None — not chosen by a player: a plant, a model
+    // Put against a ceiling, or on the upper half of a side, it is upside down (Game/Builder.hpp):
+    // a slab under a ceiling, a cornice under a roof.
+    bool flips = false;
+    bool clear = false; // lets the light through its cell: a thin thing
+    // Something a thin wall, a fence and a rail run into: a pillar, a column, a thing as wide as its cell.
+    bool joins = false;
+    bool bulk = false;   // as good as a whole cube: the corners beside it are shaded as beside a wall
+    bool onWall = false; // put on the side of a block, its back goes to that side: a pilaster
+    // A figure of many cells — an arch, a gable, a dome: a cell put or taken changes cells far from it.
+    bool spans = false;
+    FigureKind figure = FigureKind::None; // how the cells of such a figure find each other
+    bool every = false;   // every material takes it; the others only one they suit (BlockInfo::ornate)
+    // Put with a wall behind it, it lies on that wall (Cell::ENGAGED): a half column, the pediment
+    // over a window, a blind arch.
+    bool engages = false;
+};
+// How large a figure may be: cells across and cells high (World/Figures.hpp). A larger group of
+// its cells stands as plain blocks.
+inline constexpr int FIGURE_RUN = 24;
+inline constexpr int FIGURE_ROWS = 16;
+
+// How a thing that a tap opens and shuts moves (World/Shapes.hpp, ModelPose): a door and a gate
+// swing around the hinge at the side of their cell, a shutter around its back edge.
+enum class Opening : uint8_t { None, Door, Gate, Shutter };
 
 // The meshes of a chunk: the blocks (opaque, cutout — leaves and flowers —, glass) and the models
 // that stand in its cells, a mesh of their own.
@@ -48,7 +188,8 @@ struct BlockInfo {
     uint8_t side = Atlas::WHITE;
     uint8_t bottom = Atlas::WHITE;
     Pass pass = Pass::Opaque;
-    bool material = false;  // takes any shape
+    bool material = false;  // takes the shapes: the plain and the thin ones (ShapeSet)
+    bool ornate = false;    // a material that takes the shapes of architecture too
     bool solid = true;      // the player stands on it
     // A paint gives it the color of the paint: a material whose tile has a twin for the paint
     // (Atlas::PAINT_TWIN), a model with painted faces (Model::PAINTED). The screen offers the
@@ -57,6 +198,16 @@ struct BlockInfo {
     bool replaceable = false; // grass and flowers give way to a block placed there
     bool wall = false;      // hangs on a wall: put on the side of a block, its back goes to that side
     bool clear = false;     // a model that lets the light through its cell (most do)
+    // Stands across its facing from side to side of its cell — a window, a door, a gate: a thin
+    // wall joins the one in its line.
+    bool across = false;
+    bool climb = false; // a player in its cell climbs it: a ladder, a vine (Game/Player.hpp)
+    bool hangs = false; // put against a ceiling it hangs from it: a lantern
+    // A tap opens and shuts it; open, a player walks through its cell.
+    Opening opening = Opening::None;
+    // The kind it is when put on the side of a block — a torch on a wall —, 0 for a thing that is
+    // the same there. A player holds the first of the two (Blocks::held).
+    uint8_t onSide = 0;
     uint8_t glow = 0;       // the light it gives, 0..15 (a lamp: 13, the fire: 15)
     // Shape::Model: the model (Generated/ModelList.hpp) and which of its cells this kind is — a
     // bed is two cells long, a door two cells high, an arch of roses three; the cell (0, 0)
@@ -167,6 +318,21 @@ namespace Kinds {
     inline constexpr Kind ROSE_ARCH = 172; // three cells high: its foot, and the two cells over it
     inline constexpr Kind ROSE_ARCH_MIDDLE = 173;
     inline constexpr Kind ROSE_ARCH_TOP = 174;
+    inline constexpr Kind GATE = 175;
+    inline constexpr Kind SHUTTER = 176; // lying, it is a hatch
+    inline constexpr Kind LADDER = 177;
+    inline constexpr Kind CHAIN = 178;
+    inline constexpr Kind CHAIN_ACROSS = 179; // the chain put on the side of a block
+    inline constexpr Kind CANDLE = 180;
+    inline constexpr Kind TORCH = 181;
+    inline constexpr Kind TORCH_WALL = 182; // the torch put on the side of a block
+    inline constexpr Kind VINE = 183;
+    inline constexpr Kind STATUE = 184; // two cells high: its foot, and the cell over it
+    inline constexpr Kind STATUE_TOP = 185;
+    inline constexpr Kind CARYATID = 186; // two cells high, to the top of the second: it carries a beam
+    inline constexpr Kind CARYATID_TOP = 187;
+    inline constexpr Kind BUST = 188;
+    inline constexpr Kind GARGOYLE = 189;
 } // namespace Kinds
 
 class Blocks final {
@@ -178,10 +344,21 @@ public:
     // The kinds of the cells of the thing a kind belongs to — a bed, a door, an arch are several
     // cells, a kind each —, the one a player places first; a thing of one cell gives itself.
     static const std::vector<Kind> &parts(Kind kind);
+    // The kind a player holds for a cell of this kind: the foot of a bed for its head, the torch
+    // for a torch on a wall.
+    static Kind held(Kind kind);
     // A cell of the kind in this shape is a full opaque cube: it hides the faces next to it and
     // darkens the corners around it.
     static bool isFullOpaque(Kind kind, Shape shape);
-    static const char *shapeName(Shape shape);
+    // As good as a full opaque cube for what stands beside it: the corners next to it are shaded
+    // as next to a wall. (Its own faces lie a little inside its cell: it hides none of a neighbour.)
+    static bool isBulk(Kind kind, Shape shape);
+    static const ShapeInfo &shape(Shape shape);
+    static const char *shapeName(Shape shape) {
+        return Blocks::shape(shape).name;
+    }
+    // The shapes a player chooses among, in the order they are offered.
+    static const std::vector<Shape> &shapes();
 };
 
 // The paint of a cell: an index into one palette shared by both players. 0 is no paint — the

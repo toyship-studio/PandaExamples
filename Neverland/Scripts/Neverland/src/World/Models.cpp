@@ -17,7 +17,8 @@ Part partOf(float alpha) {
     if (alpha >= 0.9f) { return Part::Fixed; }
     if (alpha >= 0.6f) { return Part::Paint; }
     if (alpha >= 0.35f) { return Part::Glow; }
-    return Part::Glass;
+    if (alpha >= 0.18f) { return Part::Glass; }
+    return Part::Fire;
 }
 
 void pictureOf(float u, float v, uint8_t &tile, glm::vec2 &uv) {

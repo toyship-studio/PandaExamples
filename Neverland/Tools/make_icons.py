@@ -532,6 +532,79 @@ def _deer():
             (ellipse(64, 93, 6, 4.5), NOSE)]
 
 
+# ---- the shapes of architecture
+
+@sign("shapes")
+def _shapes():
+    # The front of a little temple: more shapes than the plain ones.
+    gable = polygon([(64, 22), (110, 50), (18, 50)], 4)
+    columns = union(*(line(x, 62, x, 94, 11) for x in (34, 64, 94)))
+    return union(gable, columns, line(22, 104, 106, 104, 10))
+
+
+# The sets of the shapes, in the order of their tabs.
+
+@sign("fence")
+def _fences():
+    # A fence: three pales on two rails.
+    pales = union(*(polygon([(x - 8, 98), (x - 8, 42), (x, 30), (x + 8, 42), (x + 8, 98)], 3) for x in (38, 64, 90)))
+    return union(pales, line(24, 56, 104, 56, 8), line(24, 82, 104, 82, 8))
+
+
+@sign("column")
+def _columns():
+    # A column: a slab on a cushion, a shaft, a foot.
+    return union(box(64, 27, 30, 6, 3), box(64, 38, 20, 5, 3), box(64, 70, 12, 28), box(64, 99, 21, 5, 3), box(64, 108, 30, 5, 3))
+
+
+@sign("molding")
+def _moldings():
+    # A cornice from its side: steps that come out of a wall under a roof.
+    return polygon([(24, 24), (106, 24), (106, 40), (88, 40), (88, 55), (70, 55), (70, 70), (52, 70), (52, 104), (24, 104)], 4)
+
+
+@sign("arch")
+def _arches():
+    # An arch in a wall.
+    return cut(box(64, 64, 42, 38, 6), union(circle(64, 70, 23), box(64, 90, 23, 20)))
+
+
+@sign("ornament")
+def _ornaments():
+    # An urn on its foot.
+    body = union(ellipse(64, 68, 25, 20), box(64, 44, 11, 8), box(64, 33, 22, 5, 3))
+    handles = union(ring(ellipse(36, 58, 9, 11), 6), ring(ellipse(92, 58, 9, 11), 6))
+    return union(body, handles, box(64, 92, 6, 8), box(64, 103, 20, 5, 3))
+
+
+@sign("dome")
+def _domes():
+    # A dome on its drum, a knob on top: the gables and the spires are with it.
+    cap = both(circle(64, 70, 36), above(70))
+    drum = cut(box(64, 94, 30, 13, 3), union(circle(64, 94, 8), box(64, 102, 8, 8)))
+    return union(cap, box(64, 76, 42, 5, 3), drum, circle(64, 27, 6), box(64, 33, 2.5, 5))
+
+
+@sign("round")
+def _round():
+    # A round tower from above: a ring of wall.
+    return ring(circle(64, 64, 33), 17)
+
+
+@sign("trash")
+def _trash():
+    # A bin with its lid: an island is given up.
+    body = polygon([(38, 47), (90, 47), (84, 106), (44, 106)], 4)
+    slits = union(line(53, 60, 55, 94, 5), line(64, 60, 64, 94, 5), line(75, 60, 73, 94, 5))
+    return union(cut(body, slits), box(64, 37, 33, 5, 3), box(64, 27, 10, 5, 3))
+
+
+@sign("check")
+def _check():
+    # Yes.
+    return path([(30, 66), (54, 90), (100, 40)], 13)
+
+
 # ------------------------------------------------------------------ the sheet
 
 RIM = 2.6          # pixels of the dark rim around an icon

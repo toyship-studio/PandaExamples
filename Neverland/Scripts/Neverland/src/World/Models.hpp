@@ -19,8 +19,9 @@ struct Box {
 // the light of its cell like a block does — and the shapes take their bounds from them.
 namespace Models {
 
-    // How the game treats a face of a model: the alpha of its vertex color in the file.
-    enum class Part : uint8_t { Fixed, Paint, Glow, Glass };
+    // How the game treats a face of a model: the alpha of its vertex color in the file. A flame
+    // (Fire) is there, shining, only while the thing burns.
+    enum class Part : uint8_t { Fixed, Paint, Glow, Glass, Fire };
     Part partOf(float alpha);
 
     struct Vertex {

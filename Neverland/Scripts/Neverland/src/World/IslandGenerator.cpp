@@ -78,21 +78,19 @@ namespace {
     Cell cube(Kind kind) {
         Cell c;
         c.kind = kind;
-        c.form = Cell::makeForm(Shape::Cube, Facing::North);
+        c.set(Shape::Cube, Facing::North);
         return c;
     }
 
     Cell plant(Kind kind) {
         Cell c;
         c.kind = kind;
-        c.form = Cell::makeForm(Shape::Cross, Facing::North);
+        c.set(Shape::Cross, Facing::North);
         return c;
     }
 
-    // How an island is laid out. The first islands had a world of 160 cells for themselves; the
-    // islands of today are wider, with a wider meadow, in a wider world. A save keeps which of
-    // the two its island is (IslandSave), and an island comes back cell for cell: the numbers of
-    // a layout never change — a new look is a new layout.
+    // How an island is laid out. A save keeps the seed of its island and what was built, not
+    // the cells: a number changed here is another island under everything built before.
     struct Layout {
         int size;        // the side of the square of the world the island is made in
         float radius;    // of the island
@@ -111,16 +109,27 @@ namespace {
         int clouds;
         float cloudNear, cloudSpread;
     };
-    constexpr Layout FIRST{160, 52.f, 16.f, 12.f, 6, 66.f, 8.f, 60, 34, 400, 22.f, 26, 19.f, 46, 14.f, 21.f, 16, 30.f, 45.f};
-    constexpr Layout WIDE{VoxelWorld::SIZE_X, 72.f, 26.f, 14.f, 8, 88.f, 10.f, 84, 62, 800, 33.f, 46, 30.f, 84, 22.f, 31.f, 26, 40.f, 60.f};
+    constexpr Layout LAYOUT{VoxelWorld::SIZE_X,
+                            static_cast<float>(IslandGenerator::RADIUS),
+                            static_cast<float>(IslandGenerator::MEADOW),
+                            18.f,
+                            10,
+                            132.f,
+                            16.f,
+                            112,
+                            140,
+                            2200,
+                            static_cast<float>(IslandGenerator::MEADOW) + 8.f,
+                            100,
+                            static_cast<float>(IslandGenerator::MEADOW) + 4.f,
+                            200,
+                            static_cast<float>(IslandGenerator::MEADOW) - 6.f,
+                            static_cast<float>(IslandGenerator::MEADOW) + 5.f,
+                            40,
+                            60.f,
+                            100.f};
 
-    const Layout &layoutOf(uint8_t shape) {
-        return shape == IslandGenerator::SHAPE_FIRST ? FIRST : WIDE;
-    }
-
-    // The square of the world an island is made in, in the middle of it. The island is written
-    // in the places of its own square — its noise is asked there, its edges end there —, so an
-    // island of the first layout is the same island in a wider world, moved to the middle.
+    // The square of the world an island is made in: the whole of it.
     class Plot {
     public:
         Plot(VoxelWorld &world, const Layout &of)
@@ -247,21 +256,21 @@ namespace {
 
 } // namespace
 
-void IslandGenerator::generate(VoxelWorld &world, uint32_t seed, uint8_t shape) {
-    const Layout &L = layoutOf(shape);
+void IslandGenerator::generate(VoxelWorld &world, uint32_t seed) {
+    const Layout &L = LAYOUT;
     Plot plot(world, L);
     // The middle of the island's own square (the middle of the world, CENTER_X and CENTER_Z).
     const int CX = plot.center(), CZ = plot.center();
     Random rnd(seed);
     // ---- the island and the islets around it
-    Island main{static_cast<float>(CX), static_cast<float>(CZ), L.radius, GROUND, 26.f, 5.f, seed};
+    Island main{static_cast<float>(CX), static_cast<float>(CZ), L.radius, GROUND, 27.f, 7.f, seed};
     fillIsland(plot, main, &L);
     std::vector<Island> islets;
     for (int i = 0; i < L.islets; i++) {
         const float angle = (static_cast<float>(i) + rnd.unit() * 0.6f) / static_cast<float>(L.islets) * 6.2831853f;
         const float distance = L.isletNear + rnd.unit() * L.isletSpread;
         Island islet{static_cast<float>(CX) + std::cos(angle) * distance, static_cast<float>(CZ) + std::sin(angle) * distance,
-                     4.f + rnd.unit() * 3.5f, GROUND - 8 + rnd.range(0, 22), 7.f + rnd.unit() * 5.f, 1.5f, seed + 1000U + static_cast<uint32_t>(i)};
+                     5.f + rnd.unit() * 5.f, GROUND - 8 + rnd.range(0, 22), 7.f + rnd.unit() * 5.f, 1.5f, seed + 1000U + static_cast<uint32_t>(i)};
         fillIsland(plot, islet, nullptr);
         islets.push_back(islet);
     }
@@ -275,7 +284,7 @@ void IslandGenerator::generate(VoxelWorld &world, uint32_t seed, uint8_t shape) 
             pz += std::sin(angle) * 0.9f;
             angle += (noise(static_cast<float>(step), static_cast<float>(p) * 13.f, 6.f, seed + 77) - 0.5f) * 0.35f;
             const float fromMiddle = std::hypot(px - static_cast<float>(CX), pz - static_cast<float>(CZ));
-            if (fromMiddle < 9.f) { continue; }
+            if (fromMiddle < L.meadow - 10.f) { continue; } // the meadow is left clear for what is built on it
             for (int w = -1; w <= 0; w++) {
                 const int x = static_cast<int>(px + std::sin(angle) * static_cast<float>(w));
                 const int z = static_cast<int>(pz - std::cos(angle) * static_cast<float>(w));
@@ -372,14 +381,6 @@ void IslandGenerator::generate(VoxelWorld &world, uint32_t seed, uint8_t shape) 
                  1.4f + rnd.unit(), 2.5f + rnd.unit() * 2.f, Kinds::CLOUD, rnd);
         }
     }
-}
-
-int IslandGenerator::shift(uint8_t shape) {
-    return (VoxelWorld::SIZE_X - layoutOf(shape).size) / 2;
-}
-
-float IslandGenerator::meadow(uint8_t shape) {
-    return layoutOf(shape).meadow;
 }
 
 void IslandGenerator::spawnPoint(const VoxelWorld &world, float &x, float &y, float &z) {

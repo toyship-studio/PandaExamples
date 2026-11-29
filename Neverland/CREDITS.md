@@ -5,6 +5,11 @@ What a license asks to be shown to the player is on the Credits page of the menu
 (`Scripts/Neverland/src/UI/Menu.cpp`, `MUSIC_CREDITS`): a piece added here that asks for credit
 is added there too.
 
+## Block textures
+
+The Minecraft pack uses artwork from Mojang Studios’ Minecraft Java Edition 1.21.1.
+Neverland supplies the additional 16×16 artwork. [Texture sources](Tools/packs/minecraft/SOURCES.md)
+
 ## Music
 
 The pieces play as their makers recorded them; the game only sets how loud each one is

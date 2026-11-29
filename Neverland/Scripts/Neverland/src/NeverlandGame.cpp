@@ -1,15 +1,19 @@
 #include "NeverlandGame.hpp"
 
+#include "Generated/Packs.hpp"
+
 #include "World/IslandGenerator.hpp"
 #include "World/Models.hpp"
 #include "World/Shapes.hpp"
 
 #include <Bamboo/ApplicationAPI.hpp>
+#include <Bamboo/Assets/MaterialAPI.hpp>
 #include <Bamboo/Assets/MeshAPI.hpp>
 #include <Bamboo/Components/CameraComponentAPI.hpp>
 #include <Bamboo/Components/TransformComponentAPI.hpp>
 #include <Bamboo/Haptics.hpp>
 #include <Bamboo/Logger.hpp>
+#include <Bamboo/UI/TextureAPI.hpp>
 
 #include <glm/gtc/quaternion.hpp>
 
@@ -113,14 +117,13 @@ void NeverlandGame::loadModels() {
     }
 }
 
-void NeverlandGame::buildIsland(uint32_t islandSeed, uint8_t shape, const std::vector<CellEdit> &edits) {
+void NeverlandGame::buildIsland(uint32_t islandSeed, const std::vector<CellEdit> &edits) {
     const auto started = std::chrono::steady_clock::now();
     m_seed = islandSeed;
-    m_shape = shape;
     m_hasCorner = false;
     m_pet = Pet(); // it comes to the player on the next frame
     auto world = std::make_unique<VoxelWorld>();
-    IslandGenerator::generate(*world, islandSeed, shape);
+    IslandGenerator::generate(*world, islandSeed);
     const double generated = millisecondsSince(started);
     world->restore(edits);
     // An island built before the arch of roses grew: its arches take the cells over them. (A
@@ -128,12 +131,8 @@ void NeverlandGame::buildIsland(uint32_t islandSeed, uint8_t shape, const std::v
     if (Builder::completeThings(*world) > 0 && !m_visiting) { m_saveDirty = true; }
     world->lightAll();
     const double lit = millisecondsSince(started);
-    // What can grow into the wide shape: an island of the first one with nothing built off its meadow.
-    m_widens = shape == IslandGenerator::SHAPE_FIRST;
-    for (const CellEdit &e : edits) { m_widens = m_widens && onFirstMeadow(e.x, e.z); }
     world->onEdit = [this](int x, int y, int z, const Cell &before, const Cell &after) {
         if (!m_applyingRemote) { m_session.localEdit(x, y, z, after); }
-        m_widens = m_widens && onFirstMeadow(x, z);
         if (!m_visiting) {
             m_saveDirty = true;
             m_touched = true;
@@ -152,22 +151,23 @@ void NeverlandGame::buildIsland(uint32_t islandSeed, uint8_t shape, const std::v
         m_view.setWorld(*m_world);
     }
     m_view.update(0.f, m_player.eye(), true);
-    LOG_INFO("Neverland: the island %u of shape %u with %zu edits — generated %.0f ms, lit %.0f ms, meshed %.0f ms, %zu vertices",
-             islandSeed, static_cast<unsigned>(shape), edits.size(), generated, lit - generated, millisecondsSince(started) - lit,
-             m_view.vertexCount());
+    LOG_INFO("Neverland: the island %u with %zu edits — generated %.0f ms, lit %.0f ms, meshed %.0f ms, %zu vertices", islandSeed, edits.size(),
+             generated, lit - generated, millisecondsSince(started) - lit, m_view.vertexCount());
 }
 
 void NeverlandGame::saveHome() {
     if (m_visiting || !m_world) { return; }
     IslandSave save;
     save.seed = m_seed;
-    save.shape = m_shape;
     save.hasPlayer = true;
     save.position = m_player.feet();
     save.yaw = m_player.yaw();
     save.time = static_cast<uint8_t>(m_sky.time());
     save.music = m_sounds.music();
+    save.pack = static_cast<uint8_t>(m_pack);
     save.touched = m_touched;
+    save.title = m_title;
+    save.starter = m_starter;
     save.profile = m_profile;
     save.hotbar = m_hotbar;
     save.edits = m_world->edits();
@@ -184,7 +184,7 @@ void NeverlandGame::goHome() {
     IslandSave save;
     const bool loaded = save.load(IslandSave::path());
     m_visiting = false;
-    buildIsland(loaded ? save.seed : m_seed, loaded ? save.shape : m_shape, loaded ? save.edits : std::vector<CellEdit>());
+    buildIsland(loaded ? save.seed : m_seed, loaded ? save.edits : std::vector<CellEdit>());
     if (loaded && save.hasPlayer) {
         m_player.place(save.position, save.yaw);
     } else {
@@ -192,7 +192,11 @@ void NeverlandGame::goHome() {
         IslandGenerator::spawnPoint(*m_world, x, y, z);
         m_player.place(glm::vec3(x, y, z), 0.f);
     }
-    if (loaded) { m_sky.set(static_cast<Sky::Time>(save.time)); }
+    if (loaded) {
+        m_sky.set(static_cast<Sky::Time>(save.time));
+        m_title = save.title;
+        m_starter = save.starter;
+    }
     m_touched = loaded && save.touched;
     // What changed in the hands while away goes into the save with the next one.
     m_saveDirty = true;
@@ -202,59 +206,181 @@ void NeverlandGame::newIsland(Starter starter) {
     if (m_visiting || !m_world) { return; }
     // The island there is goes into its file as it is, and the file is put away.
     saveHome();
-    IslandSave::putAway(m_touched);
+    if (!IslandSave::putAway(m_touched)) {
+        notify("This island cannot be put away");
+        return;
+    }
     std::random_device random;
     uint32_t islandSeed = random();
     if (islandSeed == 0) { islandSeed = DEFAULT_SEED; }
-    buildIsland(islandSeed, IslandGenerator::SHAPE_NEW, Starters::edits(starter));
-    float x = 0.f, y = 0.f, z = 0.f;
-    IslandGenerator::spawnPoint(*m_world, x, y, z);
-    m_player.place(glm::vec3(x, y, z), 0.f);
+    m_title = freeTitle(Starters::name(starter));
+    m_starter = static_cast<uint8_t>(starter);
+    buildIsland(islandSeed, Starters::edits(starter));
+    glm::vec3 feet(0.f);
+    float yaw = 0.f;
+    if (!Starters::spawn(starter, feet, yaw)) { IslandGenerator::spawnPoint(*m_world, feet.x, feet.y, feet.z); }
+    m_player.place(feet, yaw);
     m_player.setPitch(-0.12f);
     m_player.setFlying(false);
     m_sky.set(Sky::Time::Day);
     m_touched = false;
     saveHome();
-    islandChanged(starter == Starter::Cottage ? "A new island, with a little house" : "A new island");
+    islandChanged("A new island: " + m_title);
 }
 
-void NeverlandGame::islandBefore() {
+void NeverlandGame::openIsland(const std::string &file) {
     if (m_visiting || !m_world) { return; }
+    // Only an island this game reads takes the place of the one at home.
+    {
+        IslandSave kept;
+        if (!kept.load(file)) { return; }
+    }
     saveHome();
-    if (!IslandSave::bringBack(m_touched)) { return; }
+    if (!IslandSave::bringBack(file, m_touched)) {
+        notify("This island cannot be put away");
+        return;
+    }
     goHome();
     m_player.setFlying(false);
-    islandChanged("Back on the island before");
+    islandChanged("Back on " + m_title);
 }
 
-bool NeverlandGame::onFirstMeadow(int x, int z) const {
-    const float dx = static_cast<float>(x) + 0.5f - static_cast<float>(IslandGenerator::CENTER_X);
-    const float dz = static_cast<float>(z) + 0.5f - static_cast<float>(IslandGenerator::CENTER_Z);
-    return std::hypot(dx, dz) <= IslandGenerator::meadow(IslandGenerator::SHAPE_FIRST);
+void NeverlandGame::dropIsland(const std::string &file) {
+    if (!IslandSave::drop(file)) { return; }
+    m_sounds.click();
+    listIslands();
 }
 
-void NeverlandGame::widenIsland() {
-    if (m_visiting || !m_world || !m_widens) { return; }
-    // The island as it is goes into its file and is put away — the way back —, and the same
-    // seed in the wide shape takes everything built: it stands on the same flat ground there.
-    const std::vector<CellEdit> edits = m_world->edits();
-    saveHome();
-    IslandSave::putAway(true);
-    buildIsland(m_seed, IslandGenerator::SHAPE_WIDE, edits);
-    // Who stood off the meadow stood on a hill that is another hill now.
-    const glm::vec3 feet = m_player.feet();
-    if (!onFirstMeadow(static_cast<int>(std::floor(feet.x)), static_cast<int>(std::floor(feet.z)))) {
-        float x = 0.f, y = 0.f, z = 0.f;
-        IslandGenerator::spawnPoint(*m_world, x, y, z);
-        m_player.place(glm::vec3(x, y, z), m_player.yaw());
+std::string NeverlandGame::freeTitle(const std::string &name) const {
+    std::vector<std::string> taken = {m_title};
+    for (const std::string &file : IslandSave::kept()) {
+        IslandSave save;
+        if (save.load(file)) { taken.push_back(save.title); }
     }
-    m_touched = true;
-    saveHome();
-    islandChanged("The island is wider now");
+    for (int number = 1; number < 1000; number++) {
+        const std::string title = number == 1 ? name : name + " " + std::to_string(number);
+        if (std::find(taken.begin(), taken.end(), title) == taken.end()) { return title; }
+    }
+    return name;
+}
+
+void NeverlandGame::listIslands() {
+    const std::string look = "|" + std::to_string(m_pack);
+    m_yours.clear();
+    m_yoursKeys.clear();
+    // The island at home: its picture is of what stands on it now.
+    IslandCard home;
+    home.name = m_title;
+    home.current = true;
+    m_yours.push_back(home);
+    m_yoursKeys.push_back("home|" + std::to_string(m_world ? m_world->revision() : 0U) + look);
+    for (const std::string &file : IslandSave::kept()) {
+        IslandSave save;
+        // A kept file this game cannot read is parked: it is not asked again.
+        if (!save.load(file)) {
+            IslandSave::park(file);
+            continue;
+        }
+        IslandCard card;
+        card.file = file;
+        card.name = save.title;
+        m_yours.push_back(card);
+        // A kept island is another one when its file is: by its size and its edits.
+        m_yoursKeys.push_back(file + "|" + std::to_string(save.seed) + "|" + std::to_string(save.edits.size()) + look);
+    }
+    m_starters.clear();
+    m_startersKeys.clear();
+    for (int i = 0; i < Starters::COUNT; i++) {
+        IslandCard card;
+        card.name = Starters::name(static_cast<Starter>(i));
+        card.starter = i;
+        m_starters.push_back(card);
+        m_startersKeys.push_back("starter|" + std::to_string(i) + look);
+    }
+    // The pictures drawn before stay with what they show; those of what is gone are given back.
+    std::map<std::string, PandaUI::TextureHandle> kept;
+    const auto take = [&](std::vector<IslandCard> &cards, const std::vector<std::string> &keys) {
+        for (size_t i = 0; i < cards.size(); i++) {
+            const auto drawn = m_pictures.find(keys[i]);
+            if (drawn == m_pictures.end()) { continue; }
+            cards[i].picture = drawn->second;
+            kept[keys[i]] = drawn->second;
+        }
+    };
+    take(m_yours, m_yoursKeys);
+    take(m_starters, m_startersKeys);
+    for (const auto &[key, texture] : m_pictures) {
+        if (kept.count(key) == 0) { Bamboo::UI::destroyTexture(texture); }
+    }
+    m_pictures = std::move(kept);
+    m_islandCards++;
+}
+
+void NeverlandGame::drawIslandPicture() {
+    const auto each = [&](const auto &visit) {
+        for (size_t i = 0; i < m_yours.size(); i++) {
+            if (visit(m_yours[i], m_yoursKeys[i])) { return true; }
+        }
+        for (size_t i = 0; i < m_starters.size(); i++) {
+            if (visit(m_starters[i], m_startersKeys[i])) { return true; }
+        }
+        return false;
+    };
+    // The picture that was being drawn is there: it goes to the card that waits for it.
+    if (m_drawing.valid()) {
+        if (m_drawing.wait_for(std::chrono::seconds(0)) != std::future_status::ready) { return; }
+        const IconRenderer::Picture picture = m_drawing.get();
+        const auto old = m_pictures.find(m_drawingKey);
+        if (old != m_pictures.end()) { Bamboo::UI::destroyTexture(old->second); }
+        const PandaUI::TextureHandle texture =
+            Bamboo::UI::createTextureRGBA8(picture.pixels.data(), static_cast<uint16_t>(picture.width), static_cast<uint16_t>(picture.height));
+        m_pictures[m_drawingKey] = texture;
+        each([&](IslandCard &card, const std::string &key) {
+            if (key == m_drawingKey) { card.picture = texture; }
+            return false;
+        });
+        m_islandCards++;
+    }
+    // The next card without one: what stands on its island is gathered here, and drawn on a
+    // thread of its own — a big island is a long piece of work, and the frame does not wait for it.
+    each([&](IslandCard &card, const std::string &key) {
+        if (card.picture.isValid()) { return false; }
+        std::vector<CellEdit> cells;
+        if (card.starter >= 0) {
+            cells = Starters::edits(static_cast<Starter>(card.starter));
+            if (cells.empty()) {
+                // A meadow: a few flowers on the lawn.
+                const int x = IslandGenerator::CENTER_X, y = IslandGenerator::GROUND + 1, z = IslandGenerator::CENTER_Z;
+                const std::tuple<int, int, Kind> plants[] = {{-3, -2, Kinds::FLOWER_DAISY}, {2, -3, Kinds::TALL_GRASS},  {-1, 1, Kinds::FLOWER_TULIP},
+                                                             {3, 2, Kinds::FLOWER_SUNNY},   {-4, 3, Kinds::TALL_GRASS},  {1, 4, Kinds::FLOWER_LAVENDER},
+                                                             {4, -1, Kinds::TALL_GRASS},    {0, -4, Kinds::FLOWER_BLUEBELL}};
+                for (const auto &[dx, dz, kind] : plants) {
+                    CellEdit edit;
+                    edit.x = static_cast<int16_t>(x + dx);
+                    edit.y = static_cast<int16_t>(y);
+                    edit.z = static_cast<int16_t>(z + dz);
+                    edit.cell.kind = kind;
+                    edit.cell.set(Shape::Cross, Facing::North);
+                    cells.push_back(edit);
+                }
+            }
+        } else if (card.current) {
+            if (m_world) { cells = m_world->edits(); }
+        } else {
+            IslandSave save;
+            if (save.load(card.file)) { cells = std::move(save.edits); }
+        }
+        m_drawingKey = key;
+        m_drawing = std::async(std::launch::async, [atlas = m_icons.atlas(), cells = std::move(cells)] { return IconRenderer::scene(*atlas, cells); });
+        return true;
+    });
 }
 
 void NeverlandGame::islandChanged(const std::string &notice) {
-    m_hasBefore = IslandSave::hasBefore();
+    // The cards of the islands are of what was: they are looked up again when their screen opens.
+    m_yours.clear();
+    m_starters.clear();
+    m_islandCards++;
     m_area = false;
     m_hasCorner = false;
     // Who was visiting stood on the island that is gone: they go home, and can come again.
@@ -288,6 +414,39 @@ void NeverlandGame::sleep() {
     notify(next == Sky::Time::Morning ? "Good morning!" : "What a nice nap");
 }
 
+void NeverlandGame::choosePack(int pack) {
+    if (pack == m_pack) { return; }
+    m_pack = pack;
+    applyPack();
+    m_saveDirty = true;
+}
+
+// The materials of the island, the pictures of the blocks on the screen and the chips show the
+// atlases of the look that is chosen. A look the world has no atlas for is the first one.
+void NeverlandGame::applyPack() {
+    const auto there = [this](int pack) {
+        return pack >= 0 && pack < Packs::COUNT && static_cast<size_t>(pack) < packAlbedo.size() && packAlbedo[static_cast<size_t>(pack)].isValid();
+    };
+    if (!there(m_pack)) { m_pack = 0; }
+    if (!there(m_pack)) { return; } // a world without the packs: the materials keep the atlas they name
+    const size_t pack = static_cast<size_t>(m_pack);
+    const TextureHandle albedo = packAlbedo[pack];
+    const TextureHandle glow = pack < packGlow.size() ? packGlow[pack] : TextureHandle();
+    for (MaterialHandle material : {opaqueMaterial, cutoutMaterial}) {
+        if (!material.isValid()) { continue; }
+        MaterialAPI::setTexture(material, "baseColorTexture", albedo);
+        if (glow.isValid()) { MaterialAPI::setTexture(material, "emissiveTexture", glow); }
+    }
+    if (glassMaterial.isValid()) { MaterialAPI::setTexture(glassMaterial, "baseColorTexture", albedo); }
+    // The pictures of the blocks are drawn from the atlas: another one is read only when it is
+    // another, and the screen asks for its pictures again.
+    if (albedo.id() != m_iconAtlas && m_icons.setAtlas(albedo)) {
+        m_iconAtlas = albedo.id();
+        m_hud.blocksChanged();
+    }
+    m_chips.setPack(m_pack);
+}
+
 void NeverlandGame::chooseTime(Sky::Time time) {
     // The sky of an island is its host's.
     if (m_visiting) {
@@ -305,9 +464,11 @@ void NeverlandGame::start() {
     loadModels();
     IslandSave save;
     const bool loaded = save.load(IslandSave::path());
+    // A file this game cannot read — an island of another version of the game — is not
+    // written over: it is parked beside.
+    if (!loaded && !IslandSave::park(IslandSave::path())) { LOG_WARN("Neverland: the island of %s is not read and stays in the way", IslandSave::path().c_str()); }
     const uint32_t fieldSeed = seed != 0 ? static_cast<uint32_t>(seed) : DEFAULT_SEED;
-    buildIsland(loaded ? save.seed : fieldSeed, loaded ? save.shape : IslandGenerator::SHAPE_NEW,
-                loaded ? save.edits : std::vector<CellEdit>());
+    buildIsland(loaded ? save.seed : fieldSeed, loaded ? save.edits : std::vector<CellEdit>());
     if (loaded && save.hasPlayer) {
         m_player.place(save.position, save.yaw);
     } else {
@@ -327,13 +488,16 @@ void NeverlandGame::start() {
     if (m_profile.avatar >= Animals::COUNT) { m_profile.avatar = 0; }
     m_profile.name = Animals::name(m_profile.avatar);
     m_touched = loaded && save.touched;
-    m_hasBefore = IslandSave::hasBefore();
+    // The first island of a device is a meadow, like the one a new island begins with.
+    m_title = loaded ? save.title : Starters::name(Starter::Empty);
+    m_starter = loaded ? save.starter : static_cast<uint8_t>(Starter::Empty);
 #if defined(__APPLE__) && defined(TARGET_OS_IPHONE) && TARGET_OS_IPHONE
     m_touchSeen = true;
 #endif
     if (!m_icons.initialize(atlas, icons)) {
         LOG_WARN("Neverland: the atlas or the icons field is empty: the buttons have no pictures (Tools/make_world.py)");
     }
+    m_iconAtlas = atlas.id();
     HudActions actions;
     actions.selectSlot = [this](int slot) {
         selectSlot(slot);
@@ -377,7 +541,7 @@ void NeverlandGame::start() {
         if (m_area) { notify("Area: tap two corners"); }
     };
     actions.areaHeight = [this](int step) {
-        m_areaHeight = std::clamp(m_areaHeight + step, 1, 12);
+        m_areaHeight = std::clamp(m_areaHeight + step, 1, FIGURE_ROWS);
         m_sounds.click();
     };
     actions.sendHeart = [this] { sendHeart(); };
@@ -406,16 +570,32 @@ void NeverlandGame::start() {
         m_sounds.click();
         m_saveDirty = true;
     };
+    menuActions.choosePack = [this](int pack) {
+        choosePack(pack);
+        m_sounds.click();
+    };
+    menuActions.listIslands = [this] { listIslands(); };
     menuActions.newIsland = [this](int starter) { newIsland(static_cast<Starter>(starter)); };
-    menuActions.islandBefore = [this] { islandBefore(); };
-    menuActions.widenIsland = [this] { widenIsland(); };
-    m_menu.initialize(m_hud.root(), m_icons, std::move(menuActions));
+    menuActions.openIsland = [this](const std::string &file) { openIsland(file); };
+    menuActions.dropIsland = [this](const std::string &file) { dropIsland(file); };
+    // A brick of every look of the blocks, for the menu to choose by. A world written before a
+    // look came has no atlas for it: the look is not offered.
+    std::vector<PandaUI::TextureHandle> looks;
+    Cell brick;
+    brick.kind = Kinds::BRICK;
+    brick.set(Shape::Cube, Facing::North);
+    for (size_t pack = 0; pack < packAlbedo.size() && pack < static_cast<size_t>(Packs::COUNT) && packAlbedo[pack].isValid(); pack++) {
+        looks.push_back(m_icons.iconWith(packAlbedo[pack], brick));
+    }
+    m_menu.initialize(m_hud.root(), m_icons, std::move(menuActions), std::move(looks));
 
     m_sky.initialize(sun, sky, skyMaterial, Sky::Maps{skyMorning, skyDay, skyEvening, skyNight},
                      loaded ? static_cast<Sky::Time>(save.time) : Sky::Time::Day);
     m_avatars.initialize(opaqueMaterial);
     m_critters.initialize(glowMaterial.id() ? glowMaterial : outlineMaterial, cutoutMaterial);
     m_chips.initialize();
+    m_pack = loaded ? save.pack : 0;
+    applyPack();
     m_sounds.initialize(
         SoundClips{soundPlace, soundErase, soundPaint, soundUse, soundSteps, soundClick, soundHeart, soundHello, soundPurr, airDay, airNight,
                    soundBirds, soundCrickets},
@@ -440,6 +620,13 @@ void NeverlandGame::shutdown() {
     m_avatars.shutdown();
     m_critters.shutdown();
     m_menu.shutdown();
+    // A picture that is still being drawn is waited for: its thread runs the code of this game.
+    if (m_drawing.valid()) { m_drawing.wait(); }
+    m_drawing = {};
+    for (const auto &[key, texture] : m_pictures) { Bamboo::UI::destroyTexture(texture); }
+    m_pictures.clear();
+    m_yours.clear();
+    m_starters.clear();
     m_hud.shutdown();
     m_icons.shutdown();
     m_view.shutdown();
@@ -447,11 +634,11 @@ void NeverlandGame::shutdown() {
 
 /* ------------------------------ the network ------------------------------ */
 
-void NeverlandGame::sessionJoined(uint32_t islandSeed, uint8_t shape, uint8_t time, const std::vector<CellEdit> &edits) {
+void NeverlandGame::sessionJoined(uint32_t islandSeed, uint8_t time, const std::vector<CellEdit> &edits) {
     // The island at home goes into the save as it is before the visit.
     if (!m_visiting) { saveHome(); }
     m_visiting = true;
-    buildIsland(islandSeed, shape, edits);
+    buildIsland(islandSeed, edits);
     float x = 0.f, y = 0.f, z = 0.f;
     IslandGenerator::spawnPoint(*m_world, x, y, z);
     m_player.place(glm::vec3(x + 1.5f, y, z + 1.5f), m_player.yaw());
@@ -512,9 +699,8 @@ void NeverlandGame::sessionPeer(const RemotePlayer &player, bool joined) {
     }
 }
 
-void NeverlandGame::sessionIsland(uint32_t &islandSeed, uint8_t &shape) {
-    islandSeed = m_seed;
-    shape = m_shape;
+uint32_t NeverlandGame::sessionIsland() {
+    return m_seed;
 }
 
 uint8_t NeverlandGame::sessionTimeOfDay() {
@@ -641,9 +827,11 @@ MenuState NeverlandGame::menuState() const {
     if (!m_visiting) { state.islands = m_session.islands(); }
     state.timeChoice = static_cast<int>(m_sky.time());
     state.music = m_sounds.music();
-    state.islandBefore = m_hasBefore;
+    state.pack = m_pack;
+    state.yours = m_yours;
+    state.starters = m_starters;
+    state.islandCards = m_islandCards;
     state.islandBuilt = m_touched;
-    state.islandWidens = m_widens && !m_visiting;
     return state;
 }
 
@@ -747,7 +935,9 @@ void NeverlandGame::applyTap(const ControlFrame::Tap &tap) {
     }
     const Tool tool = tap.kind == TapKind::Use ? m_tool : Tool::Erase;
     if (m_area) {
-        applyAreaTap(hit, tool);
+        // A corner is named by a hand that comes down: one that stays names no second corner —
+        // a finger that moves on, a button held a moment too long, would take a whole box away.
+        if (!tap.again) { applyAreaTap(hit, tool); }
         return;
     }
     switch (tool) {
@@ -872,7 +1062,7 @@ void NeverlandGame::handleShortcuts(const ControlFrame &frame) {
         m_area = !m_area;
         m_hasCorner = false;
     }
-    if (frame.areaStep != 0) { m_areaHeight = std::clamp(m_areaHeight + frame.areaStep, 1, 12); }
+    if (frame.areaStep != 0) { m_areaHeight = std::clamp(m_areaHeight + frame.areaStep, 1, FIGURE_ROWS); }
     if (frame.heart) { sendHeart(); }
 }
 
@@ -990,7 +1180,10 @@ void NeverlandGame::update(float deltaTime) {
     m_avatars.update(*m_world, m_figures, m_time, deltaTime, m_player.yaw());
 
     m_hud.update(hudState(frame), m_buttons);
-    m_menu.update(menuState());
+    // The pictures of the islands, one after another, while the menu that shows them is open.
+    if (m_menu.isOpen() && !m_yours.empty()) { drawIslandPicture(); }
+    // What the menu shows is gathered only while it is open.
+    if (m_menu.isOpen()) { m_menu.update(menuState()); }
     m_sky.update(deltaTime);
     m_sounds.update(m_sky.night(), m_player.eye(), deltaTime);
     m_critters.update(*m_world, m_player.feet(), m_sky.night(), m_time, deltaTime);
